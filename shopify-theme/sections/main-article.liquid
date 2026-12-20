@@ -1,0 +1,22 @@
+{{ 'template-blog.css' | asset_url | stylesheet_tag }}
+<article class="article section animation animation--article" data-section-id="{{ section.id }}" data-section-type="article">
+  <div class="article__inner page__inner">
+    <header class="article__header page__header">
+      <p class="article__date fs-body-75 t-subdued ta-c">{{ article.published_at | time_tag: format: 'date' }}</p>
+      <h1 class="article__heading ff-heading fs-heading-2-base fs-heading-1-base-ns ta-c">{{ article.title }}</h1>
+    </header>
+    {%- if article.image -%}
+      {% render 'image', image: article.image, wrapper_class: 'article__image', sizes: '100vw', alt: article.title %}
+    {%- endif -%}
+    <div class="article__rte rte rte--page ff-body">
+      {{ article.content }}
+    </div>
+    <div class="article__footer ta-c">
+      <a class="btn btn--secondary" href="{{ blog.url }}"><span>{{ 'blogs.article.back_to' | t: title: blog.title }}</span></a>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

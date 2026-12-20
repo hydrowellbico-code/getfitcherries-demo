@@ -1,0 +1,125 @@
+<div
+  data-section-id="{{ section.id }}"
+  data-section-type="quote"
+  class="
+    quote
+    section
+    section--divider-none
+    section--vertical-padding-top-bottom
+      animation
+      animation--quotes
+  "
+>
+  <div class="section__inner">
+    <div
+      class="quotes swiper {% if section.blocks.size > 1 %}has-multiple{% endif %}"
+      data-slider
+      data-autoplay-enabled="{{ section.settings.autoplay }}"
+      data-autoplay-delay="{{ section.settings.autoplay_delay | times: 1000 }}"
+      data-count="{{ section.blocks.size }}"
+      data-pagination-style="dots"
+    >
+      <div class="slider-fade-out left"></div>
+        <button class="slider-nav-button slider-nav-button-prev" title="{{ 'general.accessibility.previous' | t }}">
+          {% render 'icon', icon: 'chevron' %}
+        </button>
+      <div class="slider-inner swiper-wrapper">
+        {%- for block in section.blocks -%}
+<style data-shopify>
+  .quotes:before {
+    background: none;
+  }
+  .quotes:after {
+    background: none;
+  }
+  .reviews-stars .star {
+    font-size: 34px;
+    color: {{ section.settings.star_color }};
+  }
+  .review-heading {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: var(--font-heading);
+    font-style: var(--font-heading-style);
+  }
+  .quote__item-text p {
+    font-size: 15px;
+  }
+  .reviews-stars {
+    letter-spacing: 5px;
+    padding-bottom: 10px;
+  }
+  .author-bold {
+    font-weight: bold;
+    font-size: 15px;
+    font-family: var(--font-heading);
+    font-style: var(--font-heading-style);
+  }
+</style>
+<div
+  class="quote__item slider-slide swiper-slide animation--item"
+  data-index="{{ forloop.index0 }}"
+  data-slide
+  {{ block.shopify_attributes }}
+>
+  <div class="quote__item-inner"><div class="quote__item-logo-wrapper"></div>
+    {%- if section.settings.heading != blank -%}<h1 class="review-heading">{{ section.settings.heading }}</h1>{%- endif %}
+    <div class="reviews-stars">
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+    </div><h4 class="quote__item-text ff-heading fs-heading-3-base">
+        <span>{{ block.settings.quote }}</span>
+      </h4><div class="quote__item-author author-bold ff-body fs-body-75 fs-body-100-ns">
+        &ndash;&ensp;<span>{{ block.settings.author }}</span>
+      </div></div>
+</div>
+        {%- endfor -%}
+</div>
+      <div class="slider-fade-out right"></div>
+        <button class="slider-nav-button slider-nav-button-next" title="{{ 'general.accessibility.next' | t }}">
+          {% render 'icon', icon: 'chevron' %}
+        </button>
+    </div>
+      <div class="quote__navigation">
+<div class="navigation-dots">
+    <div class="navigation-dots__inner">
+      {%- for block in section.blocks -%}<button
+          type="button"
+          class="navigation-dot{% if forloop.first %} is-selected{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          aria-label="Move carousel to slide {{ forloop.index }}"
+        ></button>{%- endfor -%}
+    </div>
+  </div>
+      </div>
+  </div>
+</div>
+<style>
+#shopify-section-{{ section.id }} {
+  background-color: {{ section.settings.color_background }}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Quotes",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Thousands of 5-Star Reviews" },
+    { "type": "color", "id": "star_color", "label": "Stars", "default": "#7692ca" },
+    { "type": "color", "id": "color_background", "label": "Background" },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate", "default": true },
+    { "type": "range", "id": "autoplay_delay", "label": "Change slides every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 7 }
+  ],
+  "blocks": [
+    { "type": "quote", "name": "Quote", "settings": [
+      { "type": "richtext", "id": "quote", "label": "Quote", "default": "<p>Quote</p>" },
+      { "type": "text", "id": "author", "label": "Author", "default": "Author" }
+    ] }
+  ],
+  "presets": [{ "name": "Quotes", "blocks": [{ "type": "quote" }, { "type": "quote" }] }]
+}
+{% endschema %}

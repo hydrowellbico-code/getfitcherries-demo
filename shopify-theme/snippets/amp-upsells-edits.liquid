@@ -1,0 +1,436 @@
+
+    <!-- Upsells Edits -->
+
+<style>
+
+  .amp-cart__footer-checkout-button {
+
+    border-radius: 40px !important;
+
+  }
+
+  .amp-cart__rewards-current-reward {
+
+    font-weight: 400;
+
+  }
+
+  .cart_footer-guarantee {
+
+    font-size: .75rem;
+
+    font-weight: 500;
+
+    letter-spacing: .05rem;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    justify-content: center;
+
+    margin-top: 10px;
+
+    padding-top: 0;
+
+    padding-bottom: 0;
+
+    color: #000;
+
+    font-weight: 700;
+
+  }
+
+</style>
+
+
+
+<script>
+
+      const customHTMLsvg = `<svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none"><path d="M18.025 7.12706C17.8589 6.87124 17.7199 6.59885 17.6102 6.31427C17.5269 6.00586 17.4755 5.68968 17.4569 5.37074C17.4485 4.71091 17.2621 4.06561 16.9172 3.503C16.4856 2.99872 15.9257 2.62043 15.2968 2.40812C15.0021 2.29366 14.72 2.14905 14.455 1.9766C14.2128 1.7784 13.9918 1.55566 13.7955 1.31195C13.3979 0.773434 12.8604 0.354033 12.2414 0.0992028C11.606 -0.0522045 10.9415 -0.0299594 10.3177 0.163608C10.0015 0.245876 9.67783 0.295513 9.35159 0.311739C9.02534 0.295562 8.70162 0.245925 8.38551 0.163608C7.76153 -0.0293635 7.09723 -0.0516031 6.46174 0.0992028C5.843 0.35449 5.30566 0.773803 4.90765 1.31195C4.71086 1.55349 4.48988 1.77426 4.24815 1.97081C3.98344 2.14316 3.70155 2.28756 3.40702 2.40168C2.77772 2.61359 2.21755 2.99194 1.78595 3.49656C1.44146 4.05932 1.25502 4.70453 1.24623 5.3643C1.22731 5.68341 1.17595 5.99977 1.09295 6.30848C0.983617 6.59505 0.844604 6.86941 0.678183 7.12706C0.285728 7.67599 0.051176 8.32195 0 8.9948C0.0505979 9.66876 0.285177 10.3159 0.678183 10.8658C0.844246 11.1216 0.98325 11.394 1.09295 11.6786C1.176 11.987 1.22736 12.3032 1.24623 12.6221C1.25464 13.2819 1.44111 13.9272 1.78595 14.4898C2.21759 14.9941 2.77746 15.3724 3.40637 15.5847C3.70108 15.6992 3.98317 15.8438 4.24815 16.0162C4.49016 16.2134 4.71117 16.4351 4.90765 16.6777C5.30534 17.2163 5.84275 17.6359 6.46174 17.891C7.09714 18.0428 7.76168 18.0205 8.38551 17.8266C8.70163 17.7444 9.02535 17.6947 9.35159 17.6785C9.67783 17.6947 10.0016 17.7443 10.3177 17.8266C10.7121 17.9276 11.1164 17.9857 11.5233 17.9999C11.7668 18.0023 12.0092 17.9662 12.2414 17.893C12.8605 17.637 13.3979 17.2167 13.7955 16.6777C13.9921 16.4361 14.2129 16.2154 14.4544 16.0188C14.7191 15.8464 15.001 15.702 15.2955 15.5879C15.9248 15.376 16.485 14.9977 16.9166 14.493C17.2611 13.9303 17.4475 13.2851 17.4563 12.6253C17.4749 12.3062 17.5263 11.9898 17.6096 11.6811C17.7193 11.3965 17.8583 11.1242 18.0243 10.8683C18.418 10.3178 18.6528 9.66972 18.7032 8.9948C18.652 8.32195 18.4174 7.67599 18.025 7.12706ZM16.9172 10.2127C16.7007 10.5489 16.5223 10.9081 16.3852 11.2837C16.2712 11.6804 16.2008 12.0884 16.1753 12.5004C16.176 12.9308 16.0733 13.3551 15.8758 13.7376C15.5707 14.0469 15.1949 14.2774 14.7809 14.4093C14.3992 14.5591 14.0353 14.7507 13.6957 14.9806C13.3769 15.2297 13.0864 15.513 12.8294 15.8256C12.5739 16.1808 12.2354 16.4682 11.8434 16.6628C11.4251 16.7288 10.9972 16.6948 10.5946 16.5637C10.1879 16.4602 9.77106 16.4015 9.35159 16.3885C8.93204 16.4026 8.51527 16.4622 8.10857 16.5662C7.7056 16.6978 7.27715 16.7318 6.85847 16.6654C6.46684 16.4708 6.12876 16.1834 5.87372 15.8282C5.61642 15.5144 5.32551 15.2297 5.00619 14.9793C4.66633 14.7483 4.30194 14.5556 3.91968 14.4048C3.50585 14.2725 3.13019 14.0421 2.8248 13.7331C2.62748 13.3505 2.52478 12.9263 2.52531 12.4958C2.49995 12.0839 2.42954 11.6759 2.31535 11.2792C2.17829 10.9036 1.99986 10.5444 1.78337 10.2082C1.52068 9.85079 1.35053 9.43394 1.2881 8.9948C1.35109 8.55498 1.52214 8.13764 1.78595 7.78013C2.00244 7.44394 2.18087 7.08471 2.31793 6.70907C2.43201 6.31239 2.50241 5.90444 2.52789 5.49247C2.52718 5.06203 2.62989 4.63771 2.82737 4.25525C3.13209 3.94664 3.50713 3.71657 3.92032 3.58479C4.30203 3.43498 4.66599 3.24339 5.00555 3.01352C5.3253 2.76314 5.61645 2.47825 5.87372 2.16402C6.12932 1.8088 6.4678 1.52139 6.85976 1.32676C7.27803 1.26079 7.70597 1.29478 8.10857 1.42594C8.51531 1.52937 8.93211 1.58811 9.35159 1.60112C9.77113 1.58696 10.1879 1.52736 10.5946 1.42337C10.9976 1.29178 11.426 1.25779 11.8447 1.32418C12.2363 1.51877 12.5744 1.80621 12.8294 2.16145C13.0868 2.47524 13.3777 2.75989 13.697 3.0103C14.037 3.24019 14.4014 3.43177 14.7835 3.58157C15.1973 3.71384 15.573 3.94432 15.8784 4.25332C16.0758 4.63604 16.1785 5.06054 16.1779 5.49118C16.2033 5.90294 16.2737 6.31069 16.3878 6.70714C16.5249 7.08278 16.7033 7.44201 16.9198 7.77819C17.183 8.13652 17.3532 8.55454 17.4151 8.9948C17.3521 9.43462 17.181 9.85196 16.9172 10.2095V10.2127Z" fill="black"></path><path d="M12.1533 6.57383L8.14021 10.013L6.62669 8.19619C6.51737 8.06483 6.36035 7.98228 6.19017 7.9667C6.01999 7.95112 5.85058 8.00378 5.71923 8.1131C5.58787 8.22242 5.50533 8.37945 5.48975 8.54963C5.47417 8.71981 5.52683 8.88921 5.63615 9.02057L7.56829 11.3391C7.62291 11.4048 7.69004 11.459 7.76578 11.4984C7.84152 11.5379 7.92436 11.5619 8.00947 11.5691L8.06357 11.571C8.21715 11.5708 8.36562 11.5158 8.4822 11.4158L12.9905 7.55149C13.0584 7.49767 13.1147 7.43071 13.1561 7.35462C13.1975 7.27852 13.2231 7.19486 13.2314 7.10864C13.2397 7.02242 13.2305 6.93541 13.2044 6.85282C13.1783 6.77022 13.1359 6.69374 13.0795 6.62795C13.0232 6.56216 12.9541 6.50841 12.8765 6.46992C12.7989 6.43143 12.7144 6.40898 12.6279 6.40393C12.5414 6.39888 12.4548 6.41132 12.3733 6.44051C12.2917 6.4697 12.2169 6.51505 12.1533 6.57383Z" fill="black"></path></svg>`
+
+      
+
+      const AMP_customRewardTiersConf = {
+
+        de : {
+
+          rewards: [
+
+            {
+
+              tier: 1,
+
+              milestoneTitle: "Kostenloser Versand",
+
+              lockedRewardText: " Geben Sie {% raw %}{{ amount }}{% endraw %} mehr aus und erhalten Sie {% raw %}{{ reward }}{% endraw %}.",
+
+              unlockedRewardText: "{% raw %}{{ reward }}{% endraw %} angewandt!"
+
+            },
+
+            {
+
+              tier: 2,
+
+              milestoneTitle: "5% Rabatt",
+
+              lockedRewardText: " Geben Sie {% raw %}{{ amount }}{% endraw %} mehr aus und erhalten Sie {% raw %}{{ reward }}{% endraw %}.",
+
+              unlockedRewardText: "{% raw %}{{ reward }}{% endraw %} angewandt!"
+
+            },
+
+            {
+
+              tier: 3,
+
+              milestoneTitle: "10% Rabatt",
+
+              lockedRewardText: " Geben Sie {% raw %}{{ amount }}{% endraw %} mehr aus und erhalten Sie {% raw %}{{ reward }}{% endraw %}.",
+
+              unlockedRewardText: "{% raw %}{{ reward }}{% endraw %} angewandt!"
+
+            },
+
+            
+
+          ],
+
+          shippingProtection: {
+
+            shipping_protection_title : "Versandversicherung",
+
+            shipping_protection_description : ""
+
+          },
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Einfache Größenwahl & Umtausch` // Final text translated
+
+              }
+
+          ]          
+
+        },
+
+        nl: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Eenvoudig ruilen van maat ` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        da: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Nem størrelsesbytte` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        it: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Cambio taglia facile` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        es: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Cambio de talla fácil` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        sv: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Enkel storleksbyte` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        fr: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Échange de taille facile` // Final text translated
+
+              }
+
+          ]           
+
+        }, 
+
+        no: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} 30 DAGERS FORNØYD GARANTI ` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        pl: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Łatwa wymiana rozmiaru` // Final text translated
+
+              }
+
+          ]           
+
+        },
+
+        en: {
+
+          customElements: [{
+
+                  selector: ".cart_footer-guarantee", // HTML Selector of the element you want to translate
+
+                  translation: `${customHTMLsvg} Easy Size Exchanges` // Final text translated
+
+              }
+
+          ]           
+
+        }         
+
+      }
+
+      
+
+    const customerLang = window.Shopify?.locale; 
+
+      
+
+    window.AMP_CART_LOADED = function(cart){
+
+      const customElement = AMP_customRewardTiersConf[customerLang].customElements[0]
+
+      
+
+      const customContainer = `<div class="amp-custom-container"><img src="{{ 'cherries-payments_86f629e1-aee2-4bc9-bdf7-b7e4e86237e7.svg' | file_url }}" alt="icons" style="width:100%; margin-top: 20px"><div class="cart_footer-guarantee">${customElement?.translation}</div></div>`
+
+      setTimeout(function () {
+
+        const chkBtn = document.querySelector(".amp-cart__footer-checkout-button")
+
+        chkBtn?.insertAdjacentHTML("afterend", customContainer);        
+
+      }, 1000);      
+
+    }  
+
+      
+
+    let mustUpdate = true
+
+    window.AMP_CART_OPENED = function(){
+
+      //Force update
+
+      if (!mustUpdate) return
+
+      setTimeout(function () {
+
+        console.log(document.querySelector(".amp-cart__line-quantity-selector-input"))
+
+        document.querySelector(".amp-cart__line-quantity-selector-input")?.focus();
+
+      }, 600);     
+
+      setTimeout(function () {
+
+        document.querySelector(".amp-cart__line-quantity-selector-input")?.blur();
+
+      }, 1000);   
+
+      mustUpdate = false
+
+    }
+
+     
+
+    window.AMP_CART_UPDATED = function(rawCart, cartTarget){
+
+      console.log("AMP Updated");
+
+      const el = document.querySelectorAll('[data-js-cart-count]'); // adjust the count selector as needed
+
+      console.log(el);
+
+      if (el) {
+
+        el.forEach(e => e.textContent = rawCart.item_count);     
+
+      }
+
+      
+
+      if(!cartTarget || !customerLang) return;
+
+      try {
+
+        const newBlocks = cartTarget.blocks.map((block) => {
+
+          if(block.type != "CartRewardsBlock") return block;
+
+          
+
+          
+
+          const newTiers = block.content.tiers.map((tier, idx) => {
+
+               if(!AMP_customRewardTiersConf[customerLang].rewards) return {...tier}
+
+              let { milestoneTitle, lockedRewardText, unlockedRewardText } = AMP_customRewardTiersConf[customerLang]?.rewards[idx];
+
+
+
+              console.log("here");
+
+              console.log( { 
+
+                ...tier, 
+
+                milestoneTitle,
+
+                lockedRewardText,
+
+                unlockedRewardText
+
+              })
+
+              
+
+              return { 
+
+                ...tier, 
+
+                milestoneTitle,
+
+                lockedRewardText,
+
+                unlockedRewardText
+
+              };
+
+          });
+
+            
+
+            return {
+
+              ...block,
+
+              content: {
+
+                ...block.content,
+
+                tiers: newTiers
+
+              },
+
+            }
+
+        });
+
+      
+
+        return {
+
+          ...cartTarget,
+
+          blocks: newBlocks,
+
+        }
+
+      } catch(e) {
+
+        console.log(e)
+
+      }
+
+      
+
+    }
+
+
+
+document.addEventListener(
+
+  "mouseup",
+
+  function (event) {
+
+	if (event.target.matches(".product-item__quick_add *, .product-form__cart-submit, .product-form__cart-submit *")){
+
+	  try {
+
+      AMP_API.OPEN_CART();
+
+	
+
+	  } catch (err) {
+
+	  }
+
+	}
+
+  },
+
+  false
+
+);
+
+</script>

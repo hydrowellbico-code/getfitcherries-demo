@@ -1,0 +1,97 @@
+{%- comment -%}
+  Static rebuild of the Judge.me "All reviews text" + "Featured carousel" app blocks (no app): same markup, reviews
+  are blocks, assets/judgeme-static.js draws the stars and runs the carousel arrows.
+{%- endcomment -%}
+{%- liquid
+  assign shop_rating = section.settings.rating | append: ''
+  assign rating_rounded = section.settings.rating | round: 1
+-%}
+<div
+  class="
+    apps
+    section
+    section--divider-none
+    section--vertical-padding-top-bottom
+      animation
+      animation--apps
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="apps"
+>
+  <div class="section-introduction animation--section-introduction"></div>
+  {%- if section.settings.show_text -%}
+  <div class="animation--item">
+      <div class="shopify-block shopify-app-block"><div class="jdgm-widget jdgm-all-reviews-text jdgm-all-reviews-text--style-branded" data-widget-name="all_reviews_text">
+  <a href="javascript:void(0)">
+    <span data-score="{{ shop_rating }}" class="jdgm-all-reviews-rating" data-gfc-branded><span class="jdgm-all-reviews-rating__score">{{ rating_rounded }}</span><span class="jdgm-all-reviews-rating__stars"><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span></span></span>
+    <span class="jdgm-all-reviews-text__text" data-score="{{ shop_rating }}" data-number-of-reviews="{{ section.settings.count }}" data-shop-rating="{{ shop_rating }}" data-shop-count="{{ section.settings.shop_count }}"></span><style>.jdgm-all-reviews-text .jdgm-all-reviews-rating:before { background-color: #E995A5; }.jdgm-all-reviews-text .jdgm-all-reviews-rating,.jdgm-all-reviews-text .jdgm-all-reviews-rating .jdgm-star,.jdgm-all-reviews-text .jdgm-all-reviews-text__text { color: #E995A5; }</style>
+  </a>
+</div>
+{%- comment -%} the runtime puts a link inside the text (a nested <a>, which the HTML parser would split) {%- endcomment -%}
+<script>(function () {
+  var s = document.currentScript.previousElementSibling.querySelector('.jdgm-all-reviews-text__text');
+  var a = document.createElement('a');
+  a.href = {{ section.settings.link | default: '/pages/customer-reviews' | json }};
+  a.textContent = {{ rating_rounded | append: ' out of 5 stars based on ' | append: section.settings.count | append: ' reviews' | json }};
+  s.appendChild(a);
+})();</script>
+</div>
+    </div>
+  {%- endif -%}
+  <div class="animation--item">
+      <div class="shopify-block shopify-app-block"><div style="margin:0 auto;max-width:1080px;">
+  <div class='jdgm-carousel-wrapper'>
+      <div class="jdgm-carousel-title-and-link">
+        <h2 class='jdgm-carousel-title'>{{ section.settings.title }}</h2>
+        <span class="jdgm-all-reviews-rating-wrapper" href="javascript:void(0)">
+          <span style="display:block" data-score='{{ shop_rating }}' class='jdgm-all-reviews-rating' aria-label='{{ shop_rating }} stars' tabindex='0' role='img'></span>
+          <span style="display: block" class='jdgm-carousel-number-of-reviews' data-number-of-reviews='{{ section.settings.count }}'>
+            {{ 'reviews.from_count' | t: count: section.settings.count }}
+          </span>
+        </span>
+      </div>
+    <section class='jdgm-widget jdgm-carousel jdgm-carousel--default-theme' data-widget-locale='en' data-jdgm-static-carousel> <style>.jdgm-carousel{display: none}</style> <style> .jdgm-xx{left:0}@media only screen and (min-width: 991px){.jdgm-carousel-wrapper .jdgm-carousel-item{width:20.0%}}.jdgm-carousel-item__timestamp{display:none !important}.jdgm-carousel-wrapper .jdgm-carousel-item__review{height:calc(72% - 2.7em)}.jdgm-carousel-wrapper .jdgm-carousel-item__product{height:0}.jdgm-carousel-wrapper .jdgm-carousel-item__review{height:calc(100% - 2.7em)}
+ </style> <style> .jdgm-carousel-wrapper h2.jdgm-carousel-title{font-family:"ITC Stepp";border-top:solid 1px #eee;padding-top:30px}
+ </style> <div class='jdgm-carousel__item-container'> <div class='jdgm-carousel__item-wrapper'>
+   {%- for block in section.blocks -%}
+     <div class='jdgm-carousel-item {% if block.settings.product_url == '/' %}jdgm--shop-review{% endif %}' {{ block.shopify_attributes }}> <div class='jdgm-carousel-item__review'> <div class='jdgm-carousel-item__review-rating' aria-label='{{ block.settings.rating }} stars' role='img'> {% for i in (1..5) %}<span class='jdgm-star jdgm--{% if i <= block.settings.rating %}on{% else %}off{% endif %}'></span>{% endfor %} </div> <div class='jdgm-carousel-item__review-content'> <div class='jdgm-carousel-item__review-title'>{{ block.settings.title }}</div> <div class='jdgm-carousel-item__review-body'>{{ block.settings.body }}</div> </div> </div> <div class='jdgm-carousel-item__reviewer-name-wrapper'> <div class='jdgm-carousel-item__reviewer-name jdgm-ellipsis'> {{ block.settings.author }} </div> <div class='jdgm-carousel-item__timestamp jdgm-ellipsis jdgm-spinner' data-time='{{ block.settings.date }}'> {{ block.settings.date }} </div> </div>  <a class='jdgm-carousel-item__product ' href='{{ block.settings.product_url }}'>  <div class='jdgm-carousel-item__product-title jdgm-ellipsis'> {{ block.settings.product_title }} </div> </a>  </div>
+   {%- endfor -%}
+ </div> </div> <div class='jdgm-carousel__arrows'> <div class='jdgm-carousel__left-arrow' tabindex="0" role="button" aria-label="Previous reviews"></div> <div class='jdgm-carousel__right-arrow' tabindex="0" role="button" aria-label="Next reviews"></div> </div> </section> <section>  </section>
+  </div>
+</div>
+</div>
+    </div></div>
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_base.css" rel="stylesheet" type="text/css" media="all">
+{% render 'judgeme-runtime-css' %}
+<script src="{{ 'judgeme-static.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Reviews carousel",
+  "settings": [
+    { "type": "checkbox", "id": "show_text", "label": "Show the rating summary line", "default": true },
+    { "type": "text", "id": "text", "label": "Summary text ([rating], [count])", "default": "Customers rate us [rating]/5 based on [count] reviews." },
+    { "type": "url", "id": "link", "label": "Summary link" },
+    { "type": "text", "id": "title", "label": "Carousel title", "default": "Let Cherries customers speak for us" },
+    { "type": "text", "id": "rating", "label": "Store rating", "default": "4.78" },
+    { "type": "number", "id": "count", "label": "Number of reviews", "default": 7561 },
+    { "type": "number", "id": "shop_count", "label": "Number of store reviews", "default": 152 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "title", "label": "Title", "default": "Review title" },
+        { "type": "richtext", "id": "body", "label": "Review", "default": "<p>Review text</p>" },
+        { "type": "text", "id": "author", "label": "Reviewer", "default": "Customer" },
+        { "type": "text", "id": "date", "label": "Date (MM/DD/YYYY)" },
+        { "type": "text", "id": "product_title", "label": "Product title" },
+        { "type": "text", "id": "product_url", "label": "Product link (relative URL)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews carousel", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

@@ -1,0 +1,376 @@
+{%- comment -%}
+  Markets: visitor geolocation + "We don't ship to <country>" modal (the live store does it with the Orbe app).
+  - First visit of a session (never against a manual choice): reads Shopify's /browsing_context_suggestions.json; when
+    the detected country has a market and differs from localization.country, the localization form is submitted for it
+    (the store then shows that market's currency, prices and catalogue). When the detected country has no market, the
+    modal below opens ("We don't ship to <country>" + country select + "Shop now").
+  - Markup and styles are the Orbe modal's (md-app-modal.css + the store's Orbe settings below); flags are Shopify's.
+  Rendered once from layout/theme.liquid.
+{%- endcomment -%}
+{{ 'md-app-modal.css' | asset_url | stylesheet_tag }}
+<style data-shopify>
+    .md-modal__content, .md-btn, .md-modal__formContent__select select, .md-form__select, .md-form__select__country__list-link, .md-form__select__language__list-link, .md-form__select__country__list-link-wrapper span, .md-form__select__language__list-link-wrapper span, .md-modal__bodyContent__text p {
+        font-size: 14px !important;
+    }
+
+    .md-modal__header__title span, .md-modal__header__title h2 {
+        font-size: 20px;
+    }
+
+    #md-app-embed__modal .md-modal__header__title span, #md-app-embed__modal .md-modal__header__title h2 {
+        color: #000000 !important;
+        line-height: 1.75em;
+    }
+
+    #md-app-embed__modal .md-form__select__search__input, #md-app-embed__modal .md-form__select, #md-app-embed__modal .md-form__select__country__list-link, #md-app-embed__modal .md-form__select__language__list-link, #md-app-embed__modal .md-form__select__country__list-link-wrapper span, #md-app-embed__modal .md-form__select__language__list-link-wrapper span {
+        color: #000000 !important;
+    }
+
+    #md-app-embed__modal .md-form__select__country__list-link:hover, #md-app-embed__modal .md-form__select__language__list-link:hover, #md-app-embed__modal .md-form__select__option--active .md-form__select__country__list-link {
+    background: rgba(0, 0, 0, 0.1) !important;
+    }
+
+    #md-app-embed__modal .md-form__select__search__input::placeholder {
+    color: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .md-btn__primary {
+        background: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    
+    .md-btn__primary:hover {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) !important;
+    }
+
+    .md-btn__primary:active {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) !important;
+    }
+
+    #md-app-embed__modal .md-form__select__search__input, #md-app-embed__modal .md-modal__content, #md-app-embed__modal .md-form__select__country__list, #md-app-embed__modal .md-form__select__language__list {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    #md-app-embed__modal .md-modal__bodyContent p {
+        color: #000000 !important;
+    }
+
+    #md-app-embed__modal .md-modal__footerPoweredLink {
+        color: #000000 !important;
+    }
+    .md-modal__footerContent {
+        text-align: right;
+    }
+    #md-app-embed__modal .md-modal-closeButton .md-icon__Svg {
+        fill: #5c5f62 !important;
+    }
+
+    #md-app-embed__modal .orbe-highlight-country__divider {
+        border-bottom: 1px solid #000000 !important;
+    }
+    #md-app-embed__modal .md-form__select, #md-app-embed__modal .md-form__select__country__list, #md-app-embed__modal .md-form__select__language__list {
+        border: 1px solid #000000 !important;
+    }
+    #md-app-embed__modal .md-form__select[aria-expanded="true"] {
+        border: 2px solid #000000 !important;
+    }
+    
+    #md-app-embed__modal .md-form__select {
+        background-image: url('data:image/svg+xml,<svg width="20" height="20" viewBox="0 0 20 20" fill="%23000000" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 14.0002C9.74401 14.0002 9.48801 13.9023 9.29301 13.7073L4.29301 8.70725C3.90201 8.31625 3.90201 7.68425 4.29301 7.29325C4.68401 6.90225 5.31601 6.90225 5.70701 7.29325L10 11.5862L14.293 7.29325C14.684 6.90225 15.316 6.90225 15.707 7.29325C16.098 7.68425 16.098 8.31625 15.707 8.70725L10.707 13.7073C10.512 13.9023 10.256 14.0002 10 14.0002Z" fill="%23000000"/></svg>') !important;
+    }
+    #md-app-embed__modal .md-form__select[aria-expanded="true"] {
+        background-image: url('data:image/svg+xml,<svg width="20" height="20" viewBox="0 0 20 20" fill="%23000000" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15 13.0002C14.744 13.0002 14.488 12.9023 14.293 12.7073L10 8.41425L5.70701 12.7073C5.31601 13.0982 4.68401 13.0982 4.29301 12.7073C3.90201 12.3163 3.90201 11.6842 4.29301 11.2933L9.29301 6.29325C9.68401 5.90225 10.316 5.90225 10.707 6.29325L15.707 11.2933C16.098 11.6842 16.098 12.3163 15.707 12.7073C15.512 12.9023 15.256 13.0002 15 13.0002Z" fill="%23000000"/></svg>') !important;
+    }
+        .md-modal__content {
+            width: 43.125em;
+            max-width: 100%;
+        }
+        .md-modal-closeButton {
+            position: absolute;
+            right: 0;
+            top: 0;
+            margin: 0 !important;
+            padding-top: 1.5em;
+            padding-right: 1.5em;
+        }
+        
+
+                .md-modal__grid__image {
+                    border-top-right-radius: .4em;
+                    border-bottom-right-radius: .4em;
+                }
+            
+        
+
+    .md-modal__grid {
+        display: grid;
+    }
+
+    @media (min-width: 65.25em) {
+        .md-modal__body {
+            display: block;
+        }
+    }
+    
+
+    
+@media (max-width: 48.0525em) {
+        .md-modal__content__img {
+            background-image: url("/cdn/shop/files/Cherries_White_Removed_Straps.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.8)
+        }
+
+        #md-app-embed__modal .md-icon__Svg {
+            fill: #FFFFFF;
+        }
+    }
+    
+
+         /* Custom CSS */ 
+
+#md-footer-selector__form__id > div:nth-child(6) {
+
+    display: none;
+
+}
+
+
+
+.md-footer-selector__content, .md-orbe-selector__content {
+
+ 	// max-width: 21em; 
+
+}
+
+
+
+div#md-footer-selector-block {
+
+    padding-left: 15px;
+
+    padding-right: 15px;
+
+}
+
+
+
+.weglot_switcher.default_dropdown .wgcurrent {
+
+    height: 40px;
+
+}
+
+
+
+.weglot_switcher.default_dropdown .wgcurrent {
+
+    border: 1px solid #000000;
+
+    list-style: none;
+
+}
+
+
+
+@media (max-width: 560px) {
+
+    #md-footer-selector__form__id>.md-modal__formContent__select {
+
+        margin-left: 0;
+
+        margin-right: 0;
+
+        margin-bottom: 10px;
+
+    }
+
+  
+
+  	div#weglot-switcher-1 {
+
+    	width: -webkit-fill-available;
+
+	}
+
+}
+
+
+
+.md-modal__grid__2 {
+
+    max-height: 16rem !important;
+
+}
+
+
+
+
+
+
+    
+
+    .md-modal__footer {
+        padding: 0.75em 1.5em 1.5em;
+    }
+        .md-modal__header__flag {
+            display: none !important;
+        }
+    
+    .md-modal__grid__2 {
+        max-height: 30rem;
+    }
+    
+
+    .md-modal__backdrop {
+    display: block !important;
+    }
+</style>{%- assign current_country = localization.country -%}
+<div class="md-app-embed  orbe--hidden" aria-hidden="true" id="md-app-embed__modal" data-nosnippet>
+  <div class="md-modal__container">
+    <div class="md-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="label-md-modal__dialog" tabindex="-1">
+      <div class="md-modal__content notranslate"><div class="md-modal__content__img"></div>
+        {%- form 'localization', id: 'md-modal__form__id' -%}
+        <div class="md-modal__grid">
+          <div class="md-modal__grid__1">
+            <div class="md-modal__header__flag">
+            </div>
+            <div class="md-modal__header">
+              <div class="md-modal__header__title">
+                <span id="label-md-modal__dialog" class="md-modal__header__title__span md-modal__header__custom__title" data-mdapptitle role="heading" aria-level="2" tabindex="-1">We don’t ship to {country}</span>
+              </div>
+              <button class="md-modal-closeButton md-modal-closeButtonAction" aria-label="Close" type="button">
+                <span class="md-icon">
+                  <span class="md-visuallyHidden"></span>
+                  <svg viewBox="0 0 20 20" class="md-icon__Svg" focusable="false" aria-hidden="true">
+                    <path d="m11.414 10 6.293-6.293a1 1 0 1 0-1.414-1.414L10 8.586 3.707 2.293a1 1 0 0 0-1.414 1.414L8.586 10l-6.293 6.293a1 1 0 1 0 1.414 1.414L10 11.414l6.293 6.293A.998.998 0 0 0 18 17a.999.999 0 0 0-.293-.707L11.414 10z"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="md-modal__body">
+              <div class="md-modal__bodyContent" id="md-modal__idBodyContent">
+                <p class="md-modal__bodyContent__text" data-mdapptext>Please select your shipping country.</p>
+                <div class="md-modal__bodyContent__helperText" data-mdapphelpertext>
+                </div>
+              </div>
+            </div>
+            <div class="md-modal__formContent notranslate" aria-describedby="md-modal__idBodyContent">
+              <div class="md-modal__formContent__select">
+                <span class="md-modal__formContent__selectLabel" id="label-md-form__country-code" data-mdappcountrylabel>Country</span>
+                <input name="country_code" type="hidden" id="orbe-country-selector-popup-id" value="{{ current_country.iso_code }}">
+                <button type="button" name="md-form__select__country__button" id="md-form__select__country" role="combobox"
+                        aria-haspopup="listbox" aria-labelledby="label-md-form__country-code" class="md-form__select"
+                        aria-expanded="false" aria-controls="orbeCountryList" data-value="{{ current_country.iso_code }}">
+                  <div class="md-form__select__country__list-link-wrapper">
+                    <div class="md-form__select__country__list__flag-wrapper">
+                      <div class="md-form__select__country__list-link__flag"><div class="md-form__select__img" style="background-image:url(https://cdn.shopify.com/static/images/flags/{{ current_country.iso_code | downcase }}.svg)"></div>
+                      </div>
+                    </div><span class="md-form__select__span">{{ current_country.name }} ({{ current_country.currency.iso_code }})</span></div>
+                </button>
+                <ul id="orbeCountryList" role="listbox" class="md-form__select__country__list " hidden>
+                  {%- for country in localization.available_countries -%}
+                    <li id="orbe-country-{{ country.iso_code }}" tabindex="-1" role="option" data-name="{{ country.name | escape }}" data-country="{{ country.iso_code }}">
+                      <span class="md-form__select__country__list-link"{% if country.iso_code == current_country.iso_code %} aria-current="true"{% endif %} data-countryname="{{ country.name | escape }}" data-currency="{{ country.currency.iso_code }}" data-country="{{ country.iso_code }}" data-value="{{ country.iso_code }}">
+                        <div class="md-form__select__country__list-link-wrapper">
+                          <div class="md-form__select__country__list__flag-wrapper">
+                            <div class="md-form__select__country__list-link__flag "><div class="md-form__select__img" style="background-image:url(https://cdn.shopify.com/static/images/flags/{{ country.iso_code | downcase }}.svg)"></div>
+                            </div>
+                          </div>
+                          <span class="md-form__select__span">{{ country.name }} ({{ country.currency.iso_code }})</span>
+                        </div>
+                      </span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+            <div class="md-modal__footer md-modal__footerImage">
+              <div class="md-modal__footerContent">
+                <button type="submit" class="md-btn md-btn__primary" id="md-btn__form__onSubmit" data-mdappctatext>Shop now</button>
+              </div>
+            </div>
+          </div>
+          <div class="md-modal__grid__2">
+            <img class="md-modal__grid__image" loading="lazy" width="204" height="401" src="{{ 'Cherries_White_Removed_Straps.png' | file_url }}" alt="">
+          </div>
+        </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+  <div class="md-modal__backdrop"></div>
+</div>
+
+<script>
+  (function () {
+    var modal = document.getElementById('md-app-embed__modal');
+    if (!modal) return;
+    var form = document.getElementById('md-modal__form__id');
+    var button = document.getElementById('md-form__select__country');
+    var list = document.getElementById('orbeCountryList');
+    var input = document.getElementById('orbe-country-selector-popup-id');
+    var current = {{ current_country.iso_code | json }};
+    var available = {};
+    list.querySelectorAll('li[data-country]').forEach(function (li) { available[li.dataset.country] = li; });
+
+    function open(name) {
+      var title = modal.querySelector('[data-mdapptitle]');
+      title.textContent = title.textContent.replace('{country}', name);
+      modal.classList.remove('orbe--hidden');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function close() {
+      modal.classList.add('orbe--hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      document.cookie = 'mdApp_cookieModalTime=true;path=/;max-age=' + 86400 * 7;
+    }
+    modal.querySelectorAll('.md-modal-closeButtonAction, .md-modal__backdrop').forEach(function (el) { el.addEventListener('click', close); });
+    button.addEventListener('click', function () {
+      var expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      list.hidden = expanded;
+    });
+    list.addEventListener('click', function (e) {
+      var li = e.target.closest('li[data-country]');
+      if (!li) return;
+      input.value = li.dataset.country;
+      button.dataset.value = li.dataset.country;
+      button.querySelector('.md-form__select__country__list-link-wrapper').innerHTML = li.querySelector('.md-form__select__country__list-link-wrapper').innerHTML;
+      list.querySelectorAll('[aria-current]').forEach(function (s) { s.removeAttribute('aria-current'); });
+      li.firstElementChild.setAttribute('aria-current', 'true');
+      button.setAttribute('aria-expanded', 'false');
+      list.hidden = true;
+    });
+
+    // a country chosen by the visitor (this modal, any other localization form) is never overridden
+    document.addEventListener('submit', function (e) {
+      if (e.isTrusted !== false && e.target.matches('form[action*="/localization"]')) {
+        try { localStorage.setItem('marketsManualChoice', '1'); } catch (err) {}
+      }
+    }, true);
+
+    var manual = false, checked = false;
+    try { manual = localStorage.getItem('marketsManualChoice') === '1'; checked = sessionStorage.getItem('marketsGeoChecked') === '1'; } catch (err) {}
+    if (manual || checked || /(?:^|; )mdApp_cookieModalTime=/.test(document.cookie)) return;
+    try { sessionStorage.setItem('marketsGeoChecked', '1'); } catch (err) {}
+
+    fetch({{ routes.root_url | append: '/browsing_context_suggestions.json' | replace: '//', '/' | json }} + '?country[enabled]=true&currency[enabled]=true', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var detected = data && data.detected_values && data.detected_values.country;
+        if (!detected || !detected.handle || detected.handle === current) return;
+        if (available[detected.handle]) {
+          input.value = detected.handle;
+          HTMLFormElement.prototype.submit.call(form);
+        } else {
+          open(detected.name || data.detected_values.country_name || detected.handle);
+        }
+      })
+      .catch(function () {});
+  })();
+</script>

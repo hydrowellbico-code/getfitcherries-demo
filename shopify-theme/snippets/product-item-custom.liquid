@@ -1,0 +1,126 @@
+{%- comment -%}
+  Cherries product card (collection grids, bestsellers carousel): colour bubbles, variant map for collection_script.js,
+  "ADD +" quick add, badge from product metafields (custom.card_badge / custom.card_badge_color), colour label.
+  product, product_url (optional)
+{%- endcomment -%}
+{%- liquid
+  assign url = product_url | default: product.url
+  assign current = product.selected_or_first_available_variant
+  assign second_image = product.media[1].preview_image
+  assign sizes = '(max-width: 720px) calc((90vw - 12px) /2), (max-width: 1400px) calc((93.4vw - (12px * 3)) / 4), 304px'
+-%}
+  <div
+    class="
+      product-item
+
+
+
+      animation
+      animation--item
+
+    "
+    style="--z-index-item: ;"
+  >
+    <div class="product-item__inner">
+      <div class="product-item__media {% if second_image %}product-item__media--multiple-images{% endif %}">
+        <a class="product-item__image-link" href="{{ url }}" aria-label="{{ product.title | escape }}">
+          {%- if product.featured_media -%}
+            {% render 'image', image: product.featured_media.preview_image, wrapper_class: 'product-item__image product-item__image--one', aspect_ratio: 'portrait', style: '--object-fit: cover;', sizes: sizes, min_width: 150, max_width: 800, crop_ratio: 1.5, alt: product.title %}
+          {%- else -%}
+            <div class="image product-item__image product-item__image--one aspect-ratio--portrait">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          {%- endif -%}
+          {%- if second_image -%}
+            {% render 'image', image: second_image, wrapper_class: 'product-item__image product-item__image--two', aspect_ratio: 'portrait', style: '--object-fit: cover;', sizes: sizes, min_width: 150, max_width: 800, crop_ratio: 1.5, disable_lazy_load_animation: true %}
+          {%- endif %}
+        </a>
+
+
+          <form method="post" action="/cart/add" >
+
+
+              <input class="product-items-config__js" type="hidden" name="id" {{ product.vendor | escape }} value="{{ current.id }}">
+              {%- unless product.has_only_default_variant %}
+                        <div class="product-item__quick_add" data-id="{{ product.id }}">{{ 'products.product.quick_add' | t }}</div>
+              {%- endunless %}
+
+          </form>
+
+
+        {% render 'product-item-badges', product: product %}
+      </div>
+
+
+      <div class="product-item_meta_box">
+        <div class="product-item__meta">
+            <div class="product-item__text ta-c ">
+
+            {%- unless product.has_only_default_variant %}
+            <div class="product-item_swatches">
+                {%- for option in product.options_with_values -%}
+                  {%- assign option_name = option.name | downcase -%}
+                  {%- if option_name == 'color' or option_name == 'colour' -%}
+                    {%- for value in option.values %}
+                            <div class="product-item_swatch_bubble {% if value == option.selected_value %}active{% endif %} {{ value | handleize }}" data-color-title="{{ value | escape }}" data-color="{{ value | handleize }}">
+                            </div>
+                    {%- endfor -%}
+                  {%- else %}
+                        <input type="hidden" data-value="{{ option.selected_value | handleize }}" class="product-item-swatch_config">
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- for variant in product.variants %}
+                    <input
+                        type="hidden"
+                        class="prod-variants__config"
+                        data-img="{{ variant.image | img_url: 'master' }}"
+                        data-id="{{ variant.id }}"
+                        data-title="{{ variant.title | handleize }}"
+                    >
+                {%- endfor %}
+            </div>
+            {%- endunless %}
+
+            {%- if product.metafields.custom.card_badge != blank %}
+                <p class="product-item_badge" style="background: {{ product.metafields.custom.card_badge_color | default: '#c12236' }}">
+                    {{ product.metafields.custom.card_badge }}
+                </p>
+            {%- endif %}
+
+              <h4 class="ff-body product-item__product-title fs-product-card-title"><a href="{{ url }}">{{ product.title }}</a></h4>
+
+              {%- if product.has_only_default_variant %}
+                <p class="produc-item_color_label">{{ product.metafields.custom.card_label }}</p>
+              {%- else %}
+                <p class="produc-item_color_label produc-items__colorlab">{{ current.option1 }}</p>
+              {%- endif %}
+
+              <!-- Start of Judge.me code -->
+              <a href="{{ url }}" class="product-item__rating-link">
+      <div class="jdgm-widget jdgm-preview-badge jdgm--done-setup" data-auto-install="false">
+        {% render 'judgeme-badge', product: product %}
+      </div>
+    </a>
+              <!-- End of Judge.me code -->
+
+              {%- assign price_min = product.price_min | money %}
+                <p class="product-item__price">
+                  {%- if product.compare_at_price > product.price %}
+                    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+                    {%- if product.price_varies %}
+<span class="sale">{{ 'products.product.from_price' | t: price: price_min }}</span>
+                    {%- else %}
+                      <s class="t-subdued">{{ product.compare_at_price | money }}</s>
+                      <span class="sale">{{ product.price | money }}</span>
+                    {%- endif %}
+                  {%- elsif product.price_varies %}
+{{ 'products.product.from_price' | t: price: price_min }}
+                  {%- else %}
+                    <span class="product-item__price">{{ product.price | money }}</span>
+                  {%- endif %}
+                  {% render 'unit-price', variant: current %}
+                </p>
+            </div></div>
+      </div>
+
+      <div class="product-item__hover-container"></div>
+    </div>
+  </div>

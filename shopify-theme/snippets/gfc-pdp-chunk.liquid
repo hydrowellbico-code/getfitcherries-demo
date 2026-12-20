@@ -1,0 +1,11 @@
+{%- comment -%} Generated: prints the data chunk asset of the product (handle without the gfc- prefix) {%- endcomment -%}
+{%- assign gfc_pdp_key = product.handle | remove_first: 'gfc-' -%}
+{%- case gfc_pdp_key -%}
+  {%- when '24-7-lift-cotton-edition-eu', '24-7-lift-eu', 'all-lift-no-limits-eu', 'all-you-eu', 'anytime-seamless-bundle-eu' -%}gfc-pdp-data-1.js
+  {%- when 'anytime-seamless-eu', 'anytime-strapless-bundle-eu', 'anytime-strapless-eu', 'ava-lift-up-bikini-top-and-bottom-copy' -%}gfc-pdp-data-2.js
+  {%- when 'ava-lift-up-bikini-top-and-bottom-copy-copy', 'bella-push-up-bikini-top-and-bottom-copy', 'bella-push-up-bikini-top-and-bottom-copy-copy', 'bestseller-bundle-eu' -%}gfc-pdp-data-3.js
+  {%- when 'bikini-1', 'bikini-2', 'bikini-4', 'boy-short', 'cherries-bra-washing-bag', 'classic-thong-copy', 'cotton-string-cu', 'date-night-bundle-eu' -%}gfc-pdp-data-4.js
+  {%- when 'date-night-lace-eu', 'essential-high-waist', 'essential-lace-thong', 'essential-thong', 'eternal-classic-lounge-set', 'freedom-fit-loungeset', 'gift-card', 'high-waisted-thong', 'lace-boyshort', 'lace-string', 'lace-string-copy' -%}gfc-pdp-data-5.js
+  {%- when 'lu-underwear', 'lush-lace-set', 'office-elegance-bundle-eu', 'office-elegance-eu', 'rosa-lift-up-bikini-top-and-bottom-copy', 'rosa-lift-up-bikini-top-and-bottom-copy-copy', 'seamless-classy-eu', 'second-skin-lounge-set', 'shaping-crop-top' -%}gfc-pdp-data-6.js
+  {%- when 'smooth-silhouette-eu', 'soft-scoop-bralette', 'sunday-lounge-plunge-bra', 'vip-care-kit', 'weekend-charm-racerback-eu', 'weekend-confidence-eu' -%}gfc-pdp-data-7.js
+{%- endcase -%}

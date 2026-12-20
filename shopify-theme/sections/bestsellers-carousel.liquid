@@ -1,0 +1,134 @@
+{%- liquid
+  assign products = section.settings.collection.products
+  if section.settings.products != blank
+    assign products = section.settings.products
+  endif
+-%}
+<link href="{{ 'bestsellers_carousel.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<div class="collection-grid_outer bestsellers-carousel-section {% if section.settings.hide_swatches %} bestsellers-carousel-section--hide-swatches{% endif %} ">
+    <div class="section mp_page-width-large">
+        {%- if section.settings.title != blank %}
+        <h2 class="bestsellers-carousel__title">{{ section.settings.title }}</h2>
+        {%- endif %}
+
+        
+
+        
+            <div class="collection-grid_car carouselCollection bestsellers_Carousel-wrapper-{{ section.id }}">
+                
+                <div class="swiper bestsellers_Carousel-container-{{ section.id }}">
+                    <div class="swiper-wrapper">
+                        {%- for product in products limit: section.settings.products_to_show %}
+                                <div class="swiper-slide collection-grid_card">
+                                     {% render 'product-item-custom', product: product %}
+                                </div>
+                        {%- endfor %}
+                    </div>
+
+                    <div class="collection-carousel-navigation">
+                        <div>
+                            <div class="swiper-pagination bestsellers_Carousel-pagination-{{ section.id }}"></div>
+                        </div>
+                        <div>
+                            <div class="swiper-button-prev bestsellers_Carousel-prev-{{ section.id }}">
+                                {%- if section.settings.arrow_prev != blank %}<img class="collection_Carousel-arrow" src="{{ section.settings.arrow_prev | image_url }}">{% endif %}
+                            </div>
+                            <div class="swiper-button-next bestsellers_Carousel-next-{{ section.id }}">
+                                {%- if section.settings.arrow_next != blank %}<img class="collection_Carousel-arrow" src="{{ section.settings.arrow_next | image_url }}">{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var sectionId = '{{ section.id }}';
+      var container = document.querySelector('.bestsellers_Carousel-container-' + sectionId);
+
+      if (!container) return;
+
+      if (typeof Swiper === 'undefined') {
+        console.warn('[bestsellers_carousel] Swiper is not loaded; carousel left as a static row.');
+        return;
+      }
+
+      var swiper = null;
+
+      function build() {
+        // The section starts display:none for the A/B test. Swiper measures the
+        // container at construction, so building while hidden gives every slide a
+        // width of 0 and leaves gaps once the test reveals it. Wait for real width.
+        if (!container.offsetWidth) return;
+
+        if (swiper) {
+          swiper.update();
+          return;
+        }
+
+        swiper = new Swiper(container, {
+          slidesPerView: 4.2,
+          slidesOffsetBefore: 48,
+          slidesOffsetAfter: 48,
+          spaceBetween: 20,
+          loop: false,
+          navigation: {
+            nextEl: '.bestsellers_Carousel-next-' + sectionId,
+            prevEl: '.bestsellers_Carousel-prev-' + sectionId,
+          },
+          pagination: {
+            el: '.bestsellers_Carousel-pagination-' + sectionId,
+            clickable: true,
+          },
+          breakpoints: {
+            0: {
+              slidesPerView: 1.5,
+              spaceBetween: 14,
+              slidesOffsetBefore: 18,
+              slidesOffsetAfter: 18,
+            },
+            768: {
+              slidesPerView: 3.4,
+              spaceBetween: 16,
+              slidesOffsetBefore: 18,
+              slidesOffsetAfter: 18,
+            },
+            1024: {
+              slidesPerView: 4.4,
+              spaceBetween: 20,
+              slidesOffsetBefore: 48,
+              slidesOffsetAfter: 48,
+            }
+          }
+        });
+      }
+
+      build();
+
+      // Re-measure when the A/B script unhides the section (0 -> real width).
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(build).observe(container);
+      } else {
+        window.addEventListener('resize', build);
+      }
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Bestsellers carousel",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Bestsellers" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "product_list", "id": "products", "label": "Products (instead of the collection)", "limit": 24 },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 8 },
+    { "type": "checkbox", "id": "hide_swatches", "label": "Hide colour bubbles", "default": true },
+    { "type": "image_picker", "id": "arrow_prev", "label": "Previous arrow image" },
+    { "type": "image_picker", "id": "arrow_next", "label": "Next arrow image" }
+  ],
+  "presets": [{ "name": "Bestsellers carousel" }]
+}
+{% endschema %}

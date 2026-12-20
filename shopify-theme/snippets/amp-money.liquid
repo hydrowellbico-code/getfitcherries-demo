@@ -1,0 +1,16 @@
+{%- comment -%} Amount in the AMP cart format (symbol + dot decimals, e.g. €29.95). Usage: {% render 'amp-money', cents: 2995 %} {%- endcomment -%}
+{%- liquid
+  assign amp_cents = cents | round
+  assign amp_negative = false
+  if amp_cents < 0
+    assign amp_negative = true
+    assign amp_cents = amp_cents | times: -1
+  endif
+  assign amp_whole = amp_cents | divided_by: 100
+  assign amp_frac = amp_cents | modulo: 100
+  if amp_frac < 10
+    assign amp_frac = '0' | append: amp_frac
+  endif
+-%}
+{%- if amp_negative %}-{% endif %}{{ cart.currency.symbol | default: '€' }}{{ amp_whole }}.{{ amp_frac }}
+{%- comment -%} no trailing newline {%- endcomment -%}

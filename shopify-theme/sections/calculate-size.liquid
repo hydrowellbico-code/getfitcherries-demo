@@ -1,0 +1,13 @@
+{%- comment -%} Size calculator (custom-size.js), same markup as the size chart popup of the product page. {%- endcomment -%}
+{% render 'size-calculator', calculator_id: section.id, shop_link: section.settings.shop_link, heading: section.settings.heading %}
+
+{% schema %}
+{
+  "name": "Size calculator",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (<br> = line break)", "default": "Calculate Your <br> Cherries Size" },
+    { "type": "url", "id": "shop_link", "label": "\"Shop Bras\" link", "default": "/collections/all" }
+  ],
+  "presets": [{ "name": "Size calculator" }]
+}
+{% endschema %}

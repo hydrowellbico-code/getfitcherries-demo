@@ -1,0 +1,163 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<section
+  data-section-id="{{ section.id }}"
+  data-section-type="collection"
+  data-layout-type="grid"
+  data-pagination-type="paginated"
+  data-collection-item-count="{{ collection.products_count }}"
+  data-collection-items-per-page="{{ section.settings.per_page }}"
+  data-collection-columns-desktop="{{ section.settings.columns_desktop }}"
+  data-collection-columns-mobile="{{ section.settings.columns_mobile }}"
+  data-enable-sticky-filter-sidebar="true"
+  class="
+    section
+    section--includes-product-items
+    section--full-width
+    collection
+    collection--pagination-paginated
+    collection--has-filter-bar
+      animation
+      animation--collection
+  "
+  style="
+    --collection-columns-desktop: {{ section.settings.columns_desktop }};
+    --collection-columns-mobile: {{ section.settings.columns_mobile }};
+  "
+><div class="collection__inner"><script type="application/json" data-tags>
+          {{ collection.all_tags | json }}
+      </script>
+        <div class="collection__container">
+          <div class="collection__content">
+            {% render 'filters', results: collection, clear_url: collection.url %}
+            <div class="collection__main-area"><div class="collection__window">
+                <div class="collection__loading" data-loading><div class="loader">
+  <div class="loader__wrap">
+    <div class="loader__bar"></div>
+  </div>
+</div>
+</div>
+                <div
+                  id="root"
+                  class="animation--collection-items"
+                  data-partial
+                  data-collection-products-count="{{ collection.products_count }}"
+                >
+                  <div
+                    class="
+                      collection__products
+                      collection__infinite-container
+                    "
+                  >
+                    {%- for product in collection.products -%}
+                      {%- assign product_url = product.url | within: collection -%}
+                      {% render 'product-item', product: product, product_url: product_url, initial: true %}
+                    {%- else -%}
+                      <p class="collection__empty fs-body-100">{{ 'collections.general.no_matches' | t }}</p>
+                    {%- endfor -%}
+                  </div>
+                    <div>
+                        {% render 'pagination', paginate: paginate, item_label: 'products' %}
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% render 'filter-drawer', results: collection, clear_url: collection.url, results_count: collection.products_count %}
+</div>
+</section>
+{%- endpaginate -%}
+<style>#shopify-section-{{ section.id }} {
+    --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+    --product-list-items-per-row: 0;
+    --product-list-grid: auto-flow dense / repeat(var(--product-list-items-per-row), minmax(0, 1fr));
+    --product-list-promo-grid-column: span ;
+    --content-over-media-gap: var(--spacing-8);
+  }
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+      --product-list-items-per-row: 2;
+      --product-list-promo-grid-column: span 1;
+    }
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-items-per-row: 0;
+      --product-list-promo-grid-column: span 2;
+    }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-items-per-row: ;
+    }
+  }
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-items-per-row: ;
+    }}
+</style>
+<style>
+a.content-over-media.h-full.rounded-sm img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+}
+  a.content-over-media.h-full.rounded-sm {
+    position: relative;
+}
+  .abs {
+    position: absolute;
+    bottom: 20px;
+    padding: 20px;
+    color: white;
+}
+  .product-list__promo{
+        grid-template-rows: subgrid;
+    grid-row: span 2;
+    gap: 0;
+    display: grid;
+  }
+  .product-item {
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    gap: 0;
+}
+  @media screen and (max-width: 769px) {
+  a.content-over-media.h-full.rounded-sm {
+    padding-bottom: 100%;
+}
+    .product-list__promo {
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    gap: 0;
+    display: grid;
+    grid-column: 1 / 3;
+    min-height: 200px;
+}
+  }
+  @media (min-width: 720px) {
+    .collection__products {
+        grid-template-rows: auto auto;
+        display: grid;
+        position: relative;
+        grid: auto-flow dense / repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr));
+    }
+    a.content-over-media.h-full.rounded-sm {
+    padding-bottom: 100%;
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Collection product grid",
+  "class": "collection-section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 16 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns (mobile)", "min": 1, "max": 3, "step": 1, "default": 2 }
+  ]
+}
+{% endschema %}

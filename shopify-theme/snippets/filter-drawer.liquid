@@ -1,0 +1,136 @@
+{%- comment -%} Stiletto filter / sort drawer (mobile). results, clear_url, results_count {%- endcomment -%}
+      <form class="filter-drawer popover" data-filter-modal-wrapper data-filter-form data-filter-drawer>{% if terms %}<input
+        type="hidden"
+        name="q"
+        id="SearchFilters--FilterDrawer"
+        value="{{ terms | escape }}"
+      >{% endif %}<div class="filter-drawer__wash" data-drawer-wash></div>{% if terms %}<input type="hidden" name="q" value="{{ terms | escape }}">
+      <input name="options[prefix]" type="hidden" value="last">{% endif %}<div
+        class="
+          filter-drawer__panel
+          animation
+          animation--filter-drawer
+        "
+        data-filter-modal="__tags"
+        aria-labelledby="modal-Filter"
+        aria-modal="true"
+        aria-hidden="true"
+      >
+        <div class="filter-drawer__content" data-scroll-lock-ignore>
+          <div class="filter-drawer__heading">
+            <h2
+              id="modal-Filter"
+              class="filter-drawer__title ff-heading fs-heading-4-base"
+              data-filter-drawer-title
+            >
+              {{ 'collections.filters.filter' | t }}
+</h2>
+            <button
+              type="button"
+              class="filter-drawer__close"
+              aria-label="{{ 'general.accessibility.close' | t }}"
+              data-close-icon
+            >
+              {% render 'icon-button', icon: 'close', small: true %}
+            </button>
+          </div>
+          {%- for filter in results.filters -%}
+            {%- assign group_id = filter.label | handleize -%}
+            <div class="filter-drawer__group animation--filter-drawer-item">
+  <button
+    type="button"
+    class="filter-drawer__group-toggle"
+    aria-expanded="false"
+    aria-controls="drawer-group-{{ group_id }}"
+    data-button="group_toggle"
+    data-drawer-group-toggle="{{ group_id }}"
+  >
+    <span class="filter-drawer__group-toggle-inner">
+      <span class="filter-drawer__group-toggle-label">
+        {{ filter.label }}
+</span></span>
+    {% render 'icon', icon: 'chevron' %}
+  </button>
+  <div
+    id="drawer-group-{{ group_id }}"
+    class="filter-drawer__group-filter-wrapper"
+    aria-hidden="true"
+    data-filter-type="{{ filter.type }}"
+  >
+    {%- if filter.type == 'price_range' -%}
+      {% render 'filter-price', filter: filter, location: 'drawer' %}
+    {%- else -%}<ul
+          class="filter-drawer__list"
+        >
+      {%- for value in filter.values -%}{% render 'filter-item', filter: filter, value: value, location: 'drawer' %}{%- endfor -%}
+    </ul>
+    {%- endif -%}
+  </div>
+</div>
+          {%- endfor %}
+        </div>
+        <div class="filter-drawer__footer animation--filter-drawer-item">
+          <div class="filter-drawer__footer-active-filters" data-scroll-lock-ignore><div class="active-filters" data-active-filters>
+<a
+    href="{{ clear_url }}"
+    class="active-filters__active-filter active-filters__clear no-transition btn btn--text-link fs-body-75"
+    data-clear-all-filters
+  >
+    <span>{{ 'collections.filters.clear_filters' | t }}</span>
+  </a>
+</div>
+</div>
+          <div class="filter-drawer__footer-buttons">
+            <button
+              type="button"
+              class="filter-drawer__button-clear btn btn--text-link fs-body-75"
+              data-button="clear-all"
+            >
+              {{ 'collections.filters.clear_all' | t }}
+            </button>
+            <p class="filter-drawer__results-count fs-body-50 fc" data-results-count>
+              {{ 'collections.filters.results_count' | t: count: results_count }}
+            </p>
+            <button type="button" class="filter-drawer__button-apply btn btn--primary" data-button="close">
+              {{ 'collections.filters.done' | t }}
+            </button>
+          </div>
+        </div>
+      </div><div
+        class="
+          filter-drawer__panel
+          filter-drawer__panel--sort
+          animation
+          animation--filter-drawer
+        "
+        data-filter-modal="__sort"
+        aria-labelledby="modal-Sort"
+        aria-modal="true"
+        aria-hidden="true"
+      >
+        <div class="filter-drawer__content" data-scroll-lock-ignore>
+          <div class="filter-drawer__heading">
+            <h2 id="modal-Sort" class="ff-heading fs-heading-4-base">
+              {{ 'collections.sorting.sort' | t }}
+            </h2>
+            <button
+              type="button"
+              class="filter-drawer__close"
+              aria-label="{{ 'general.accessibility.close' | t }}"
+              data-close-icon
+            >
+              {% render 'icon-button', icon: 'close', small: true %}
+            </button>
+          </div>
+          <div class="filter-drawer__group animation--filter-drawer-item">
+            <ul class="filter-drawer__list">{% render 'filter-sort-list', results: results, suffix: '--mobile' %}</ul>
+          </div>
+        </div>
+        <div class="filter-drawer__footer animation--filter-drawer-item">
+          <div class="filter-drawer__footer-buttons">
+            <button type="button" class="filter-drawer__button-apply btn btn--primary" data-button="close">
+              {{ 'collections.filters.done' | t }}
+            </button>
+          </div>
+        </div>
+      </div></form>

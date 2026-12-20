@@ -1,0 +1,178 @@
+{
+  "sections": {
+    "rich-text-1": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#ffefef",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Contact us",
+            "size": "1"
+          }
+        },
+        "spacer_1": {
+          "type": "spacer",
+          "settings": {
+            "height": 12
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We'd love to hear from you! Whether you have questions about our products, need assistance with your order, or just want to share your feedback, we're here to help.</p><p><strong>Send us a message:</strong></p><p>Fill out the form below, and our friendly customer support team will get back to you as soon as possible. Your satisfaction is our top priority, and we're dedicated to providing you with the best service. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "spacer_1",
+        "text_2"
+      ]
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Contact",
+        "text": "<p>You can expect a response within 48 hours</p>",
+        "button_label": "Submit",
+        "content_width": 850
+      },
+      "blocks": {
+        "text_0": {
+          "type": "text",
+          "settings": {
+            "label": "Name",
+            "is_required": true,
+            "full_width": false
+          }
+        },
+        "email_1": {
+          "type": "email",
+          "settings": {
+            "label": "Email",
+            "is_required": true,
+            "full_width": false
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "label": "Phone number",
+            "is_required": false,
+            "full_width": true
+          }
+        },
+        "textarea_3": {
+          "type": "textarea",
+          "settings": {
+            "label": "Message",
+            "is_required": true,
+            "full_width": true,
+            "placeholder": "Your message"
+          }
+        }
+      },
+      "block_order": [
+        "text_0",
+        "email_1",
+        "text_2",
+        "textarea_3"
+      ]
+    },
+    "rich-text-2": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "FAQ",
+            "size": "3"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Below are some of are common questions:</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1"
+      ]
+    },
+    "collapsible-row-list": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading_alignment": "left",
+        "title_style": "body",
+        "content_width": "850",
+        "padding": "bottom-only",
+        "divider": "none",
+        "animate": true
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I know if my order is confirmed?",
+            "content": "<p>We will send you a confirmation e-mail within 24 hours after you placed an order.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I change my shipping address after my order is placed?",
+            "content": "<p>If you filled in a wrong adress, please send us an e-mail no later than 12 hours after placing your order. Provide us with your order number and your full name. We will try to change the adress if we have not shipped out the order yet.</p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I cancel my order?",
+            "content": "<p>If you wish to cancel your order, please contact us within 12 hours after you placed the order. Provide your order number and full name. If we have not shipped it out yet, we can cancel the order for you. </p>"
+          }
+        },
+        "row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you ship internationally?",
+            "content": "<p>We ship worldwide.</p>"
+          }
+        },
+        "row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will it take until I receive my order?",
+            "content": "<p>Depending on where you are located, shipping times vary from 2 to 9 business days. Keep an eye on the track and trace code to stay updated.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    }
+  },
+  "order": [
+    "rich-text-1",
+    "contact-form",
+    "rich-text-2",
+    "collapsible-row-list"
+  ]
+}

@@ -1,0 +1,94 @@
+{%- comment -%}
+  Quick add popup of a collection product card (opened by "ADD +", driven by assets/collection_script.js).
+  product
+{%- endcomment -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+        <div class="collection-grid-card__quickadd" data-id="{{ product.id }}">
+            <div class="cgcq_inner">
+                <div class="cgcq_close">
+                    {%- if settings.quickadd_close_icon != blank %}
+                    <img src="{{ settings.quickadd_close_icon | image_url }}">
+                    {%- endif %}
+                </div>
+                <div class="cgcq_header">
+                    <div>
+                        <img class="cgcq_main_img" src="{{ product.featured_image | image_url }}">
+                    </div>
+                    <div>
+                        {%- if settings.quickadd_badge != blank %}
+                        <p class="cgcq_badge">{{ settings.quickadd_badge }}</p>
+                        {%- endif %}
+                        <h3 class="cgcq_title">{{ product.title }}</h3>
+                        {%- for variant in product.variants %}
+                            <div class="cgcq_price " {% unless variant.id == current.id %}style="display: none !important"{% endunless %} data-id="{{ variant.id }}">
+                                {%- if variant.compare_at_price > variant.price %}
+                                <s>
+                                    {{ variant.compare_at_price | money }}
+                                </s>
+                                {%- endif %}
+                                <span>
+                                    {{ variant.price | money }}
+                                </span>
+                            </div>
+                        {%- endfor %}
+                    </div>
+                </div>
+                {%- for variant in product.variants %}
+                    <input
+                        type="hidden"
+                        data-product-id="{{ product.id }}"
+                        class="cgcq_popup_config"
+                        data-id="{{ variant.id }}"
+                        data-title="{{ variant.title | handleize }}"
+                        data-img="{{ variant.image | img_url: 'master' }}"
+                    >
+                {%- endfor %}
+                {%- for box in (1..2) %}
+                <div class="cgcq_variant_box{% if box == 2 %} hidded{% endif %}" data-product-id="{{ product.id }}" data-id="{{ current.id }}">
+                    <p class="cgcq_option_label">
+                        <span>{{ 'products.product.select_variants' | t }}</span>
+                        <span>
+                            {%- if settings.quickadd_arrow_icon != blank %}
+                            <img src="{{ settings.quickadd_arrow_icon | image_url }}">
+                            {%- endif %}
+                        </span>
+                    </p>
+                    <div class="cgcq_config_inner">
+                        {%- for option in product.options_with_values %}
+                            {%- assign option_name = option.name | downcase %}
+                            <div class="cgcq_option">
+                                <p >{{ option.name }} <span class="cgcq_option__val">{{ option.selected_value }}</span></p>
+                                <div class="cgcq_option_select_Grid">
+                                    {%- for value in option.values %}
+                                        {%- if option_name == 'color' or option_name == 'colour' %}
+                                            <div class="cgcq_option_select color {% if value == option.selected_value %}active{% endif %}"
+                                                {% if box == 1 %}data-product-id="{{ product.id }}"
+                                                data-title-for="{{ value | escape }}"{% else %}data-title-for="{{ value | escape }}"
+                                                data-product-id="{{ product.id }}"{% endif %}
+                                                data-title="{{ value | handleize }}"
+                                            >
+                                            <img  class="cgcq_variant_color_img" data-title="{{ value | handleize }}" loading="lazy" src="{{ product.featured_image | image_url }}">
+                                            </div>
+                                        {%- else %}
+                                            <div class="cgcq_option_select size {% if value == option.selected_value %}active{% endif %}"
+                                                data-title-for="{{ value | escape }}"
+                                                data-product-id="{{ product.id }}"
+                                                data-title="{{ value | handleize }}"
+                                            >
+                                                <p>{{ value }}</p>
+                                            </div>
+                                        {%- endif %}
+                                    {%- endfor %}
+                                </div>
+                            </div>
+                        {%- endfor %}
+                    </div>
+                </div>
+                {%- endfor %}
+                <form method="post" action="/cart/add" class="product_popup-collection__form">
+                    <input class="product-items-config__js_first" type="hidden" name="id"  value="">
+                    <button type="submit" class="cgcq_atc_btnSubmitting" style="display: none">{{ 'products.product.add_to_bag' | t }}</button>
+                </form>
+                <div class="cgcq_atc_btn" >{{ 'products.product.add_to_bag' | t }}</div>
+            </div>
+        </div>

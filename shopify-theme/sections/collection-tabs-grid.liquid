@@ -1,0 +1,211 @@
+{%- comment -%}
+  Collection page grid with story-icon tabs (one "Tab" block per collection) and USP cards inserted after the 2nd,
+  5th and 8th product of every tab. Product cards link inside the current collection. Tabs and quick add popups are
+  driven by assets/collection_script.js.
+{%- endcomment -%}
+{%- liquid
+  assign tabs = section.blocks | where: 'type', 'tab'
+  assign usps = section.blocks | where: 'type', 'usp'
+  assign context = collection
+-%}
+{%- if section.settings.hide_swatches -%}
+<style>
+  /* Eerste poging via CSS — werkt als de app snel laadt */
+  .product-item_swatch_bubble,
+  [class*="swatch_bubble"],
+  [class*="color-swatch"],
+  .globo-swatch-container {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
+<script>
+  (function() {
+    // Wacht niet op DOMContentLoaded — start direct
+    function hideSwatches() {
+      const selectors = [
+        '.product-item_swatch_bubble',
+        '[class*="swatch_bubble"]',
+        '[class*="color-swatch"]',
+        '.globo-swatch-container',
+        '[data-swatch]'
+      ];
+      selectors.forEach(function(sel) {
+        document.querySelectorAll(sel).forEach(function(el) {
+          el.style.setProperty('display', 'none', 'important');
+          el.style.setProperty('visibility', 'hidden', 'important');
+        });
+      });
+    }
+
+    // Voer direct uit (voor vroeg geladen elementen)
+    hideSwatches();
+
+    // MutationObserver onderschept dynamisch geïnjecteerde swatches
+    var observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.addedNodes.length > 0) {
+          hideSwatches();
+        }
+      });
+    });
+
+    // Start zodra de DOM beschikbaar is
+    function startObserver() {
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+      // Stop na 10 seconden (pagina is dan volledig geladen)
+      setTimeout(function() {
+        observer.disconnect();
+        hideSwatches(); // Één laatste keer
+      }, 10000);
+    }
+
+    if (document.body) {
+      startObserver();
+    } else {
+      document.addEventListener('DOMContentLoaded', startObserver);
+    }
+  })();
+</script>
+{%- endif -%}
+<div class="collection-grid_outer">{{ 'collection-usp-card.css' | asset_url | stylesheet_tag }}
+<div class="section">
+        <div class="collection-grid_nag_container {% if section.settings.story_icons %}story-icons-enabled{% endif %}">
+            <div class="collection-grid_nav">
+                {% for block in tabs %}
+                    <div class="collections-grid-nav_block {% if forloop.first %}active{% endif %}" data-id="{{ block.id }}" {{ block.shopify_attributes }}>
+                        {% if section.settings.story_icons and block.settings.icon != blank %}
+                            <div class="story-icon-img">
+                                <img
+                                    src="{{ block.settings.icon | image_url: width: 250 }}"
+                                    alt="{{ block.settings.label | escape }}"
+                                    width="125"
+                                    height="125"
+                                    loading="eager"
+                                >
+                            </div>
+                        {% endif %}
+                        <p>{{ block.settings.label }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% for block in tabs %}
+          {%- assign tab_collection = block.settings.collection | default: collection -%}
+<div
+              class="collection-grid {% if usps.size > 0 %}collection-grid--has-usp{% endif %}{% unless forloop.first %} hidden{% endunless %}"
+              data-id="{{ block.id }}"
+              data-collection="{{ tab_collection.handle }}"
+            >
+            {%- for product in tab_collection.products limit: section.settings.products_per_tab -%}
+              {%- assign product_url = product.url | within: context -%}
+              <div class="collection-grid_card">
+                      {% render 'product-item-custom', product: product, product_url: product_url %}
+                    </div>
+              {%- liquid
+                assign usp_index = -1
+                case forloop.index
+                  when 2
+                    assign usp_index = 0
+                  when 5
+                    assign usp_index = 1
+                  when 8
+                    assign usp_index = 2
+                endcase
+                assign usp = nil
+                if usp_index >= 0
+                  assign usp = usps[usp_index]
+                endif
+              -%}
+              {%- if usp -%}
+                <div class="collection-grid_card collection-grid_card--usp">
+                            <div class="collection-usp-card" {{ usp.shopify_attributes }}>
+  <div class="collection-usp-card__content">
+    {%- if usp.settings.subtitle != blank -%}<p class="collection-usp-card__subtitle">{{ usp.settings.subtitle | escape }}</p>{%- endif -%}
+    <h3 class="collection-usp-card__title"{% if usp.settings.title_size != blank %} style="--desktop-title-font-size: {{ usp.settings.title_size }};"{% endif %}><span class="collection-usp-card__title-text">{{ usp.settings.title }}</span>
+      {%- if usp.settings.title_underline != blank -%}<span class="collection-usp-card__title-underline">
+            <span class="collection-usp-card__title-underline-inner">{{ usp.settings.title_underline }}</span>
+          </span>{%- endif -%}
+    </h3>
+    {%- if usp.settings.description != blank -%}<p class="collection-usp-card__description">{{ usp.settings.description }}</p>{%- endif -%}
+  </div>
+  {%- if usp.settings.image != blank -%}
+    {%- assign usp_mobile = usp.settings.image_mobile | default: usp.settings.image -%}
+    <div class="collection-usp-card__media" style="--desktop-image-bottom: {{ usp.settings.image_bottom }}px;">
+      <picture><source
+            media="(max-width: 678px)"
+            srcset="
+              {{ usp_mobile | image_url: width: 300 }} 300w,
+              {{ usp_mobile | image_url: width: 400 }} 400w,
+              {{ usp_mobile | image_url: width: 500 }} 500w,
+              {{ usp_mobile | image_url: width: 600 }} 600w
+            "
+            sizes="50vw"
+          >{{ usp.settings.image | image_url: width: 800 | image_tag: alt: usp.settings.title, widths: '300,400,500,600,700,800', loading: 'lazy', sizes: '(max-width: 678px) 50vw, 25vw', class: 'collection-usp-card__image' }}
+      </picture>
+    </div>
+  {%- endif -%}
+</div>
+
+                          </div>
+              {%- endif -%}
+            {%- endfor -%}
+</div>
+        {% endfor %}
+    </div>
+</div>
+
+{%- if section.settings.quick_add -%}
+  {%- for block in tabs -%}
+    {%- assign tab_collection = block.settings.collection | default: collection -%}
+    {%- for product in tab_collection.products limit: section.settings.products_per_tab -%}
+      {% render 'collection-quickadd', product: product %}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection tabs grid",
+  "settings": [
+    { "type": "checkbox", "id": "story_icons", "label": "Show tab icons", "default": true },
+    { "type": "range", "id": "products_per_tab", "label": "Products per tab", "min": 4, "max": 50, "step": 1, "default": 50 },
+    { "type": "checkbox", "id": "quick_add", "label": "Enable quick add popups", "default": true },
+    { "type": "checkbox", "id": "hide_swatches", "label": "Hide the colour swatches of the cards", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop All" },
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "collection", "id": "collection", "label": "Collection (empty = current collection)" }
+      ]
+    },
+    {
+      "type": "usp",
+      "name": "USP card",
+      "limit": 3,
+      "settings": [
+        { "type": "paragraph", "content": "USP cards are inserted after the 2nd, 5th and 8th product of every tab." },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Buy 2, " },
+        { "type": "text", "id": "title_underline", "label": "Underlined title end" },
+        { "type": "text", "id": "title_size", "label": "Desktop title size (CSS value)" },
+        { "type": "textarea", "id": "description", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "range", "id": "image_bottom", "label": "Desktop image offset", "min": -100, "max": 100, "step": 2, "unit": "px", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection tabs grid", "blocks": [{ "type": "tab" }] }]
+}
+{% endschema %}

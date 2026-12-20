@@ -1,0 +1,93 @@
+{%- comment -%} Product share button + popup (Stiletto social share block, live markup). {%- endcomment -%}
+<div
+  class="
+    social-share
+    social-sharing--align-horizontal-left
+    social-sharing--align-vertical-below
+  "
+>
+  <button
+    type="button"
+    class="btn btn--small social-share__button"
+    aria-expanded="false"
+    aria-controls="social-sharing--{{ product.handle }}"
+  ><span class="icon icon-new icon-share ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.04 8.828H4v14.414h15.845V8.828h-4.04M12 16.855V2.368M16 5.924l-4.024-4.316L7.95 5.924" stroke="currentColor" stroke-width="1.496" stroke-miterlimit="10"/></svg>
+</span>
+Share
+  </button>
+
+  <div
+    id="social-sharing--{{ product.handle }}"
+    class="social-sharing__popup"
+    aria-hidden="true"
+  >
+    <div class="social-share__input-wrapper">
+      <input
+        type="text"
+        class="social-share__input"
+        value="{{ product.url }}"
+        readonly
+      >
+
+      <button
+        type="button"
+        class="social-share__copy-url"
+        aria-label="Copy link"
+        data-url="{{ product.url }}"
+        data-error-message="Error copying link."
+        data-success-message="Link copied!"
+      ><span class="icon icon-new icon-copy ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.562 5.574H3.404v17.31h14.158V5.575z" stroke="currentColor" stroke-width="1.513" stroke-miterlimit="10"/>
+          <path d="M17.731 19.424h3.748V.919H7.326v4.655" stroke="currentColor" stroke-width="1.513" stroke-miterlimit="10"/></svg>
+</span>
+</button>
+
+      <div class="social-share__success-message social-share__success-message--hidden" role="alert">
+        Link copied!
+      </div>
+    </div>
+
+    <div class="social-share__icons">
+      <div class="share-icons" data-share="Share">
+  <a
+    target="_blank"
+    rel="noopener"
+    class="btn btn--x-small share-icons__icon"
+    href="//twitter.com/intent/tweet?text={{ product.title | url_param_escape }}&amp;url={{ product.url }}"
+  >
+    <span class="icon icon-new icon-twitter ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M13.903 10.464 21.348 2h-1.764l-6.465 7.35L7.955 2H2l7.808 11.114L2 21.99h1.764l6.828-7.761 5.452 7.76H22l-8.098-11.525Zm-2.417 2.747-.791-1.106L4.4 3.299h2.71l5.08 7.107.791 1.106 6.604 9.238h-2.71l-5.389-7.538Z"/></svg>
+</span>
+
+    <span class="share-icons__label">Post</span>
+  </a>
+  <a
+    target="_blank"
+    rel="noopener"
+    class="btn btn--x-small share-icons__icon"
+    href="//www.facebook.com/sharer.php?u={{ product.url }}"
+  >
+    <span class="icon icon-new icon-facebook ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12,2C6.477,2,2,6.477,2,12c0,5.013,3.693,9.153,8.505,9.876V14.65H8.031v-2.629h2.474v-1.749 c0-2.896,1.411-4.167,3.818-4.167c1.153,0,1.762,0.085,2.051,0.124v2.294h-1.642c-1.022,0-1.379,0.969-1.379,2.061v1.437h2.995 l-0.406,2.629h-2.588v7.247C18.235,21.236,22,17.062,22,12C22,6.477,17.523,2,12,2z" fill="currentColor" /></svg>
+</span>
+
+    <span class="share-icons__label">Share</span>
+  </a>
+  <a
+    target="_blank"
+    rel="noopener"
+    class="btn btn--x-small share-icons__icon"
+    href="//pinterest.com/pin/create/button/?url={{ product.url }}&amp;media={{ product.featured_image | image_url | split: '?' | first }}"
+  >
+    <span class="icon icon-new icon-pinterest ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12,2C6.477,2,2,6.477,2,12c0,4.237,2.636,7.855,6.356,9.312c-0.087-0.791-0.167-2.005,0.035-2.868 c0.182-0.78,1.172-4.971,1.172-4.971s-0.299-0.599-0.299-1.484c0-1.391,0.806-2.428,1.809-2.428c0.853,0,1.265,0.641,1.265,1.408 c0,0.858-0.546,2.141-0.828,3.329c-0.236,0.996,0.499,1.807,1.481,1.807c1.777,0,3.143-1.874,3.143-4.579 c0-2.394-1.72-4.068-4.177-4.068c-2.845,0-4.515,2.134-4.515,4.34c0,0.859,0.331,1.781,0.744,2.282 c0.082,0.099,0.093,0.186,0.069,0.287c-0.076,0.316-0.244,0.995-0.277,1.134c-0.043,0.183-0.145,0.222-0.334,0.133 c-1.249-0.582-2.03-2.408-2.03-3.874c0-3.154,2.292-6.052,6.608-6.052c3.469,0,6.165,2.472,6.165,5.776 c0,3.447-2.173,6.22-5.189,6.22c-1.013,0-1.966-0.527-2.292-1.148c0,0-0.502,1.909-0.623,2.378 c-0.226,0.868-0.835,1.958-1.243,2.622C9.975,21.843,10.969,22,12,22c5.522,0,10-4.478,10-10S17.523,2,12,2z" fill="currentColor" /></svg>
+</span>
+
+    <span class="share-icons__label">Pin it</span>
+  </a>
+</div>
+
+    </div>
+  </div>
+</div>

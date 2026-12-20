@@ -1,0 +1,107 @@
+{%- comment -%} "Complete the look" upsell of the product page. block, ctl_product {%- endcomment -%}
+{%- liquid
+  assign ctl_variant = ctl_product.selected_or_first_available_variant
+  assign color_option = nil
+  assign size_option = nil
+  for option in ctl_product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'color' or option_name == 'colour'
+      assign color_option = option
+    elsif option_name contains 'size'
+      assign size_option = option
+    endif
+  endfor
+  assign ctl_image = ctl_variant.featured_image | default: ctl_product.featured_image
+-%}
+{{ 'product_bra.css' | asset_url | stylesheet_tag }}
+<div class="ctl-module" data-ctl-block data-handle="{{ ctl_product.handle }}" {{ block.shopify_attributes }}>
+  <h2 class="ctl-heading">{{ block.settings.heading }}</h2>
+  <div class="ctl-card">
+    <a href="{{ ctl_product.url }}" class="ctl-image-link" tabindex="-1" aria-hidden="true">
+      <div class="ctl-image-wrap">
+        {%- if ctl_image -%}{{ ctl_image | image_url: width: 300 | image_tag: widths: '80,150,300', width: 300, height: 300, loading: 'lazy', class: 'ctl-image', sizes: '(max-width: 768px) 80px, 150px' }}{%- endif -%}
+      </div>
+    </a>
+
+    <div class="ctl-info">
+      <a href="{{ ctl_product.url }}" class="ctl-title">{{ ctl_product.title }}</a>
+      <div class="ctl-selectors">
+        {%- if color_option -%}
+          <div class="ctl-color-row">
+              <span class="ctl-label">{{ color_option.name }}:</span>
+              <div class="ctl-color-selector">
+                <button type="button" class="ctl-dropdown-trigger" data-dropdown="color" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="ctl-swatch" data-color="{{ color_option.selected_value | escape }}"></span>
+                  <span class="ctl-color-name">{{ color_option.selected_value }}</span>
+                  {% render 'pdp-svg', icon: 'ctl-chevron' %}
+                </button>
+                <div class="ctl-dropdown ctl-dropdown-hidden" data-dropdown-list="color" role="listbox">
+                  {%- for value in color_option.values -%}<button type="button"
+                            class="ctl-color-option{% if value == color_option.selected_value %} ctl-option-active{% endif %}"
+                            data-color="{{ value | escape }}"
+                            role="option">
+                      <span class="ctl-option-swatch" data-color="{{ value | escape }}"></span>
+                      <span>{{ value }}</span>
+                    </button>{%- endfor -%}
+                </div>
+              </div>
+            </div>
+        {%- endif -%}
+        {%- if size_option -%}
+          <div class="ctl-size-row">
+              <span class="ctl-label">{{ size_option.name }}:</span>
+              <div class="ctl-size-selector">
+                <button type="button" class="ctl-dropdown-trigger" data-dropdown="size" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="ctl-size-name">{{ size_option.selected_value }}</span>
+                  {% render 'pdp-svg', icon: 'ctl-chevron' %}
+                </button>
+                <div class="ctl-dropdown ctl-dropdown-hidden" data-dropdown-list="size" role="listbox">
+                  {%- for variant in ctl_product.variants -%}
+                    {%- if color_option == nil or variant.options[color_option.position0] == color_option.selected_value -%}<button type="button"
+                              class="ctl-size-option{% if variant.id == ctl_variant.id %} ctl-option-active{% endif %}{% unless variant.available %} ctl-size-unavailable{% endunless %}"
+                              data-variant-id="{{ variant.id }}"
+                              role="option">
+                        {{ variant.options[size_option.position0] }}
+                      </button>{%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+        {%- endif -%}
+      </div>
+      <div class="ctl-price-atc">
+        <div class="ctl-price">
+          {%- if ctl_variant.compare_at_price > ctl_variant.price -%}<s class="ctl-price-compare">{{ ctl_variant.compare_at_price | money }}</s>
+            {% endif %}<span class="ctl-price-current">{{ ctl_variant.price | money }}</span></div>
+        {%- assign ctl_form_id = 'ctl-product-form-' | append: block.id -%}
+        {%- form 'product', ctl_product, id: ctl_form_id, class: 'ctl-form', data-type: 'add-to-cart-form' -%}<input type="hidden" name="quantity" value="1">
+          <input
+            type="hidden"
+            name="id"
+            value="{{ ctl_variant.id }}"
+            class="product-variant-id"
+          >
+          <button type="submit"
+                  name="add"
+                  class="ctl-atc-btn"
+                  aria-label="{{ 'products.product.add_to_cart' | t }}">{% render 'pdp-svg', icon: 'ctl-cart' %}</button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+  <span class="ctl-sold-out-text" hidden>{{ 'products.product.sold_out' | t }}</span>
+  {%- for variant in ctl_product.variants -%}
+    {%- assign variant_image = variant.featured_image | default: ctl_product.featured_image -%}
+    <input type="hidden" class="ctl-variant-data"
+           data-id="{{ variant.id }}"
+           data-option1="{{ variant.option1 | escape }}"
+           data-option1-handle="{{ variant.option1 | handleize }}"
+           data-option2="{{ variant.option2 | escape }}"
+           data-option2-handle="{{ variant.option2 | handleize }}"
+           data-available="{{ variant.available }}"
+           data-price="{{ variant.price | money }}"
+           data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+           data-image="{% if variant_image %}{{ variant_image | image_url: width: 300 }}{% endif %}">
+  {%- endfor -%}
+</div>
+<script src="{{ 'complete-the-look.js' | asset_url }}"></script>

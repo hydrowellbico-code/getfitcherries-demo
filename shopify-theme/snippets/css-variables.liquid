@@ -1,0 +1,303 @@
+{%- comment -%} Stiletto font faces + :root settings (values = live store). The font sizes are the values Stiletto
+  computes for the live 45px heading / 17px body bases (kept static). {%- endcomment -%}
+{%- liquid
+  assign body_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+  assign body_italic = settings.type_body_font | font_modify: 'style', 'italic'
+  assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
+  assign heading_regular = settings.type_heading_font | font_modify: 'weight', '400'
+  assign color_background_meta = settings.color_background | color_darken: 4
+  assign color_background_darker_meta = settings.color_background | color_darken: 9
+-%}
+<style>
+  {{ settings.type_logo_font | font_face: font_display: 'swap' }}
+
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+
+  {{ heading_regular | font_face: font_display: 'swap' }}
+
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+
+  {{ body_bold | font_face: font_display: 'swap' }}
+
+  {{ body_italic | font_face: font_display: 'swap' }}
+
+  {{ body_bold_italic | font_face: font_display: 'swap' }}
+
+
+  :root {
+    --color-text: {{ settings.color_text }};
+    --color-text-8-percent: {{ settings.color_text | color_modify: 'alpha', 0.08 }};  
+    --color-text-alpha: {{ settings.color_text | color_modify: 'alpha', 0.35 }};
+    --color-text-meta: {{ settings.color_text | color_modify: 'alpha', 0.6 }};
+    --color-text-link: {{ settings.color_text_link }};
+    --color-text-error: {{ settings.color_text_error }};
+    --color-text-success: {{ settings.color_text_success }};
+
+    --color-background: {{ settings.color_background }};
+    --color-background-semi-transparent-80: {{ settings.color_background | color_modify: 'alpha', 0.8 }};
+    --color-background-semi-transparent-90: {{ settings.color_background | color_modify: 'alpha', 0.9 }};
+
+    --color-background-transparent: {{ settings.color_background | color_modify: 'alpha', 0 }};
+    --color-border: {{ settings.color_border }};
+    --color-border-meta: {{ settings.color_border | color_modify: 'alpha', 0.6 }};
+    --color-overlay: {{ settings.color_overlay | color_modify: 'alpha', 0.7 }};
+
+    --color-background-meta: {{ color_background_meta }};
+    --color-background-meta-alpha: {{ color_background_meta | color_modify: 'alpha', 0.6 }};
+    --color-background-darker-meta: {{ color_background_darker_meta }};
+    --color-background-darker-meta-alpha: {{ color_background_darker_meta | color_modify: 'alpha', 0.6 }};
+    --color-background-placeholder: {{ color_background_darker_meta }};
+    --color-background-placeholder-lighter: {{ settings.color_background | color_darken: 6 }};
+    --color-foreground-placeholder: {{ settings.color_text | color_modify: 'alpha', 0.4 }};
+
+    --color-border-input: {{ settings.color_border_input }};
+    --color-border-input-alpha: {{ settings.color_border_input | color_modify: 'alpha', 0.25 }};
+    --color-text-input: {{ settings.color_text_input }};
+    --color-text-input-alpha: {{ settings.color_text_input | color_modify: 'alpha', 0.04 }};
+
+    --color-text-button: {{ settings.color_text_button }};
+
+    --color-background-button: {{ settings.color_background_button }};
+    --color-background-button-alpha: {{ settings.color_background_button | color_modify: 'alpha', 0.6 }};
+    --color-background-outline-button-alpha: {{ settings.color_background_button | color_modify: 'alpha', 0.1 }};
+    --color-background-button-hover: {{ settings.color_background_button | color_lighten: 20 }};
+
+    --color-icon: {{ settings.color_text | color_modify: 'alpha', 0.4 }};
+    --color-icon-darker: {{ settings.color_text | color_modify: 'alpha', 0.6 }};
+
+    --color-text-sale-badge: {{ settings.color_text_sale_badge }};
+    --color-background-sold-badge: {{ settings.color_background_sold_badge }};
+    --color-text-sold-badge: {{ settings.color_text_sold_badge }};
+
+    --color-text-header: {{ settings.color_text_header }};
+    --color-text-header-half-transparent: {{ settings.color_text_header | color_modify: 'alpha', 0.5 }};
+
+    --color-background-header: {{ settings.color_background_header }};
+    --color-background-header-transparent: {{ settings.color_background_header | color_modify: 'alpha', 0 }};
+    --color-icon-header: {{ settings.color_icon_header }};
+    --color-shadow-header: {{ settings.color_shadow_header | color_modify: 'alpha', 0.15 }};
+
+    --color-background-footer: {{ settings.color_background_footer }};
+    --color-text-footer: {{ settings.color_text_footer }};
+    --color-text-footer-subdued: {{ settings.color_text_footer | color_modify: 'alpha', 0.7 }};
+
+    --color-products-sale-price: {{ settings.color_products_sale_price }};
+    --color-products-rating-star: {{ settings.color_products_rating_star }};
+
+    --color-products-stock-good: {{ settings.color_products_stock_good }};
+    --color-products-stock-medium: {{ settings.color_products_stock_medium }};
+    --color-products-stock-bad: {{ settings.color_products_stock_bad }};
+    --color-products-stock-bad: {{ settings.color_products_stock_bad }};
+
+    --font-logo: {{ settings.type_logo_font.family }}, {{ settings.type_logo_font.fallback_families }};
+    --font-logo-weight: {{ settings.type_logo_font.weight }};
+    --font-logo-style: {{ settings.type_logo_font.style }};
+    --logo-text-transform: {{ settings.logo_text_transform }};
+    --logo-letter-spacing: 0.0em;
+
+    --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading-weight: {{ settings.type_heading_font.weight }};
+    --font-heading-style: {{ settings.type_heading_font.style }};
+    --font-heading-text-transform: {{ settings.heading_text_transform }};
+    --font-heading-base-letter-spacing: 0.0em;
+    --font-heading-base-size: 45px;
+
+    --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-body-weight: {{ settings.type_body_font.weight }};
+    --font-body-style: {{ settings.type_body_font.style }};
+    --font-body-italic: italic;
+    --font-body-bold-weight: {{ body_bold.weight | default: 700 }};
+    --font-body-base-letter-spacing: 0.0em;
+    --font-body-base-size: 17px;
+
+    /* Typography */
+    --line-height-heading: 1.1;
+    --line-height-subheading: 1.33;
+    --line-height-body: 1.5;
+
+    --logo-font-size: 
+clamp(1.4rem, 1.1513812154696133rem + 1.0607734806629836vw, 2.0rem)
+;
+
+    --font-size-navigation-base: 17px;
+    --font-navigation-base-letter-spacing: -0.005em;
+    --font-navigation-base-text-transform: none;
+
+    --font-size-heading-display-1: 
+clamp(3.375rem, 3.0253798342541436rem + 1.4917127071823204vw, 4.21875rem)
+;
+    --font-size-heading-display-2: 
+clamp(2.99925rem, 2.6885542127071824rem + 1.3256353591160221vw, 3.7490625rem)
+;
+    --font-size-heading-display-3: 
+clamp(2.62485rem, 2.352938743093923rem + 1.1601546961325968vw, 3.2810625rem)
+;
+    --font-size-heading-1-base: 
+clamp(2.25rem, 2.0169198895027622rem + 0.9944751381215469vw, 2.8125rem)
+;
+    --font-size-heading-2-base: 
+clamp(1.96875rem, 1.7648049033149171rem + 0.8701657458563536vw, 2.4609375rem)
+;
+    --font-size-heading-3-base: 
+clamp(1.6875rem, 1.5126899171270718rem + 0.7458563535911602vw, 2.109375rem)
+;
+    --font-size-heading-4-base: 
+clamp(1.31175rem, 1.1758642955801104rem + 0.579779005524862vw, 1.6396875rem)
+;
+    --font-size-heading-5-base: 
+clamp(1.125rem, 1.0084599447513811rem + 0.4972375690607734vw, 1.40625rem)
+;
+    --font-size-heading-6-base: 
+clamp(0.936rem, 0.8390386740331491rem + 0.4137016574585636vw, 1.17rem)
+;
+    --font-size-body-400: 
+clamp(1.68161875rem, 1.6449448895027625rem + 0.15647513812154695vw, 1.770125rem)
+;
+    --font-size-body-350: 
+clamp(1.569578125rem, 1.535347720994475rem + 0.14604972375690609vw, 1.6521875rem)
+;
+    --font-size-body-300: 
+clamp(1.4575375rem, 1.4257505524861878rem + 0.1356243093922652vw, 1.53425rem)
+;
+    --font-size-body-250: 
+clamp(1.345496875rem, 1.3161533839779005rem + 0.1251988950276243vw, 1.4163125rem)
+;
+    --font-size-body-200: 
+clamp(1.23345625rem, 1.2065562154696132rem + 0.11477348066298342vw, 1.298375rem)
+;
+    --font-size-body-150: 
+clamp(1.121415625rem, 1.096959046961326rem + 0.10434806629834253vw, 1.1804375rem)
+;
+    --font-size-body-100: 
+clamp(1.009375rem, 0.9873618784530387rem + 0.09392265193370165vw, 1.0625rem)
+;
+    --font-size-body-75: 
+clamp(0.896325rem, 0.8767773480662984rem + 0.08340331491712707vw, 0.9435rem)
+;
+    --font-size-body-60: 
+clamp(0.829908125rem, 0.8118089364640884rem + 0.07722320441988952vw, 0.8735875rem)
+;
+    --font-size-body-50: 
+clamp(0.784284375rem, 0.7671801795580111rem + 0.0729779005524862vw, 0.8255625rem)
+;
+    --font-size-body-25: 
+clamp(0.72876875rem, 0.7128752762430939rem + 0.0678121546961326vw, 0.767125rem)
+;
+    --font-size-body-20: 
+clamp(0.67224375rem, 0.6575830110497237rem + 0.06255248618784531vw, 0.707625rem)
+;
+
+    /* Buttons */
+    
+      --button-padding-multiplier: 1;
+      --font-size-button: var(--font-size-body-50);
+      --font-size-button-x-small: var(--font-size-body-25);
+    
+
+    --font-button-text-transform: {{ settings.button_text_transform }};
+    --button-letter-spacing: 0.05em;
+    --line-height-button: 1.45;
+
+    /* Product badges */
+    
+      --font-size-product-badge: var(--font-size-body-20);
+    
+
+    --font-product-badge-text-transform: {{ settings.product_badge_text_transform }};
+
+    /* Product listing titles */
+    
+      --font-size-listing-title: var(--font-size-body-60);
+    
+
+    --font-product-listing-title-text-transform: {{ settings.product_listing_title_text_transform }};
+    --font-product-listing-title-base-letter-spacing: 0.05em;
+
+    /* Shopify pay specific */
+    --payment-terms-background-color: {{ color_background_meta }};
+  }
+
+  @supports not (font-size: clamp(10px, 3.3vw, 20px)) {
+    :root {
+      --logo-font-size: 
+1.7rem
+;
+      --font-size-heading-display-1: 
+3.796875rem
+;
+      --font-size-heading-display-2: 
+3.37415625rem
+;
+      --font-size-heading-display-3: 
+2.95295625rem
+;
+      --font-size-heading-1-base: 
+2.53125rem
+;
+      --font-size-heading-2-base: 
+2.21484375rem
+;
+      --font-size-heading-3-base: 
+1.8984375rem
+;
+      --font-size-heading-4-base: 
+1.47571875rem
+;
+      --font-size-heading-5-base: 
+1.265625rem
+;
+      --font-size-heading-6-base: 
+1.053rem
+;
+      --font-size-body-400: 
+1.725871875rem
+;
+      --font-size-body-350: 
+1.6108828125rem
+;
+      --font-size-body-300: 
+1.49589375rem
+;
+      --font-size-body-250: 
+1.3809046875rem
+;
+      --font-size-body-200: 
+1.265915625rem
+;
+      --font-size-body-150: 
+1.1509265625rem
+;
+      --font-size-body-100: 
+1.0359375rem
+;
+      --font-size-body-75: 
+0.9199125rem
+;
+      --font-size-body-60: 
+0.8517478125rem
+;
+      --font-size-body-50: 
+0.8049234375rem
+;
+      --font-size-body-25: 
+0.747946875rem
+;
+      --font-size-body-20: 
+0.689934375rem
+;
+    }
+  }.product-badge[data-handle="responsible"]{
+        color: #3c9342;
+      }
+
+.product-badge[data-handle="best-seller"]{
+        color: #7e6b45;
+      }
+
+.product-badge[data-handle="new"]{
+        color: #000000;
+      }
+
+
+
+</style>

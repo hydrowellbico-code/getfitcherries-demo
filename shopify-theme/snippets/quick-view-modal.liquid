@@ -1,0 +1,42 @@
+<div
+  class="
+    quick-product--wrap
+    modal
+    popover
+    is-fixed
+    
+    
+      animation
+      animation--quick-view
+      animation--quick-view-revealed
+    
+  "
+  aria-modal="true"
+  
+    aria-hidden="true"
+  
+  data-quick-view-modal
+>
+  <div class="modal__wash"></div>
+
+  <div class="quick-product--modal__inner modal__inner">
+    <div class="quick-view-modal__content empty">
+      <h3 class="quick-view-modal-loading-indicator">
+    <div class="loader">
+  <div class="loader__wrap">
+    <div class="loader__bar"></div>
+  </div>
+</div>
+
+  </h3>
+    </div>
+    <button
+      type="button"
+      data-modal-close
+      class="modal__close-icon"
+      aria-label="Close"
+    >
+      {% render 'icon-button', icon: 'close', small: true %}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+{%- comment -%} Price range filter (Stiletto noUiSlider range). filter, location {%- endcomment -%}
+{%- liquid
+  assign max = filter.range_max | divided_by: 100.0 | ceil
+  assign low = filter.min_value.value | divided_by: 100.0 | default: 0
+  assign high = filter.max_value.value | divided_by: 100.0 | default: max
+-%}
+<div class="filter-price-range" data-price-range data-location="{{ location }}">
+  <div class="filter-price-range__slider" data-range-slider data-min="0" data-max="{{ max }}"></div>
+  <div class="filter-price-range__inputs">
+    <label class="filter-price-range__input">
+      <span class="visually-hidden">{{ 'collections.filters.from' | t }}</span>
+      <span class="filter-price-range__currency">{{ cart.currency.symbol }}</span>
+      <input class="input" type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ max }}" placeholder="0" {% if filter.min_value.value %}value="{{ low }}"{% endif %} data-range-input data-range-lower>
+    </label>
+    <label class="filter-price-range__input">
+      <span class="visually-hidden">{{ 'collections.filters.to' | t }}</span>
+      <span class="filter-price-range__currency">{{ cart.currency.symbol }}</span>
+      <input class="input" type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ max }}" placeholder="{{ max }}" {% if filter.max_value.value %}value="{{ high }}"{% endif %} data-range-input data-range-upper>
+    </label>
+  </div>
+</div>

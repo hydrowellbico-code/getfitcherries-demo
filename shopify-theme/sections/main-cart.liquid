@@ -1,0 +1,255 @@
+<div
+  class="cart page"
+  data-section-id="{{ section.id }}"
+  data-section-type="cart"
+>
+  <div class="cart__container page__inner">
+  {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" data-form novalidate class="cart__form" id="cart-form">
+        <div class="cart__form-items" js-cart-items>
+          <div class="cart__form-header">
+            <h1 class="cart__form-title ff-heading fs-heading-1-base">{{ 'cart.general.title' | t }}</h1>
+            <span class="cart__form-item-count fs-body-100">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</span>
+          </div>
+          {%- for item in cart.items -%}
+            {%- assign compare = item.variant.compare_at_price | default: 0 -%}
+            <div class="cart__form-item" data-input-item data-id="{{ item.variant_id }}" data-key="{{ item.key }}">
+              <div class="cart__form-item-image">
+                {%- if item.image -%}
+                <a href="{{ item.url }}" class="cart__form-item-link"><div class="image animation--lazy-load">
+                  <img alt="{{ item.image.alt | escape }}" class="image__img" fetchpriority="high" width="{{ item.image.width }}" height="{{ item.image.height }}" src="{{ item.image | image_url: width: 240 }}" sizes="120px" onload="javascript: this.closest('.image').classList.add('loaded')" />
+                </div></a>
+                {%- endif -%}
+              </div>
+              <div class="cart__form-item-details">
+                <div class="cart__form-item-info-wrapper">
+                  <div class="cart__form-item-info">
+                    <h4 class="cart__form-item-title fs-product-card-title">
+                      <a href="{{ item.url }}">{{ item.product.title }}</a>
+                    </h4>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="cart__form-item-variant fs-body-50 t-opacity-60">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                    {%- assign visible_props = false -%}
+                    {%- for property in item.properties -%}
+                      {%- assign first_char = property.first | slice: 0 -%}
+                      {%- if property.last != blank and first_char != '_' -%}{%- assign visible_props = true -%}{%- endif -%}
+                    {%- endfor -%}
+                    {%- if visible_props -%}
+                      <div class="cart__form-item-properties fs-body-60 t-opacity-80">
+                        {%- for property in item.properties -%}
+                          {%- assign first_char = property.first | slice: 0 -%}
+                          {%- if property.last != blank and first_char != '_' -%}<p>{{ property.first }}: {{ property.last }}</p>{%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                    {%- if item.line_level_discount_allocations.size > 0 -%}
+                      <ul class="cart__form-item-discounts">
+                        {%- for allocation in item.line_level_discount_allocations -%}
+                          <li class="cart__form-item-discount fs-body-75"><span class="icon icon-new icon-discount-badge ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M10.63 22.82 1.2 13.34A4 4 0 0 1 0 10.53V4a4.11 4.11 0 0 1 .3-1.52 3.81 3.81 0 0 1 .87-1.3A3.88 3.88 0 0 1 2.48.3 4 4 0 0 1 4 0l6.73.05a4 4 0 0 1 2.79 1.17l9.29 9.34A4 4 0 0 1 24 13.4a4 4 0 0 1-1.17 2.83l-6.56 6.59a3.87 3.87 0 0 1-1.29.87 3.81 3.81 0 0 1-1.53.31 4 4 0 0 1-2.82-1.18zM7.3 7.43a1.55 1.55 0 0 0 0-2.17 1.53 1.53 0 1 0 0 2.17z"/></svg>
+</span>
+{{ allocation.discount_application.title }} (-{{ allocation.amount | money }})</li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                  <div class="cart__form-item-price-wrapper fs-body-75">
+                    {%- if item.final_price < item.original_price -%}
+                      <s class="cart__form-item-price">{{ item.original_price | money_with_currency }}</s><span class="cart__form-item-price sale-price">{{ item.final_price | money_with_currency }}</span>
+                    {%- elsif compare > item.price -%}
+                      <s class="cart__form-item-price">{{ compare | money_with_currency }}</s><span class="cart__form-item-price sale-price">{{ item.price | money_with_currency }}</span>
+                    {%- else -%}
+                      <span class="cart__form-item-price">{{ item.price | money_with_currency }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+                <div class="cart__form-item-quantity-wrapper">
+                  <p class="cart__form-item-error fs-body-50 hidden">You have the maximum number of this product in your cart</p>
+                  <div class="quantity-input">
+                    <button type="button" class="quantity-input__button product__quantity-subtract-item" data-subtract-quantity aria-label="Subtract product quantity"><span class="icon icon-new icon-minus-small ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 10.75H.25v2.5H1.5v-2.5zm21 2.5h1.25v-2.5H22.5v2.5zm-21 0H12v-2.5H1.5v2.5zm10.5 0h10.5v-2.5H12v2.5z" fill="currentColor"/></svg>
+</span></button>
+                    <label class="visually-hidden" for="Quantity-Input-{{ item.variant_id }}">Quantity</label>
+                    <input type="number" name="updates[]" id="Quantity-Input-{{ item.variant_id }}" value="{{ item.quantity }}" min="1" pattern="[0-9]*" class="quantity-input__input" data-quantity-input aria-label="Product quantity">
+                    <button type="button" class="quantity-input__button product__quantity-add-item" data-add-quantity aria-label="Add product quantity"><span class="icon icon-new icon-plus-small ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.25 1.5V.25h-2.5V1.5h2.5zm-2.5 21v1.25h2.5V22.5h-2.5zM1.5 10.75H.25v2.5H1.5v-2.5zm21 2.5h1.25v-2.5H22.5v2.5zm-21 0H12v-2.5H1.5v2.5zm10.5 0h10.5v-2.5H12v2.5zM10.75 1.5V12h2.5V1.5h-2.5zm0 10.5v10.5h2.5V12h-2.5z" fill="currentColor"/></svg>
+</span></button>
+                  </div>
+                  <div class="cart__form-item-remove-wrapper">
+                    <button type="button" data-remove-item class="cart__form-item-remove fs-body-75 t-subdued btn btn--text-link">
+                      {{ 'cart.general.remove' | t | default: 'Remove' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+          {%- if section.settings.cross_sells.size > 0 -%}
+          <div class="cross-sells" data-cross-sells>
+            <div class="cross-sells__heading ff-heading fs-heading-6-base">{{ section.settings.cross_sells_heading }}</div>
+            <div class="cross-sells__items">
+              {%- for p in section.settings.cross_sells -%}
+                {%- assign v = p.selected_or_first_available_variant -%}
+                <div class="cross-sells__item "><div class="cross-sells__item-image">
+                  <a href="{{ p.url }}" class="cross-sells__item-link"><div class="image animation--lazy-load">
+                    {%- if p.featured_image -%}<img alt="{{ p.featured_image.alt | escape }}" class="image__img" width="{{ p.featured_image.width }}" height="{{ p.featured_image.height }}" src="{{ p.featured_image | image_url: width: 160 }}" sizes="64px" onload="javascript: this.closest('.image').classList.add('loaded')" />{%- endif -%}
+                  </div></a>
+                </div><div class="cross-sells__item-content">
+                  <div class="cross-sells__item-details ff-body fs-body-75">
+                    <h4 class="cross-sells__item-title fs-body-75"><a href="{{ p.url }}">{{ p.title }}</a></h4>
+                    <div class="cross-sells__item-price-wrapper">
+                      {%- if v.compare_at_price > v.price -%}
+                        <span class="visually-hidden">Regular price</span>
+                        <s class="t-subdued">{{ v.compare_at_price | money_with_currency }}</s>
+                        <div class="sale">{{ v.price | money_with_currency }}</div>
+                      {%- else -%}
+                        <div>{{ v.price | money_with_currency }}</div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  <div class="cross-sells__item-button">
+                    <button type="submit" form="cross-sell-{{ p.id }}" class="cross-sells__item-add btn btn--tertiary btn--x-small"><span class="cross-sells__text-add-to-cart">Add to Bag</span><span class="cross-sells__text-add">Add</span></button>
+                  </div>
+                </div></div>
+              {%- endfor -%}
+            </div>
+          </div>
+          {%- endif -%}
+        </div>
+<div class="cart__footer-wrapper">
+          <div class="cart__footer">
+<div
+    class="free-shipping-bar"
+    data-free-shipping-bar
+    data-threshold="50"
+    data-cart-total="{{ cart.total_price }}"
+    data-free-shipping-success-message="Your order qualifies for free shipping!"
+    data-free-shipping-pending-message="Only {% raw %}{{ remaining_amount }}{% endraw %} away from free shipping!"
+  >
+    <div class="inventory-counter__message-wrapper ff-body fs-body-75"><span class="icon icon-new icon-package-closed ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.48 5.28 12 8.813 1.518 5.28M12 21.851V8.814" stroke="currentColor" stroke-width="1.2" stroke-miterlimit="10"/>
+          <path d="m7.025 3.425 10.48 3.535" stroke="currentColor" stroke-width="1.079" stroke-miterlimit="10"/>
+          <path d="m12 21.851 10.48-4.413V5.279L12 1.75 1.518 5.279v12.159L12 21.85z" stroke="currentColor" stroke-width="1.2" stroke-miterlimit="10"/>
+          <path d="m4.322 8.855 4.403 1.524v2.945L4.322 11.67V8.855z" stroke="currentColor" stroke-width="1.079" stroke-miterlimit="10"/></svg>
+</span>
+<h4 class="free-shipping-bar__message"></h4>
+    </div>
+    <div class="free-shipping-bar__bar">
+      <span class="free-shipping-bar__bar-progress"></span>
+    </div>
+  </div>
+
+            <div class="cart__footer-inner"><div class="cart__footer-order-note-wrapper" aria-expanded="false" aria-hidden="true">
+                  <button
+                    type="button"
+                    class="cart__footer-order-note-trigger fs-body-75 btn btn--text-link"
+                    data-order-note-trigger
+                  >
+                    <div class="cart__footer-order-note-trigger-icons">
+                      <span class="icon icon-new icon-plus-small ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.25 1.5V.25h-2.5V1.5h2.5zm-2.5 21v1.25h2.5V22.5h-2.5zM1.5 10.75H.25v2.5H1.5v-2.5zm21 2.5h1.25v-2.5H22.5v2.5zm-21 0H12v-2.5H1.5v2.5zm10.5 0h10.5v-2.5H12v2.5zM10.75 1.5V12h2.5V1.5h-2.5zm0 10.5v10.5h2.5V12h-2.5z" fill="currentColor"/></svg>
+</span>
+
+                      <span class="icon icon-new icon-minus-small hidden">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 10.75H.25v2.5H1.5v-2.5zm21 2.5h1.25v-2.5H22.5v2.5zm-21 0H12v-2.5H1.5v2.5zm10.5 0h10.5v-2.5H12v2.5z" fill="currentColor"/></svg>
+</span>
+
+                    </div>
+                    <span class="cart__footer-order-note-trigger-text" data-cart-not-trigger-text>
+                      Add order notes
+                    </span>
+                  </button>
+                  <div class="cart__footer-order-note-input" cart-note-input>
+                    <label for="CartSpecialInstructions" class="fs-body-100">Order note</label>
+                    <textarea
+                      name="note"
+                      id="CartSpecialInstructions"
+                      style="background-color: var(--color-background);"
+                      class="input"
+                      placeholder="Add special instructions for the seller..."
+                    ></textarea>
+                  </div>
+                </div>
+              <div class="cart__footer-subtotal-wrapper{% if cart.cart_level_discount_applications.size > 0 %} cart__footer-subtotal-wrapper--has-discount{% endif %}" js-cart-footer-subtotal-wrapper>
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  <ul class="cart__item-discounts">
+                    {%- for discount in cart.cart_level_discount_applications -%}
+                      <li class="cart__item-discount fs-body-75"><span class="icon icon-new icon-discount-badge ">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M10.63 22.82 1.2 13.34A4 4 0 0 1 0 10.53V4a4.11 4.11 0 0 1 .3-1.52 3.81 3.81 0 0 1 .87-1.3A3.88 3.88 0 0 1 2.48.3 4 4 0 0 1 4 0l6.73.05a4 4 0 0 1 2.79 1.17l9.29 9.34A4 4 0 0 1 24 13.4a4 4 0 0 1-1.17 2.83l-6.56 6.59a3.87 3.87 0 0 1-1.29.87 3.81 3.81 0 0 1-1.53.31 4 4 0 0 1-2.82-1.18zM7.3 7.43a1.55 1.55 0 0 0 0-2.17 1.53 1.53 0 1 0 0 2.17z"/></svg>
+</span>
+{{ discount.title }} (-{{ discount.total_allocated_amount | money }})</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                <div class="cart__footer-subtotal">
+                  <h3 class="ff-body fs-body-200">{{ 'cart.general.subtotal' | t }}</h3>
+                  <span class="ff-body fs-body-200">{{ cart.total_price | money_with_currency }}</span>
+                </div>
+              </div>
+<p class="cart__footer-tax-note ff-body fs-body-75 t-subdued rte">Taxes and shipping calculated at checkout
+</p>
+
+              <div class="cart__input-buttons">
+                <button
+                  type="submit"
+                  name="update"
+                  class="cart__update btn btn--secondary btn--full"
+                  aria-label="Update"
+                >
+                  Update
+                </button>
+                <button
+                  type="submit"
+                  name="checkout"
+                  class="cart__submit btn btn--full btn--primary"
+                  aria-label="Checkout"
+                >
+                  Checkout
+                </button>
+              </div>
+              {%- if additional_checkout_buttons -%}
+                <div class="cart__additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </form>
+      {%- for p in section.settings.cross_sells -%}
+        <form id="cross-sell-{{ p.id }}" action="{{ routes.cart_add_url }}" method="post" hidden><input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"></form>
+      {%- endfor -%}
+  {%- else -%}
+    <div class="cart__empty">
+        <div class="cart__empty-message supports-cookies">
+          <h1 class="cart__empty-message-heading ff-heading fs-heading-2-base">{{ 'cart.general.empty' | t }}</h1>
+          <p class="cart__empty-message-text fs-body-100">{{ 'cart.general.empty_text' | t }}</p>
+  <div class="button-block__button button-block__button--justify-center button-block__button--justify-mobile-center cart__empty-button" ><a
+        href="{{ section.settings.empty_link | default: routes.collections_url }}"
+      class="
+        btn
+        btn--secondary"
+    >
+      <span>{{ 'cart.general.continue_shopping' | t }}</span>
+    </a>
+  </div>
+</div>
+        <div class="supports-no-cookies">
+          <p>{{ 'cart.general.cookies_required' | t }}</p>
+        </div>
+      </div>
+  {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "cart-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": false },
+    { "type": "url", "id": "empty_link", "label": "Empty cart button link", "default": "/collections" },
+    { "type": "text", "id": "cross_sells_heading", "label": "Cross-sells heading", "default": "Complete the look" },
+    { "type": "product_list", "id": "cross_sells", "label": "Cross-sell products", "limit": 6 }
+  ]
+}
+{% endschema %}

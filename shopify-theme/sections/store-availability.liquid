@@ -1,0 +1,28 @@
+{%- comment -%} Stiletto pickup availability (fetched by theme.js from /variants/<id>/?section_id=store-availability). {%- endcomment -%}
+{%- assign pick_up_availabilities = product_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+{%- if pick_up_availabilities.size > 0 -%}
+  {%- assign closest = pick_up_availabilities.first -%}
+  <div class="store-availability-container" data-section-id="store-availability" data-section-type="store-availability">
+    <div class="store-availability-information fs-body-75">
+      {%- if closest.available -%}
+        <p class="store-availability-information__title">{{ 'store_availability.general.available_for_pick_up_at_html' | t: location_name: closest.location.name }}</p>
+        <p class="store-availability-information__stock t-opacity-60">{{ closest.pick_up_time }}</p>
+      {%- else -%}
+        <p class="store-availability-information__title">{{ 'store_availability.general.unavailable_for_pick_up_at_html' | t: location_name: closest.location.name }}</p>
+      {%- endif -%}
+      <button type="button" class="store-availability-information__link" data-store-availability-drawer-trigger>{{ 'store_availability.general.check_other_stores' | t }}</button>
+    </div>
+    <div class="store-availability-list__wrapper" data-store-availability-list-content hidden>
+      <ul class="store-availability-list">
+        {%- for availability in pick_up_availabilities -%}
+          <li class="store-availability-list__item">
+            <p class="store-availability-list__location fs-body-100">{{ availability.location.name }}</p>
+            <p class="store-availability-list__stock fs-body-75 t-opacity-60">{% if availability.available %}{{ availability.pick_up_time }}{% else %}{{ 'store_availability.general.unavailable' | t }}{% endif %}</p>
+            {%- assign address = availability.location.address -%}
+            <address class="store-availability-list__address fs-body-75">{{ address | format_address }}</address>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}

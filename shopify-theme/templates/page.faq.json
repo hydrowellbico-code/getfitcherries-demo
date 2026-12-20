@@ -1,0 +1,325 @@
+{
+  "sections": {
+    "rich-text-1": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#bfcdc1",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "FAQ",
+            "size": "1"
+          }
+        },
+        "spacer_1": {
+          "type": "spacer",
+          "settings": {
+            "height": 12
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Welcome to our FAQ page! Here you'll find answers to the most common questions about our products, sizing, shipping, returns, and more. If you don't find what you're looking for, feel free to <a href=\"/pages/contact\" title=\"Contact\">contact us</a> directly. We're here to help!</p>"
+          }
+        },
+        "spacer_3": {
+          "type": "spacer",
+          "settings": {
+            "height": 12
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "spacer_1",
+        "text_2",
+        "spacer_3"
+      ]
+    },
+    "rich-text-4": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#bfcdc1",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sizing & Fit",
+            "size": "3"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Below are some common questions about sizing and fitting our products</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1"
+      ]
+    },
+    "collapsible-row-list-3": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading_alignment": "left",
+        "title_style": "body",
+        "content_width": "850",
+        "padding": "bottom-only",
+        "divider": "none",
+        "animate": false
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Which size bra should I get?",
+            "content": "<p>Our aim is to provide you with the best fittings bras. So finding your size is step number ons. Visit our <a href=\"/pages/fit-guide\" title=\"Fit-guide\">fit-guide</a> page to find the perfect size for you.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "The bra I received does not fit well",
+            "content": "<p>When the item your ordered does not fit well, please <a href=\"/pages/contact\" title=\"Contact\">contact us</a> as soon as possible. </p><p>To be able to help you in the best way possible, please provide us with a detailed overview of what is wrong with the item. Some pictures would also help a lot!</p><p></p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you also sell plus sizes?",
+            "content": "<p>We are specialized in petite sizes only. For plus size bras we are not able to help you. We are sorry!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2"
+      ]
+    },
+    "rich-text-2": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Orders",
+            "size": "3"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Below are some of are common questions about orders</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1"
+      ]
+    },
+    "collapsible-row-list-1": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading_alignment": "left",
+        "title_style": "body",
+        "content_width": "850",
+        "padding": "bottom-only",
+        "divider": "none",
+        "animate": false
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where is my order?",
+            "content": "<p>We ship out orders within 24 hours. You will receive your track and trace within 48 hours in your mailbox. Please allow the track and trace to update your information about the status of your order.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I know if my order is confirmed?",
+            "content": "<p>We will send you a confirmation e-mail within 24 hours after you placed an order.</p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I change my shipping address after my order is placed?",
+            "content": "<p>If you filled in a wrong adress, please send us an e-mail no later than 12 hours after placing your order. Provide us with your order number and your full name. We will try to change the adress if we have not shipped out the order yet.</p>"
+          }
+        },
+        "row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will it take until I receive my order?",
+            "content": "<p>Depending on where you are located, shipping times vary from 2 to 9 business days. Keep an eye on the track and trace code to stay updated.</p>"
+          }
+        },
+        "row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I cancel my order?",
+            "content": "<p>We understand that plans can change, and you might need to cancel your order. However, please note that our order processing is automated to ensure fast delivery. This means acting quickly is essential. Here’s how our process works:</p><ol><li><strong>If Your Order Has Not Been Processed Yet:</strong><br/>If your order hasn’t entered the automated processing system, we can cancel it free of charge. However, because most orders are processed within just a few hours of being placed, it’s crucial to contact us immediately to request a cancellation.</li><li><strong>If Your Order Has Already Been Processed or Shipped:</strong><br/>Once your order enters the automated system or has been shipped, we are unable to cancel it. In this case, you’ll need to return the product to us after it arrives. Once we receive your return, we’ll process your refund promptly.</li></ol>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
+    "rich-text-3": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#bfcdc1",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Returns & Exchange",
+            "size": "3"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Below are some common questions about shipping, returns, and exchanges</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1"
+      ]
+    },
+    "collapsible-row-list-2": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading_alignment": "left",
+        "title_style": "body",
+        "content_width": "850",
+        "padding": "bottom-only",
+        "divider": "none",
+        "animate": false
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return orders?",
+            "content": "<p>You can return orders within 14 days after ordering. The tags must be on the product and the product must be in new condition. Make sure to check our refund policy for more details.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I return my order?",
+            "content": "<p>To return your order please <a href=\"/pages/contact\" title=\"Contact\">contact us</a>. Provide us with your order number and full name. With a detailed description of the issue with the product.</p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I exchange my product for a different size / model?",
+            "content": "<p>If you are unpleased with your item and wish to exchange it. please <a href=\"/pages/contact\" title=\"Contact\">contact us</a>. Provide a detailed description of the issue with your item and what item you wish to exchange it for. Please provide your order number and full name.</p>"
+          }
+        },
+        "row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When can I expect the refund to be paid?",
+            "content": "<p>After your item has been received in our warehouse, we need 3-5 business days to process it. If your return meets our guidelines, we will return the money within 3 business days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3"
+      ]
+    },
+    "rich-text-5": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Didn't find your answer?",
+            "size": "3"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Don't hesitate to contact us</p>"
+          }
+        },
+        "button_2": {
+          "type": "button",
+          "settings": {
+            "link": "/pages/contact",
+            "style": "primary",
+            "label": "Contact us"
+          }
+        },
+        "spacer_3": {
+          "type": "spacer",
+          "settings": {
+            "height": 12
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1",
+        "button_2",
+        "spacer_3"
+      ]
+    }
+  },
+  "order": [
+    "rich-text-1",
+    "rich-text-4",
+    "collapsible-row-list-3",
+    "rich-text-2",
+    "collapsible-row-list-1",
+    "rich-text-3",
+    "collapsible-row-list-2",
+    "rich-text-5"
+  ]
+}

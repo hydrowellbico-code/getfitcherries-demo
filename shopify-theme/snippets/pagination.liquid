@@ -1,0 +1,70 @@
+{%- comment -%} Stiletto pagination. paginate, item_label ('products' / 'results') {%- endcomment -%}
+{%- liquid
+  assign first_item = paginate.current_offset | plus: 1
+  assign last_item = paginate.current_offset | plus: paginate.page_size
+  if last_item > paginate.items
+    assign last_item = paginate.items
+  endif
+-%}
+<div class="pagination">
+  {%- if paginate.pages > 1 -%}<ul class="pagination__list"><li class="pagination__item pagination__item--arrow">
+          {%- if paginate.previous -%}
+          <a
+            href="{{ paginate.previous.url }}"
+            class="
+              pagination__navigation-button
+              pagination__navigation-button--previous
+            "
+            aria-label="{{ 'general.pagination.previous' | t }}"
+          >
+            {% render 'icon', icon: 'chevron' %}
+          </a>
+          {%- else -%}
+          <span
+            class="
+              pagination__navigation-button
+              pagination__navigation-button--hidden
+            "
+            aria-hidden="true"
+          >
+          </span>
+          {%- endif %}
+        </li>
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}<li class="pagination__item"><a
+              href="{{ part.url }}"
+              class="pagination__navigation-button"
+              aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+            >
+              {{ part.title }}
+            </a></li>
+      {%- elsif part.title == paginate.current_page -%}<li class="pagination__item pagination__item--active"><span class="pagination__navigation-button">{{ part.title }}</span></li>
+      {%- else -%}<li class="pagination__item"><span class="pagination__navigation-button">{{ part.title }}</span></li>
+      {%- endif -%}
+    {%- endfor -%}<li class="pagination__item pagination__item--arrow">
+          {%- if paginate.next %}
+          <a
+            href="{{ paginate.next.url }}"
+            class="
+              pagination__navigation-button
+              pagination__navigation-button--next
+            "
+            aria-label="{{ 'general.pagination.next' | t }}"
+          >
+            {% render 'icon', icon: 'chevron' %}
+          </a>
+          {%- else %}
+          <span
+            class="
+              pagination__navigation-button
+              pagination__navigation-button--hidden
+            "
+            aria-hidden="true"
+          >
+          </span>
+          {%- endif %}
+        </li></ul>
+  {%- endif -%}<p class="pagination__footer fs-body-75" data-pagination-item-count>
+      {{ 'general.pagination.viewing' | t: from: first_item, to: last_item, total: paginate.items }}
+      {{ item_label }}
+    </p></div>

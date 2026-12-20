@@ -1,0 +1,372 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  if template.name == 'index'
+    assign logo_tag = 'h1'
+  else
+    assign logo_tag = 'span'
+  endif
+-%}
+{%- capture logo -%}
+<{{ logo_tag }} class="header__logo">
+    <a
+      class="header__logo-link"
+      href="{{ routes.root_url }}"
+      {% if section.settings.logo != blank %}aria-label="{{ shop.name | escape }}"{% endif %}
+    >
+      {%- if section.settings.logo != blank -%}
+        <div
+          class="header__logo-image"
+          style="--logo-aspect-ratio: {{ section.settings.logo.aspect_ratio }};"
+        >{{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'header__logo-img', sizes: '120px' }}</div>
+      {%- else -%}
+        <span class="header__logo-text">{{ settings.store_name | default: shop.name }}</span>
+      {%- endif -%}
+    </a>
+  </{{ logo_tag }}>
+{%- endcapture -%}
+{%- capture icons -%}
+<a
+    class="
+      header__icon-touch
+      header__icon-touch--search
+      no-transition
+    "
+    href="{{ routes.search_url }}"
+
+      data-search
+
+    aria-label="{{ 'general.accessibility.open_search' | t }}"
+    aria-controls="MainQuickSearch"
+    aria-expanded="false"
+  >
+    {% render 'icon-button', icon: 'header-search' %}
+    {% render 'icon-button', icon: 'header-menu-close' %}
+  </a>
+{%- if shop.customer_accounts_enabled -%}
+<a
+    class="header__icon-touch header__icon-touch--account"
+    href="{{ routes.account_url }}"
+    aria-label="{{ 'general.accessibility.account' | t }}"
+  >
+    {% render 'icon-button', icon: 'header-account' %}
+  </a>
+{%- endif -%}
+<a
+    class="header__icon-touch no-transition headerCartTrigger"
+    href="{{ routes.cart_url }}"
+    aria-label="{{ 'general.accessibility.open_cart' | t }}"
+    data-js-cart-icon="cart"
+  >
+
+    {% render 'icon-button', icon: 'header-shopping-cart' %}
+    <span data-js-cart-count>{{ cart.item_count }}</span>
+  </a>
+{%- endcapture -%}
+{%- capture chevron_button_start -%}
+    <button
+      class="scroll-button"
+      data-position="start"
+      data-direction="backwards"
+      title="{{ 'general.accessibility.previous' | t }}"
+    >
+      {% render 'icon', icon: 'chevron' %}
+    </button>
+{%- endcapture -%}
+<script>
+
+    document.documentElement.classList.add("sticky-header-enabled");
+
+
+    document.body.classList.add("quick-search-position-right");
+
+</script><header
+  data-section-id="{{ section.id }}"
+  data-section-type="header"
+  {% if section.settings.sticky_header %}
+    data-enable-sticky-header="true"
+  {% endif %}
+  class="
+    header
+    header--layout-logo-center-nav-left
+
+    {% if shop.customer_accounts_enabled %}header--has-accounts{% endif %}
+
+  "
+  {% if section.settings.sticky_header %}
+    data-is-sticky="true"
+  {% endif %}
+  data-navigation-position="left"
+  data-logo-position="center"
+  style="
+    --logo-width: {{ section.settings.logo_width }}px;
+    --mobile-logo-width: {{ section.settings.mobile_logo_width }}px;
+    --color-cart-count-transparent: {{ section.settings.color_cart_count_transparent }};
+    --color-text-transparent: {{ section.settings.color_text_transparent }};
+    --divider-width: 1px;
+  "
+>
+  <a href="#main" class="header__skip-to-content btn btn--primary btn--small">
+    {{ 'general.accessibility.skip_to_content' | t }}
+  </a>
+
+  <div class="header__inner">
+    <div class="header__row header__row-desktop upper  ">
+      <div class="header__row-segment header__row-segment-desktop left">
+</div>
+
+      <div class="header__row-segment header__row-segment-desktop header__row-segment-desktop--logo-left right">
+
+      </div>
+    </div><div class="header__row header__row-desktop lower three-segment">
+      <div class="header__row-segment header__row-segment-desktop left contains-nav">
+        <div
+    class="header__links-primary-scroll-container"
+    data-scroll-container
+    data-at-start="true"
+    data-at-end="false"
+    data-axis="horizontal"
+  >
+    {{ chevron_button_start }}
+    <div class="scroll-overflow-indicator-wrap" data-position="start">
+      <div class="scroll-overflow-indicator"></div>
+    </div>
+    <div data-scroll-container-viewport>
+      <div class="scroll-sentinal scroll-sentinal--start" data-position="start"></div>
+      <nav class="header__links header__links-primary" data-navigation>
+
+<ul class="header__links-list fs-navigation-base">
+  {% for link in menu.links %}
+
+
+
+    <li
+
+    ><a
+          href="{{ link.url }}"
+          class="{% if link.active %}active{% endif %}"
+          data-link
+          {% if link.active %}
+            aria-current="page"
+          {% endif %}
+        >
+          <span class="link-hover">
+            {{ link.title }}
+          </span>
+        </a></li>
+  {% endfor %}
+</ul>
+
+</nav>
+      <div class="scroll-sentinal scroll-sentinal--end" data-position="end"></div>
+    </div>
+    <div class="scroll-overflow-indicator-wrap" data-position="end">
+      <div class="scroll-overflow-indicator"></div>
+    </div>
+    <button
+      class="scroll-button"
+      data-position="end"
+      data-direction="forwards"
+      title="{{ 'general.accessibility.next' | t }}"
+    >
+      {% render 'icon', icon: 'chevron' %}
+    </button>
+  </div>
+
+      </div>{{ logo }}
+<div class="header__row-segment header__row-segment-desktop right">{{ icons }}
+      </div>
+    </div>
+
+    <div class="header__row header__row-mobile three-segment"><div class="header__row-segment left">
+          <button
+    class="header__menu-icon header__icon-touch header__icon-menu"
+    aria-label="{{ 'general.accessibility.open_menu' | t }}"
+    aria-expanded="false"
+    data-aria-label-closed="{{ 'general.accessibility.open_menu' | t }}"
+    data-aria-label-opened="{{ 'general.accessibility.close_menu' | t }}"
+    data-js-menu-button
+  >
+    {% render 'icon-button', icon: 'header-menu' %}
+    {% render 'icon-button', icon: 'header-menu-close' %}
+  </button>
+        </div>
+
+        {{ logo }}
+
+        <div class="header__row-segment right">
+          {{ icons }}
+        </div></div>
+  </div>
+
+  <div class="no-js-menu no-js-menu--desktop">
+    <nav>
+  <ul>
+    {% for link in menu.links %}
+      <li>
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      </li>
+      {% for child in link.links %}
+        <li>
+          <a href="{{ child.url }}">{{ child.title }}</a>
+        </li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</nav>
+
+  </div>
+
+<link
+    rel="preload"
+    fetchpriority="low"
+    href="{{ 'drawer-menu-mnav.css' | asset_url }}"
+    as="style"
+    media="screen and (max-width: 959px)"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  <noscript
+    ><link rel="stylesheet" href="{{ 'drawer-menu-mnav.css' | asset_url }}" media="screen and (max-width: 959px)"
+  ></noscript>
+
+<section
+  class="
+    drawer-menu drawer-menu--mnav
+
+      animation
+      animation--drawer-menu
+
+  "
+  data-drawer-menu
+  data-scroll-lock-ignore
+  style="--item-height: 52px"
+>
+  <div class="drawer-menu__overlay" data-overlay></div>
+
+  <div class="drawer-menu__panel">
+    <div class="drawer-menu__bottom">
+      <div class="drawer-menu__all-links" data-depth="0" data-all-links data-in-initial-position="true">
+        <div class="drawer-menu__contents" data-scroll-lock-ignore>
+          <div class="drawer-menu__main" data-main role="navigation">
+
+            <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
+              <ul
+                class="drawer-menu__primary-links mnav__categories"
+                data-depth="0"
+                data-primary-container="true"
+
+              >
+
+                  {%- for block in section.blocks -%}
+                    {%- if block.type == 'mnav_category' -%}
+                      {%- liquid
+                        assign item_url = block.settings.link | split: '?' | first
+                        assign item_active = false
+                        if item_url != blank and item_url == request.path
+                          assign item_active = true
+                        endif
+                      -%}
+                      <li class="drawer-menu__item mnav__item mnav__item--category" data-list-item {{ block.shopify_attributes }}>
+    <a
+      data-item="link"
+      class="drawer-menu__link mnav__link {% if item_active %}active{% endif %}"
+      href="{{ block.settings.link }}"
+    >
+      {%- if block.settings.image != blank -%}
+        {{ block.settings.image | image_url: width: 130 | image_tag: alt: '', widths: '65', width: 65, height: 65, loading: 'lazy', aria-hidden: 'true', class: 'mnav__image' }}
+      {%- endif %}
+<span class="mnav__label">{{ block.settings.label }}</span>
+    </a>
+  </li>
+                    {%- endif -%}
+                  {%- endfor %}
+
+              </ul>
+            </div>
+
+
+
+              <div class="drawer-menu__links-wrapper mnav__utility-wrapper animation--drawer-menu-item">
+                <ul
+                  class="drawer-menu__secondary-links mnav__utility"
+                  data-depth="0"
+                  data-secondary-container="true"
+                  style="--item-height: 42px"
+                >
+                  {%- for block in section.blocks -%}
+                    {%- if block.type == 'mnav_utility' -%}
+                      {%- liquid
+                        assign item_url = block.settings.link | split: '?' | first
+                        assign item_active = false
+                        if item_url != blank and item_url == request.path
+                          assign item_active = true
+                        endif
+                      -%}
+                      <li class="drawer-menu__item mnav__item mnav__item--utility" data-list-item {{ block.shopify_attributes }}>
+    <a
+      data-item="link"
+      class="drawer-menu__link mnav__link {% if item_active %}active{% endif %}"
+      href="{{ block.settings.link }}"
+    >
+      {%- if block.settings.icon != blank -%}
+        {{ block.settings.icon | image_url: width: 48 | image_tag: alt: '', widths: '24', width: 24, height: 24, loading: 'lazy', aria-hidden: 'true', class: 'mnav__icon' }}
+      {%- endif %}
+<span class="mnav__label">{{ block.settings.label }}</span>
+    </a>
+  </li>
+                    {%- endif -%}
+                  {%- endfor %}
+                </ul>
+              </div>
+
+
+          </div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+</header>
+
+<script>
+  // Set heading height at component level
+  const header = document.querySelector('[data-section-type="header"]');
+  document.documentElement.style.setProperty('--height-header', header.offsetHeight + 'px');
+</script><div class="flash-alert" data-flash-alert>
+  <div class="flash-alert__container ff-body fs-body-100"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header__outer-wrapper",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Navigation", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky_header", "label": "Enable sticky header", "default": true },
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 5, "unit": "px", "default": 120 },
+    { "type": "range", "id": "mobile_logo_width", "label": "Mobile logo width", "min": 40, "max": 200, "step": 5, "unit": "px", "default": 90 },
+    { "type": "color", "id": "color_text_transparent", "label": "Transparent header text", "default": "#ffffff" },
+    { "type": "color", "id": "color_cart_count_transparent", "label": "Transparent header cart count", "default": "#000000" }
+  ],
+  "blocks": [
+    {
+      "type": "mnav_category",
+      "name": "Mobile menu category",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Category" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image (65 x 65)" }
+      ]
+    },
+    {
+      "type": "mnav_utility",
+      "name": "Mobile menu link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Link" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "icon", "label": "Icon (24 x 24)" }
+      ]
+    }
+  ]
+}
+{% endschema %}

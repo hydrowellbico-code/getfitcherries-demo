@@ -1,0 +1,237 @@
+{
+  "sections": {
+    "image_hero_by7tbL": {
+      "type": "image-hero",
+      "settings": {
+        "image": "shopify://shop_images/inWineRed.jpg",
+        "height": 70,
+        "height_mobile": 50,
+        "overlay_opacity": 25,
+        "color_text": "#ffffff"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Fit Guide"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At Cherries, our mission is to find your perfect fit. Use this quick fit guide to discover your ideal match.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    },
+    "calculate_cherries_size_C3Ei9e": {
+      "type": "calculate-size",
+      "settings": {
+        "shop_link": "/collections/bras",
+        "heading": "Calculate Your  Cherries Size"
+      }
+    },
+    "rich_text_nF8xPE": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Measuring Guide",
+            "size": "2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Before you begin, wear a lightly lined bra—avoid push-up bras or compression sports bras. Have a soft measuring tape ready.</p><p>No measuring tape? No problem. You can use a string and a ruler instead.</p><p></p><p></p><h4><strong>Measuring your band size</strong></h4><p><strong>1. Position the Tape</strong>: Wrap a measuring tape around your ribcage, just below your bust. Ensure the tape is level and straight around your back.</p><p><strong>2. Take the Measurement</strong>: On an exhale, pull the tape snug, but not too tight.</p><p><strong>3. Record the Measurement</strong>: Note down the number where the tape meets. This is your ribcage measurement.<br/></p>"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<h4>Measuring your bust size</h4><p></p><p><strong>1. Position the Tape</strong>: Wrap a measuring tape around the fullest part of your bust. Ensure the tape is level and straight around your back.</p><p><strong>2. Take the Measurement</strong>: Hold the tape comfortably snug, but not too tight.</p><p><strong>3. Record the Measurement</strong>: Note down the number where the tape meets. This is your bust measurement.</p>"
+          }
+        },
+        "image_band": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Band_measurement.png",
+            "max_width": 200,
+            "max_width_mobile": 200,
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        },
+        "image_bust": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Bust_size_measurement.png",
+            "max_width": 200,
+            "max_width_mobile": 200,
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1",
+        "image_band",
+        "text_2",
+        "image_bust"
+      ]
+    },
+    "custom_liquid_8VLdXK": {
+      "type": "size-chart-tables",
+      "settings": {
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "table_1": {
+          "type": "table",
+          "settings": {
+            "style": "measurement",
+            "top_label": "Bust",
+            "top_label_span": 10,
+            "corner_label": "Under Bust",
+            "rows": "29-30\"|31-32\"|33-34\"|35-36\"|37-38\"|39-40\"|41-42\"|43-44\"\n25-26\"|28B|28C| | | | | | \n27-28\"|30A|30B|30C| | | | | \n29-30\"|32AA|32A|32B|32C| | | | \n31-32\"| |34AA|34A|34B|34C| | | \n33-34\"| | |36AA|36A|36B|36C| | \n35-36\"| | | |38AA|38A|38B|38C| \n37-38\"| | | | |40AA|40A|40B|40C",
+            "title": "Bra size chart in inches",
+            "html_id": "",
+            "space_before": false,
+            "country": ""
+          }
+        },
+        "table_2": {
+          "type": "table",
+          "settings": {
+            "style": "measurement",
+            "top_label": "Bust",
+            "top_label_span": 9,
+            "corner_label": "Under Bust",
+            "rows": "73-77cm|78-82cm|83-87cm|88-93cm|94-98cm|99-103cm|104-107cm|108-111cm\n63-67cm|60B|60C| | | | | | \n68-72cm|65A|65B|65C| | | | | \n73-77cm|70AA|70A|70B|70C| | | | \n78-82cm| |75AA|75A|75B|75C| | | \n83-87cm| | |80AA|80A|80B|80C| | \n89-91cm| | | |85AA|85A|85B|85C| \n92-95cm| | | | |90AA|90A|90B|90C",
+            "title": "Bra size chart in centimeters",
+            "html_id": "cm-per-country",
+            "space_before": true,
+            "country": ""
+          }
+        },
+        "table_3": {
+          "type": "table",
+          "settings": {
+            "style": "conversion",
+            "rows": "US|Alpha|UK|EU|AUS|FR|IT\n30A|XXS|30A|65A|8A|80A|0A\n30B|XXS|30B|65B|8B|80B|0B\n30C|XXS|30C|65C|8C|80C|0C\n32AA|XS|32AA|70AA|10AA|85AA|1AA\n32A|XS|32A|70A|10A|85A|1A\n32B|XS|32B|70B|10B|85B|1B\n32C|S|32C|70C|10C|85C|1C\n34AA|S|34AA|75AA|12AA|90AA|2AA\n34A|S|34A|75A|12A|90A|2A\n34B|S|34B|75B|12B|90B|2B\n34C|S|34C|75C|12C|90C|2C\n36AA|M|36AA|80AA|14AA|95AA|3AA\n36A|M|36A|80A|14A|95A|3A\n36B|M|36B|80B|14B|95B|3B\n36C|M|36C|80C|14C|95C|3C\n38AA|L|38AA|85AA|16AA|100AA|4AA\n38A|L|38A|85A|16A|100A|4A\n38B|L|38B|85B|16B|100B|4B\n38C|L|38C|85C|16C|100C|4C\n40AA|XL|40AA|90AA|18AA|105AA|5AA\n40A|XL|40A|90A|18A|105A|5A\n40B|XL|40B|90B|18B|105B|5B\n40C|XL|40C|90C|18C|105C|5C",
+            "title": "International conversion chart",
+            "html_id": "",
+            "space_before": true,
+            "country": ""
+          }
+        },
+        "table_it": {
+          "type": "table",
+          "settings": {
+            "style": "measurement",
+            "top_label": "Bust",
+            "top_label_span": 9,
+            "corner_label": "Under Bust",
+            "rows": "73-77cm|78-82cm|83-87cm|88-93cm|94-98cm|99-103cm|104-107cm|108-111cm\n63-67cm|-1B|-1C| | | | | | \n68-72cm|0A|0B|0C| | | | | \n73-77cm|1AA|1A|1B|1C| | | | \n78-82cm| |2AA|2A|2B|2C| | | \n83-87cm| | |3AA|3A|3B|3C| | \n89-91cm| | | |4AA|4A|4B|4C| \n92-95cm| | | | |5AA|5A|5B|5C",
+            "title": "Bra size chart in centimeters",
+            "html_id": "",
+            "space_before": true,
+            "country": "IT"
+          }
+        },
+        "table_fr": {
+          "type": "table",
+          "settings": {
+            "style": "measurement",
+            "top_label": "Bust",
+            "top_label_span": 9,
+            "corner_label": "Under Bust",
+            "rows": "73-77cm|78-82cm|83-87cm|88-93cm|94-98cm|99-103cm|104-107cm|108-111cm\n63-67cm|75B|75C| | | | | | \n68-72cm|80A|80B|80C| | | | | \n73-77cm|85AA|85A|85B|85C| | | | \n78-82cm| |90AA|90A|90B|90C| | | \n83-87cm| | |95AA|95A|95B|95C| | \n89-91cm| | | |100AA|100A|100B|100C| \n92-95cm| | | | |105AA|105A|105B|105C",
+            "title": "Bra size chart in centimeters",
+            "html_id": "",
+            "space_before": true,
+            "country": "FR"
+          }
+        },
+        "table_au": {
+          "type": "table",
+          "settings": {
+            "style": "measurement",
+            "top_label": "Bust",
+            "top_label_span": 9,
+            "corner_label": "Under Bust",
+            "rows": "73-77cm|78-82cm|83-87cm|88-93cm|94-98cm|99-103cm|104-107cm|108-111cm\n63-67cm|6B|6C| | | | | | \n68-72cm|8A|8B|8C| | | | | \n73-77cm|10AA|10A|10B|10C| | | | \n78-82cm| |12AA|12A|12B|12C| | | \n83-87cm| | |14AA|14A|14B|14C| | \n89-91cm| | | |16AA|16A|16B|16C| \n92-95cm| | | | |18AA|18A|18B|18C",
+            "title": "Bra size chart in centimeters",
+            "html_id": "",
+            "space_before": true,
+            "country": "AU"
+          }
+        }
+      },
+      "block_order": [
+        "table_1",
+        "table_2",
+        "table_it",
+        "table_fr",
+        "table_au",
+        "table_3"
+      ]
+    },
+    "rich_text_gDdEkm": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#f1f1f1",
+        "content_width": 700,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "questions?",
+            "size": "2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Still have questions about the sizing of your new bra? We would love to help you out. </p>"
+          }
+        },
+        "button_2": {
+          "type": "button",
+          "settings": {
+            "link": "/pages/contact",
+            "style": "primary",
+            "label": "Contact us"
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1",
+        "button_2"
+      ]
+    }
+  },
+  "order": [
+    "image_hero_by7tbL",
+    "calculate_cherries_size_C3Ei9e",
+    "rich_text_nF8xPE",
+    "custom_liquid_8VLdXK",
+    "rich_text_gDdEkm"
+  ]
+}

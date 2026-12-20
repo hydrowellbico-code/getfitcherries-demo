@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "calculate_cherries_size_g4eMUh": {
+      "type": "calculate-size",
+      "settings": {
+        "shop_link": "/collections/bras",
+        "heading": "Calculate Your <br> Cherries Size"
+      }
+    },
+    "placeholder": {
+      "type": "main-page",
+      "settings": {
+        "show_title": true,
+        "content_width": 700
+      }
+    }
+  },
+  "order": [
+    "calculate_cherries_size_g4eMUh",
+    "placeholder"
+  ]
+}

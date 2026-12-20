@@ -1,0 +1,89 @@
+<link href="{{ 'fit-guide.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+<script src="{{ 'fit-guide.js' | asset_url }}" defer></script><section class="fit-guide fit-guide-section fit-guide-faq" data-fit-guide-section="faq">
+    <div class="fit-guide-container fit-guide-container--narrow fit-guide-faq__inner">
+      {%- if section.settings.title != blank -%}<h2 class="fit-guide-title fit-guide-faq__title">{{ section.settings.title }}</h2>{%- endif %}
+        <span class="fit-guide-faq__spacer" aria-hidden="true"></span><fit-guide-accordion class="fit-guide-accordion fit-guide-faq__list"{% if section.settings.single %} single{% endif %}>
+          {%- for block in section.blocks -%}<details class="fit-guide-accordion__item" {{ block.shopify_attributes }}>
+              <summary class="fit-guide-accordion__trigger">
+                <span class="fit-guide-accordion__question">{{ block.settings.question }}</span><svg
+
+                  class="fit-guide-accordion__chevron"
+
+                  viewBox="0 0 13 8"
+
+                  preserveAspectRatio="none"
+
+                  aria-hidden="true"
+
+                  focusable="false"
+
+                >
+
+                  <path d="M0.871 0H12.129L6.5 6Z" fill="currentColor" />
+
+                </svg>
+              </summary>
+              <div class="fit-guide-accordion__panel">
+                <div class="fit-guide-accordion__answer">{{ block.settings.answer }}</div>
+              </div>
+            </details>{%- endfor -%}</fit-guide-accordion>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Fit guide FAQ",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "single",
+      "label": "Open one question at a time",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fit guide FAQ",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

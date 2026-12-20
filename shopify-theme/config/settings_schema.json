@@ -1,0 +1,514 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Cherries",
+    "theme_version": "1.0.0",
+    "theme_author": "Cherries (Stiletto)",
+    "theme_documentation_url": "https://getfitcherries.com",
+    "theme_support_url": "https://getfitcherries.com/pages/contact"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "store_name",
+        "label": "Store name shown in the logo, title and footer",
+        "info": "Leave empty to use the shop name"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Text"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_text_link",
+        "label": "Links",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_text_error",
+        "label": "Error messages",
+        "default": "#D02F2E"
+      },
+      {
+        "type": "color",
+        "id": "color_text_success",
+        "label": "Success messages",
+        "default": "#478947"
+      },
+      {
+        "type": "header",
+        "content": "Background"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders",
+        "default": "#aaaaaa"
+      },
+      {
+        "type": "color",
+        "id": "color_overlay",
+        "label": "Modal overlay",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Inputs and buttons"
+      },
+      {
+        "type": "color",
+        "id": "color_border_input",
+        "label": "Input border",
+        "default": "#aaaaaa"
+      },
+      {
+        "type": "color",
+        "id": "color_text_input",
+        "label": "Input text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_background_button",
+        "label": "Button background",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_text_button",
+        "label": "Button text",
+        "default": "#ffefef"
+      },
+      {
+        "type": "header",
+        "content": "Badges"
+      },
+      {
+        "type": "color",
+        "id": "color_text_sale_badge",
+        "label": "Sale badge text",
+        "default": "#C31818"
+      },
+      {
+        "type": "color",
+        "id": "color_background_sold_badge",
+        "label": "Sold out badge background",
+        "default": "#414141"
+      },
+      {
+        "type": "color",
+        "id": "color_text_sold_badge",
+        "label": "Sold out badge text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Header and footer"
+      },
+      {
+        "type": "color",
+        "id": "color_background_header",
+        "label": "Header background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_text_header",
+        "label": "Header text",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_icon_header",
+        "label": "Header icons",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_shadow_header",
+        "label": "Header shadow",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_background_footer",
+        "label": "Footer background",
+        "default": "#f6f7f8"
+      },
+      {
+        "type": "color",
+        "id": "color_text_footer",
+        "label": "Footer text",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Products"
+      },
+      {
+        "type": "color",
+        "id": "color_products_sale_price",
+        "label": "Sale price",
+        "default": "#C31818"
+      },
+      {
+        "type": "color",
+        "id": "color_products_rating_star",
+        "label": "Rating stars",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_products_stock_good",
+        "label": "Stock: in stock",
+        "default": "#3c9342"
+      },
+      {
+        "type": "color",
+        "id": "color_products_stock_medium",
+        "label": "Stock: low",
+        "default": "#A77A06"
+      },
+      {
+        "type": "color",
+        "id": "color_products_stock_bad",
+        "label": "Stock: out of stock",
+        "default": "#A70100"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_logo_font",
+        "label": "Logo font",
+        "default": "halant_n4"
+      },
+      {
+        "type": "select",
+        "id": "logo_text_transform",
+        "label": "Logo capitalization",
+        "default": "uppercase",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          }
+        ]
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Heading font",
+        "default": "playfair_display_n7"
+      },
+      {
+        "type": "select",
+        "id": "heading_text_transform",
+        "label": "Heading capitalization",
+        "default": "uppercase",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "heading_custom_font_name",
+        "label": "Custom heading font name",
+        "default": "ITC Stepp"
+      },
+      {
+        "type": "text",
+        "id": "heading_custom_font_file",
+        "label": "Custom heading font file (Content > Files)",
+        "default": "LibreCaslonCondensed-Regular.otf"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body font",
+        "default": "instrument_sans_n4"
+      },
+      {
+        "type": "select",
+        "id": "button_text_transform",
+        "label": "Button capitalization",
+        "default": "uppercase",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "product_badge_text_transform",
+        "label": "Product badge capitalization",
+        "default": "uppercase",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "product_listing_title_text_transform",
+        "label": "Product card title capitalization",
+        "default": "uppercase",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "capitalize",
+            "label": "Capitalize"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Reveal animations",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "page_transition",
+        "label": "Page transition",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "card_promo_image",
+        "label": "Promo badge image"
+      },
+      {
+        "type": "text",
+        "id": "card_promo_tag",
+        "label": "Show the promo badge on products tagged",
+        "default": "bras"
+      },
+      {
+        "type": "text",
+        "id": "card_sale_tag",
+        "label": "\"SALE\" badge: discounted products tagged",
+        "default": "bundle"
+      },
+      {
+        "type": "text",
+        "id": "card_promo_class",
+        "label": "Promo badge CSS class",
+        "default": "halloween-sale"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_sold_out_badge",
+        "label": "Show sold out badge",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "card_chip_option_name",
+        "label": "Option shown as chips (lowercase)",
+        "default": "size"
+      },
+      {
+        "type": "header",
+        "content": "Collection quick add popup"
+      },
+      {
+        "type": "text",
+        "id": "quickadd_badge",
+        "label": "Badge",
+        "default": "2 + 3 FREE"
+      },
+      {
+        "type": "image_picker",
+        "id": "quickadd_close_icon",
+        "label": "Close icon"
+      },
+      {
+        "type": "image_picker",
+        "id": "quickadd_arrow_icon",
+        "label": "Option list arrow"
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Search results"
+      },
+      {
+        "type": "collection",
+        "id": "search_collection",
+        "label": "Search only the products of this collection",
+        "info": "Leave empty to use Shopify search"
+      },
+      {
+        "type": "text",
+        "id": "search_collection_prefix",
+        "label": "Quick search: only show collections whose handle contains",
+        "info": "Used with the search collection, e.g. to hide the store's other collections"
+      },
+      {
+        "type": "header",
+        "content": "Quick search"
+      },
+      {
+        "type": "text",
+        "id": "search_suggestions_heading",
+        "label": "Suggestions heading",
+        "default": "or shop our best sellers!"
+      },
+      {
+        "type": "link_list",
+        "id": "search_suggestions_menu",
+        "label": "Suggested links (empty search)"
+      },
+      {
+        "type": "text",
+        "id": "popular_searches_heading",
+        "label": "Popular searches heading",
+        "default": "Popular Searches"
+      },
+      {
+        "type": "link_list",
+        "id": "popular_searches_menu",
+        "label": "Popular searches"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "X (Twitter)"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon (32 x 32)"
+      }
+    ]
+  }
+]

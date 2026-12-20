@@ -1,0 +1,57 @@
+{%- comment -%}
+  Stiletto responsive image.
+  image, wrapper_class, aspect_ratio ('square' / 'portrait' / ...), animate (adds image--animate),
+  disable_lazy_load_animation, style, alt, sizes, priority (fetchpriority="high" instead of loading="lazy"),
+  min_width (default 100), max_width (default: image width), crop_ratio (srcset cropped to height = width x ratio)
+{%- endcomment -%}
+{%- liquid
+  assign widths = '100,150,200,240,280,300,360,400,450,500,550,600,650,700,750,800,850,900,950,1000,1100,1200,1300,1400,1500,1600,1800,2000,2200,2400,2600,2800,3000,3500,4000,4500' | split: ','
+  assign min = min_width | default: 100
+  assign max = max_width | default: image.width
+  if max > image.width
+    assign max = image.width
+  endif
+  assign srcset = ''
+  for w in widths
+    assign wi = w | times: 1
+    if wi >= min and wi <= max
+      if crop_ratio
+        assign hi = wi | times: crop_ratio | round
+        assign url = image | image_url: width: wi, height: hi, crop: 'center'
+      else
+        assign url = image | image_url: width: wi
+      endif
+      assign srcset = srcset | append: url | append: ' ' | append: wi | append: 'w, '
+    endif
+  endfor
+  assign srcset = srcset | split: ', ' | join: ', '
+  assign alt_text = alt | default: image.alt | escape
+  if alt == ''
+    assign alt_text = ''
+  endif
+-%}
+<div
+    class="
+      image
+      {{ wrapper_class }}
+      {% if aspect_ratio %}aspect-ratio--{{ aspect_ratio }}{% endif %}
+      {% if animate %}image--animate{% endif %}
+      {% unless disable_lazy_load_animation %}animation--lazy-load{% endunless %}
+    "
+    style="{{ style }}"
+  >
+
+<img
+  alt="{{ alt_text }}"
+  class="image__img"
+  {% if priority %}fetchpriority="high"{% else %}loading="lazy" {% endif %}
+  width="{{ image.width }}"
+  height="{{ image.height }}"
+  src="{{ image | image_url: width: 320 }}"
+
+  srcset="{{ srcset }}"
+  sizes="{{ sizes }}"
+  onload="javascript: this.closest('.image').classList.add('loaded')"
+/>
+
+  </div>

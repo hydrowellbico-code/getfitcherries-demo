@@ -1,0 +1,108 @@
+{%- assign narrower = '' -%}
+{%- if section.settings.narrower -%}{%- assign narrower = ' narrower' -%}{%- endif -%}
+<div class="collection-banner_outer">
+    <div class="section collection-banner_inner">
+        <p class="collection-banner_label">
+            {%- if section.settings.label_top != blank %}
+                <span class="collection-banner_label-inner_line top">{{ section.settings.label_top }}</span>
+            <span class="collection-banner_label-inner_line bottom">{{ section.settings.label }}</span>
+            {%- else %}
+            <span>{{ section.settings.label }}</span>
+            {%- endif %}
+           {%- if section.settings.label_border != blank %}
+           <img class="collection-banner_border" loading="lazy" src="{{ section.settings.label_border | image_url }}">
+           {%- endif %}
+        </p>
+        <p class="collection-banner_headline{{ narrower }}">{{ section.settings.headline }}</p>
+        <div class="collection-banner_offer{{ narrower }}">{{ section.settings.offer }}</div>
+        <p class="collection-banner_text{{ narrower }}">{{ section.settings.text }}</p>
+
+        {%- if section.settings.footer != blank %}
+            <p class="collection-banner_footer">
+                <span>{{ section.settings.footer }}</span>
+                {%- if section.settings.footer_icon != blank %}
+                <span>
+                    <img src="{{ section.settings.footer_icon | image_url }}">
+                </span>
+                {%- endif %}
+            </p>
+        {%- endif %}
+
+        <div class="colelction-banner_features">
+            {%- for block in section.blocks %}
+                <div {{ block.shopify_attributes }}>
+                    {%- if block.settings.icon != blank %}
+                    <img loading="lazy" src="{{ block.settings.icon | image_url }}">
+                    {%- endif %}
+                    <h4>{{ block.settings.title }}</h4>
+                </div>
+            {%- endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .collection-banner_outer{
+        background-image: url('{{ section.settings.image | image_url }}');
+    }
+    {% if section.settings.image_mobile != blank %}
+        @media only screen and (max-width: 678px) {
+            .collection-banner_outer{
+                background-image: url('{{ section.settings.image_mobile | image_url }}');
+            }
+        }
+    {% endif %}
+    {%- if section.settings.color_text != blank %}
+    #shopify-section-{{ section.id }} .collection-banner_text{
+        color: {{ section.settings.color_text }};
+    }
+    {%- endif %}
+    {%- if section.settings.features_offset_mobile > 0 or section.settings.text_size_mobile > 0 %}
+    @media only screen and (max-width: 600px) {
+        {%- if section.settings.features_offset_mobile > 0 %}
+         #shopify-section-{{ section.id }}  .colelction-banner_features{
+            margin-top: {{ section.settings.features_offset_mobile }}px;
+        }
+        {%- endif %}
+        {%- if section.settings.text_size_mobile > 0 %}
+        #shopify-section-{{ section.id }} .collection-banner_text{
+            font-size: {{ section.settings.text_size_mobile }}px;
+        }
+        {%- endif %}
+    }
+    {%- endif %}
+</style>
+
+{% schema %}
+{
+  "name": "Collection promo banner",
+  "settings": [
+    { "type": "text", "id": "label_top", "label": "Label first line (two-line label)" },
+    { "type": "text", "id": "label", "label": "Label", "default": "Black Friday Sale" },
+    { "type": "image_picker", "id": "label_border", "label": "Label border image" },
+    { "type": "text", "id": "headline", "label": "Headline" },
+    { "type": "html", "id": "offer", "label": "Offer (HTML)" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "narrower", "label": "Narrower text", "default": false },
+    { "type": "text", "id": "footer", "label": "Footer text" },
+    { "type": "image_picker", "id": "footer_icon", "label": "Footer icon" },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile background image" },
+    { "type": "header", "content": "Text style" },
+    { "type": "color", "id": "color_text", "label": "Text color" },
+    { "type": "range", "id": "text_size_mobile", "label": "Text size on mobile (0 = theme default)", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "features_offset_mobile", "label": "Space above the features on mobile", "min": 0, "max": 400, "step": 10, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Feature" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection promo banner" }]
+}
+{% endschema %}

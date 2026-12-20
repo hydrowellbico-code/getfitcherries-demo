@@ -1,0 +1,214 @@
+{%- comment -%}
+  Judge.me review widget, static rebuild (no app). Markup = the widget as Judge.me renders it on the live store.
+  Reviews come from the section's "Review" blocks; without blocks, the widget HTML Judge.me stores in
+  product.metafields.judgeme.widget is printed as-is. assets/judgeme-static.js shows it and runs the histogram filter,
+  sort, pagination and the "Write a review" form locally.
+  section, product (optional), title, per_page
+{%- endcomment -%}
+{%- liquid
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign count = reviews.size
+  assign total = 0
+  assign f5 = 0
+  assign f4 = 0
+  assign f3 = 0
+  assign f2 = 0
+  assign f1 = 0
+  for review in reviews
+    assign total = total | plus: review.settings.rating
+    case review.settings.rating
+      when 5
+        assign f5 = f5 | plus: 1
+      when 4
+        assign f4 = f4 | plus: 1
+      when 3
+        assign f3 = f3 | plus: 1
+      when 2
+        assign f2 = f2 | plus: 1
+      else
+        assign f1 = f1 | plus: 1
+    endcase
+  endfor
+  assign average = 0
+  if count > 0
+    assign average = total | times: 1.0 | divided_by: count | round: 2
+  endif
+  if section.settings.average != blank
+    assign average = section.settings.average | times: 1.0
+  endif
+  assign display_count = section.settings.count | default: count
+  if count == 0 and product and product.metafields.reviews.rating_count.value > 0
+    assign average = product.metafields.reviews.rating.value.rating | times: 1.0 | round: 2
+    assign display_count = product.metafields.reviews.rating_count.value
+  endif
+  assign rounded = average | times: 2 | round | divided_by: 2.0
+  assign widget_id = product.id | default: section.id
+-%}
+{%- unless template.name == 'product' -%}
+{%- comment -%} what Judge.me's loader appends on pages without the product layer {%- endcomment -%}
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_base.css" rel="stylesheet" type="text/css" media="all">
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_main.css" rel="stylesheet" type="text/css" media="all">
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_form.css" rel="stylesheet" type="text/css" media="all">
+{% render 'judgeme-runtime-css' %}
+{%- endunless -%}
+<div style='clear:both'></div>
+<div id='judgeme_product_reviews'
+    class='jdgm-widget jdgm-review-widget jdgm--done-setup-widget'
+    data-product-title='{{ product.title | escape }}'
+    data-id='{{ widget_id }}'
+    data-product-id='{{ product.id }}'
+    data-widget="review"
+    data-per-page="{{ per_page | default: 5 }}"
+    data-jdgm-static
+    style='max-width: 1200px; margin: 0 auto;'>
+{%- if count == 0 and product.metafields.judgeme.widget != blank -%}
+      <div class='jdgm-legacy-widget-content'>
+        {{ product.metafields.judgeme.widget }}
+      </div>
+{%- else -%}
+      <div class="jdgm-legacy-widget-content">
+        <div class="jdgm-rev-widg" data-average-rating="{{ average }}" data-number-of-reviews="{{ display_count }}" data-number-of-questions="0"> <div class="jdgm-rev-widg__header"> <h2 class="jdgm-rev-widg__title">{{ title | default: 'Customer Reviews' }}</h2>      <div class="jdgm-row-stars">
+<div class="jdgm-rev-widg__summary">
+<div class="jdgm-rev-widg__summary-inner"> <div class="jdgm-rev-widg__summary-stars"> <span class="jdgm-rev-widg__summary-stars-img" aria-label="Average rating is {{ average }} stars" role="img">
+  {%- for i in (1..5) -%}
+    {%- assign half = i | minus: 0.5 -%}
+    <span class="jdgm-star jdgm--{% if rounded >= i %}on{% elsif rounded >= half %}half{% else %}off{% endif %}"></span>
+  {%- endfor -%}
+</span> <span class="jdgm-rev-widg__summary-average">{{ average }} out of 5</span>
+</div> <div class="jdgm-rev-widg__summary-text">{{ 'reviews.based_on' | t: count: display_count }}</div> </div>
+</div>
+<div class="jdgm-histogram">
+  {%- for r in (1..5) reversed -%}
+    {%- liquid
+      case r
+        when 5
+          assign freq = f5
+        when 4
+          assign freq = f4
+        when 3
+          assign freq = f3
+        when 2
+          assign freq = f2
+        else
+          assign freq = f1
+      endcase
+      assign pct = 0
+      if count > 0
+        assign pct = freq | times: 100 | divided_by: count
+      endif
+    -%}
+    <div class="jdgm-histogram__row" data-rating="{{ r }}" data-frequency="{{ freq }}" data-percentage="{{ pct }}">  <div class="jdgm-histogram__star" role="button" aria-label="{{ pct }}% ({{ freq }}) reviews with {{ r }} star rating" tabindex="0">
+      {%- for i in (1..5) -%}<span class="jdgm-star jdgm--{% if i <= r %}on{% else %}off{% endif %}"></span>{%- endfor -%}
+    </div> <div class="jdgm-histogram__bar"> <div class="jdgm-histogram__bar-content" style="width: {{ pct }}%;"> </div> </div>  <div class="jdgm-histogram__frequency">{{ freq }}</div> </div>
+  {%- endfor -%}
+  <div class="jdgm-histogram__row jdgm-histogram__clear-filter" data-rating="null" tabindex="0">See all reviews</div> </div>
+<div class="jdgm-widget-actions-wrapper">
+<a href="#" class="jdgm-write-rev-link" role="button" aria-expanded="false">Write a review</a>
+</div>
+</div>
+
+<div class="jdgm-form-wrapper" style="display: none">
+  <form class="jdgm-form" novalidate="novalidate">
+    <h3 class="jdgm-form__title">Write a review</h3>
+    <div class="jdgm-form__fieldset" aria-label="Rating">
+      <label>Rating</label>
+      <span class="jdgm-form__rating" role="radiogroup" aria-label="Rating" aria-required="true" style="cursor: pointer;">
+        {%- for i in (1..5) -%}<a data-alt="{{ i }}" class="jdgm-star jdgm--off" title="{{ i }} star{% if i > 1 %}s{% endif %}" role="radio" aria-checked="false" tabindex="{% if i == 1 %}0{% else %}-1{% endif %}" aria-label="{{ i }} star{% if i > 1 %}s{% endif %}"></a>{%- endfor -%}
+        <input name="score" type="hidden">
+      </span>
+    </div>
+    <div class="jdgm-form__fieldset">
+      <label class="jdgm-form__inline-label" for="jdgm_review_title_{{ section.id }}">Review Title</label>
+      <input id="jdgm_review_title_{{ section.id }}" name="review_title" type="text" placeholder="Give your review a title" aria-label="Review Title">
+    </div>
+    <div class="jdgm-form__fieldset">
+      <label class="jdgm-form__inline-label" for="jdgm_review_body_{{ section.id }}">Review content</label>
+      <textarea id="jdgm_review_body_{{ section.id }}" rows="5" name="review_body" required="" placeholder="Start writing here..." aria-label="Review content"></textarea>
+    </div>
+    <div class="jdgm-form__fieldset">
+      <label class="jdgm-form__inline-label" for="jdgm_review_reviewer_name_{{ section.id }}">Display name</label>
+      <input id="jdgm_review_reviewer_name_{{ section.id }}" name="reviewer_name" type="text" required="" placeholder="Display name" aria-label="Display name">
+    </div>
+    <div class="jdgm-form__fieldset jdgm-form__email-fieldset">
+      <label for="jdgm_review_reviewer_email_{{ section.id }}">Email address</label>
+      <input id="jdgm_review_reviewer_email_{{ section.id }}" name="reviewer_email" type="email" required="" autocomplete="email" placeholder="Your email address" aria-label="Email address">
+    </div>
+    <div class="jdgm-form__fieldset jdgm-form__fieldset-actions">
+      <a href="#judgeme_product_reviews" role="button" class="jdgm-btn jdgm-btn--border jdgm-cancel-rev ">Cancel review</a>
+      <input type="submit" class="jdgm-btn jdgm-btn--solid jdgm-submit-rev " value="Submit Review">
+    </div>
+  </form>
+</div>
+<div class="jdgm-row-media">
+<div class="jdgm-gallery-wrapper">
+  {%- capture gallery -%}
+    {%- for review in reviews -%}
+      {%- if review.settings.image != blank -%}
+    <div class="jdgm-gallery__thumbnail-link">
+      <div class="jdgm-gallery__thumbnail-wrapper">
+        <img class="jdgm-gallery__thumbnail" alt="User picture" data-mfp-src="{{ review.settings.image | image_url: width: 1024 }}" data-review-id="{{ review.id }}" src="{{ review.settings.image | image_url: width: 160 }}" loading="lazy">
+      </div>
+    </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if gallery != blank -%}
+<div class="jdgm-gallery-title">Customer photos &amp; videos</div>
+<div class="jdgm-gallery">{{ gallery }}</div>
+  {%- endif -%}
+</div>
+</div> <div class="jdgm-row-actions">
+<div class="jdgm-rev-widg__sort-wrapper">
+<label class="jdgm-sort-dropdown-wrapper">
+  <span class="jdgm-sort-dropdown-label" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Sort by</span>
+  <select class="jdgm-sort-dropdown">
+    <option value="most-recent">Most Recent</option>
+    <option value="highest-rating">Highest Rating</option>
+    <option value="lowest-rating">Lowest Rating</option>
+    <option value="with-pictures">Only Pictures</option>
+    <option value="pictures-first">Pictures First</option>
+    <option value="videos-first">Videos First</option>
+    <option value="most-helpful">Most Helpful</option>
+  </select>
+<span class="jdgm-sort-dropdown-arrow"></span>
+</label>
+</div>
+</div>
+<div class="jdgm-rev-widg__body">  <div class="jdgm-rev-widg__reviews">
+  {%- for review in reviews -%}
+<div class="jdgm-rev jdgm-divider-top jdgm--done-setup" data-verified-buyer="{{ review.settings.verified }}" data-review-id="{{ review.id }}" data-score="{{ review.settings.rating }}" data-date="{{ review.settings.date }}" data-has-picture="{% if review.settings.image != blank %}true{% else %}false{% endif %}" data-product-title="{{ review.settings.product_title | escape }}" data-product-url="{{ review.settings.product_url }}" {{ review.shopify_attributes }}> <div class="jdgm-rev__header">
+<div class="jdgm-row-product">
+  {%- if section.settings.show_product and review.settings.product_title != blank -%}
+    <a class="jdgm-rev__prod-link" href="{{ review.settings.product_url }}">{{ review.settings.product_title }}</a>
+  {%- endif -%}
+</div>
+<div class="jdgm-row-rating">
+<span class="jdgm-rev__rating" data-score="{{ review.settings.rating }}" tabindex="0" aria-label="{{ review.settings.rating }} star review" role="img">{% for i in (1..5) %} <span class="jdgm-star jdgm--{% if i <= review.settings.rating %}on{% else %}off{% endif %}"></span>{% endfor %} </span>
+<time class="jdgm-rev__timestamp" data-content="{{ review.settings.date }}">{{ review.settings.date }}</time>
+</div>
+<div class="jdgm-row-profile">
+<div class="jdgm-rev__icon">{{ review.settings.author | slice: 0 }}</div>
+<span class="jdgm-rev__author-wrapper"> <span class="jdgm-rev__author">{{ review.settings.author }}</span>   {% if review.settings.verified %}<span class="jdgm-rev__buyer-badge-wrapper"> <span class="jdgm-rev__buyer-badge"></span> </span>{% endif %}
+</span>
+</div>
+<div class="jdgm-row-extra">
+<span class="jdgm-rev__location">  </span>
+</div>         <div class="jdgm-rev__br"></div>   </div> <div class="jdgm-rev__content">   <strong class="jdgm-rev__title">{{ review.settings.title }}</strong> <div class="jdgm-rev__body">
+{{ review.settings.body }}
+</div>
+{%- if review.settings.image != blank -%}
+<div class="jdgm-rev__pics"> <a class="jdgm-rev__pic-link" href="{{ review.settings.image | image_url: width: 1024 }}" target="_blank"> <img class="jdgm-rev__pic-img" src="{{ review.settings.image | image_url: width: 160 }}" alt="User picture" loading="lazy"> </a> </div>
+{%- endif -%}
+<div class="jdgm-rev__custom-form">  </div>
+{%- if review.settings.badge != blank -%}
+  <div class="jdgm-rev__transparency-badge-wrapper">  <div class="jdgm-rev__transparency-badge" style="display: inline-flex; align-items: center; padding: 4px 8px; margin-right: 2px; border-radius: 4px; border: 1px solid rgb(230, 230, 230); font-size: 12px; color: rgb(123, 123, 123);">{{ review.settings.badge }}</div>  </div>
+{%- endif -%}
+</div> <div class="jdgm-rev__actions"> <div class="jdgm-rev__social"></div> <div class="jdgm-rev__votes"></div> </div>  </div>
+  {%- endfor -%}
+<div class="jdgm-paginate" data-per-page="{{ per_page | default: 5 }}"></div>  </div> </div>
+</div>
+      </div>
+      </div>
+{%- endif -%}
+</div>
+<script src="{{ 'judgeme-static.js' | asset_url }}" defer></script>

@@ -1,0 +1,39 @@
+{%- comment -%} Style Judge.me's runtime appends to the page from the shop's Judge.me settings. {%- endcomment -%}
+<style class="jdgm-runtime-settings">
+.jdgm-rev__icon::after { content: '\e001'; }
+.jdgm-rev__icon::after,
+.jdgm-rev__buyer-badge {
+  display: inline-block;
+  color: #ffffff;
+  background-color: #C12236;
+}
+.jdgm-rev__buyer-badge:before { content: 'Verified'; }
+
+.jdgm-rev-widg__title { visibility: unset; }
+.jdgm-rev-widg__summary-text { visibility: unset; }
+.jdgm-prev-badge__text { visibility: unset; }
+
+.jdgm-quest__body:before { content: 'Question:'; }
+.jdgm-ans__body:before { content: 'Answer:'; }
+
+.jdgm-star { color: #E995A5; }
+
+.jdgm-ask-question-btn,
+.jdgm-write-rev-link,
+.jdgm-all-reviews-rating-wrapper,
+.jdgm-carousel-wrapper a,
+.jdgm-rev__prod-link,
+.jdgm-all-reviews-text a,
+.jdgm-carousel-item__product,
+.jdgm-carousel-number-of-reviews,
+.jdgm-revs-tab__url { color: rgb(17, 17, 17); }
+
+a.jdgm-write-rev-link {
+    color: #562828;
+    background-color: #F4C6CF;
+}
+
+/* Legacy selectors, to keep old CSS specificities */
+.jdgm-preview-badge .jdgm-star { color: #E995A5; }
+.jdgm-histogram .jdgm-star { color: #E995A5; }
+</style>

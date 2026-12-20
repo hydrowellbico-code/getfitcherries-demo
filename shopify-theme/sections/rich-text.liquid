@@ -1,0 +1,107 @@
+<style data-shopify>
+  .rich-text-background {
+    background: {{ section.settings.color_background }};
+    /* margin: 0  auto !important; */
+    max-width: 100%
+  }
+</style>
+<div
+  data-section-id="{{ section.id }}"
+  data-section-type="rich-text"
+  class="
+    rich-text
+    rich-text-background
+    section
+    section--divider-none
+    section--vertical-padding-{{ section.settings.padding }}
+      animation
+      animation--rich-text
+  "
+  style="
+      --content-width: {{ section.settings.content_width }}px;
+    --content-alignment: {{ section.settings.alignment }};
+    --heading-alignment: {{ section.settings.alignment }};
+  "
+>
+  <div class="rich-text__inner section-blocks animation--section-blocks">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}
+          <h2 class="rich-text__heading ff-heading fs-heading-{{ block.settings.size }}-base section-blocks__heading" {{ block.shopify_attributes }}>
+              {{ block.settings.heading }}
+            </h2>
+        {%- when 'text' -%}
+          <div class="rich-text__text rte ff-body fs-body-100 section-blocks__subheading" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </div>
+        {%- when 'image' -%}
+          {%- if block.settings.image != blank -%}
+<div
+  class="
+    image-block
+    image-block--justify-{{ block.settings.alignment }}
+    image-block--justify-mobile-{{ block.settings.alignment_mobile }}
+    image-block--break-to-mobile-at-720
+  "
+  style="
+    --image-block-max-width: {{ block.settings.max_width }}px;
+    --image-block-max-width-mobile: {{ block.settings.max_width_mobile }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="image-block__inner">
+    {%- capture sizes %}(min-width: 720px) {{ block.settings.max_width }}px, {{ block.settings.max_width_mobile }}px{% endcapture -%}
+    {% render 'image', image: block.settings.image, sizes: sizes %}
+  </div>
+</div>
+          {%- endif -%}
+        {%- when 'spacer' -%}
+          <div class="section-blocks__spacer" style="height: {{ block.settings.height }}px" {{ block.shopify_attributes }}></div>
+        {%- when 'button' -%}
+          <div class="button-block__button button-block__button--justify-{{ section.settings.alignment }} button-block__button--justify-mobile-{{ section.settings.alignment }} section-blocks__button" {{ block.shopify_attributes }}><a
+        href="{{ block.settings.link }}"
+      class="
+        btn
+        btn--{{ block.settings.style }}"
+    >
+      <span>{{ block.settings.label }}</span>
+    </a>
+  </div>
+      {%- endcase -%}
+    {%- endfor -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "settings": [
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#f6f7f8" },
+    { "type": "range", "id": "content_width", "label": "Content width", "min": 400, "max": 1400, "step": 50, "unit": "px", "default": 700 },
+    { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+    { "type": "select", "id": "padding", "label": "Vertical padding", "options": [{ "value": "top-bottom", "label": "Top and bottom" }, { "value": "top-only", "label": "Top only" }, { "value": "bottom-only", "label": "Bottom only" }, { "value": "none", "label": "None" }], "default": "top-bottom" }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+      { "type": "select", "id": "size", "label": "Size", "options": [{ "value": "1", "label": "Large" }, { "value": "2", "label": "Medium" }, { "value": "3", "label": "Small" }], "default": "3" }
+    ] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" }] },
+    { "type": "image", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "range", "id": "max_width", "label": "Maximum width", "min": 50, "max": 1000, "step": 10, "unit": "px", "default": 200 },
+      { "type": "range", "id": "max_width_mobile", "label": "Maximum width on mobile", "min": 50, "max": 600, "step": 10, "unit": "px", "default": 200 },
+      { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" },
+      { "type": "select", "id": "alignment_mobile", "label": "Alignment on mobile", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" }
+    ] },
+    { "type": "spacer", "name": "Spacer", "settings": [{ "type": "range", "id": "height", "label": "Height", "min": 4, "max": 100, "step": 4, "unit": "px", "default": 12 }] },
+    { "type": "button", "name": "Button", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Shop now" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "primary", "label": "Primary" }, { "value": "secondary", "label": "Secondary" }, { "value": "callout", "label": "Callout" }], "default": "primary" }
+    ] }
+  ],
+  "presets": [{ "name": "Rich text", "blocks": [{ "type": "heading" }, { "type": "text" }] }]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{%- liquid
+  assign networks = 'facebook,instagram,pinterest,twitter' | split: ','
+  assign count = 0
+  for network in networks
+    assign key = 'social_' | append: network | append: '_link'
+    if settings[key] != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+<ul class="social-icons social-icons--left" data-count="{{ count }}">
+  {%- for network in networks -%}
+    {%- assign key = 'social_' | append: network | append: '_link' -%}
+    {%- if settings[key] != blank -%}
+      {%- capture network_title -%}{{ network | capitalize }}{%- endcapture -%}
+      <li>
+          <a
+            href="{{ settings[key] }}"
+            title="{{ shop.name }} on {{ network_title }}"
+            target="_blank"
+            rel="noopener"
+          >
+            {% render 'icon', icon: network %}
+          </a>
+        </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

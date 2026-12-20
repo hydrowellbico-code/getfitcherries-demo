@@ -1,0 +1,143 @@
+<div
+  class="
+    contact-form
+    section
+    section--divider-none
+    section--vertical-padding-top-bottom
+      animation
+      animation--contact-form
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="contact-form"
+  style="
+    --heading-alignment: center;
+    --text-alignment: center;
+      --content-width: {{ section.settings.content_width }}px;
+  "
+>
+  <div class="contact-form__inner">
+    <div class="section-introduction animation--section-introduction">
+      {%- if section.settings.heading != blank -%}<h2 class="contact-form__heading ff-heading fs-heading-2-base section-introduction__heading">
+          {{ section.settings.heading }}
+        </h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="contact-form__text rte ff-body rte section-introduction__subheading">
+          {{ section.settings.text }}
+        </div>{%- endif -%}
+    </div>
+    {%- assign form_id = 'ContactForm-' | append: section.id -%}
+    {%- form 'contact', id: form_id, class: 'contact-form__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="contact-form__success fs-body-100">{{ 'contact.form.post_success' | t }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="contact-form__errors fs-body-75">{{ form.errors | default_errors }}</div>
+      {%- endif %}
+<div class="contact-form__wrapper animation--item">
+  {%- for block in section.blocks -%}
+    {%- assign field_id = 'contact-ContactForm-block-' | append: forloop.index0 -%}
+    {%- if block.type == 'email' -%}{%- assign field_id = form_id | append: '-email' -%}{%- endif -%}
+<div
+                  class="
+                    contact-form__input-wrapper
+                    animation--item
+                    {% if block.settings.full_width %}contact-form__item--full-width{% endif %}
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  <label for="{{ field_id }}">
+                  {{ block.settings.label }}
+                  {% if block.settings.is_required %}<span aria-hidden="true">*</span>{% endif %}
+                </label>
+                  {%- case block.type -%}
+                    {%- when 'email' %}
+                  <input
+                    autocomplete="email"
+                    type="email"
+                    id="{{ field_id }}"
+                    class="input"
+                    name="contact[email]"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    value="{% if customer %}{{ customer.email }}{% endif %}"
+                    required aria-required="true"
+                  >
+                    {%- when 'textarea' %}
+                  <textarea
+                    rows="5"
+                    name="contact[{{ block.settings.label | escape }}]"
+                    id="{{ field_id }}"
+                    class="input"
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    {% if block.settings.is_required %}required aria-required="true"{% endif %}
+                    style="height: 180px"
+                  ></textarea>
+                    {%- else %}
+                  <input
+                    type="text"
+                    name="contact[{{ block.settings.label | escape }}]"
+                    id="{{ field_id }}"
+                    class="input"
+                    value=""
+                    {% if block.settings.is_required %}required aria-required="true"{% endif %}
+                  >
+                  {%- endcase %}
+                </div>
+  {%- endfor %}
+<div
+                  class="
+                    contact-form__input-wrapper
+                    animation--item
+                    contact-form__item--full-width
+                  "
+                >
+                  <button
+                    type="submit"
+                    class="
+                      contact-form__button
+                      btn
+                      btn--primary
+                      btn--large
+                      contact-form__button--full-width
+                    "
+                  >
+                    {{ section.settings.button_label }}
+                  </button>
+                </div></div>
+          <div class="contact-form__recaptcha-terms rte ff-body fs-body-50 animation--item">
+            {{ 'contact.form.recaptcha_html' | t }}
+          </div>
+    {%- endform %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit" },
+    { "type": "range", "id": "content_width", "label": "Content width", "min": 500, "max": 1200, "step": 50, "unit": "px", "default": 850 }
+  ],
+  "blocks": [
+    { "type": "text", "name": "Text field", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Name" },
+      { "type": "checkbox", "id": "is_required", "label": "Required", "default": false },
+      { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false }
+    ] },
+    { "type": "email", "name": "Email field", "limit": 1, "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Email" },
+      { "type": "checkbox", "id": "is_required", "label": "Required", "default": true },
+      { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false }
+    ] },
+    { "type": "textarea", "name": "Message field", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Message" },
+      { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Your message" },
+      { "type": "checkbox", "id": "is_required", "label": "Required", "default": true },
+      { "type": "checkbox", "id": "full_width", "label": "Full width", "default": true }
+    ] }
+  ],
+  "presets": [{ "name": "Contact form", "blocks": [{ "type": "text" }, { "type": "email" }, { "type": "textarea" }] }]
+}
+{% endschema %}

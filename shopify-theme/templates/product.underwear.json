@@ -1,0 +1,245 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_description_tab": true,
+        "description_open": true,
+        "hide_sizekick": true,
+        "deal_title": "★ BLACK FRIDAY SALE ★",
+        "deal_unit_label": "/Bra",
+        "deal_collection": "1-1",
+        "deal_choose_image": "shopify://shop_images/Kaching-Bundles-Google_Gemini_Generated_Image.png",
+        "deal_badge_image": "shopify://shop_images/BFCM_Kaching.png"
+      },
+      "blocks": {
+        "rating_badge": {
+          "type": "rating_badge",
+          "settings": {}
+        },
+        "header": {
+          "type": "header",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "divider": false
+          }
+        },
+        "free_shipping": {
+          "type": "free_shipping",
+          "settings": {
+            "color": "#00a103"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "stock_alert": {
+          "type": "stock_alert",
+          "settings": {
+            "text": "Black Friday Sale: Low Stock",
+            "dot_color": "#ffa500"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "button_label": "Add to Bag",
+            "show_bundle_deal": false,
+            "sticky_mobile": true
+          }
+        },
+        "shipping_widget": {
+          "type": "shipping_widget",
+          "settings": {
+            "text": "Free shipping to"
+          }
+        },
+        "collapsible_tab_1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>Due to the influx of orders from our ongoing <strong>sale</strong>, there will be a slight delay in dispatch. Rest assured, all orders will be shipped within a <strong>24-48 hour timeframe</strong>. Depending on your  geographic location, the delivery may take approximately <strong>5-7 business days</strong>.<br/><br/>Although we offer shipping to all countries, a few islands are excluded from our delivery area. If your country is available during checkout we ship to your country. We also provide standard international tracked shipping at no additional cost on all orders.</p>"
+          }
+        },
+        "collapsible_tab_2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Returns & Exchange",
+            "content": "<p>Perfect fit promise: We offer 14-Day refunds and exchanges. The product must be in new condition with the tags on. <a href=\"/pages/return-exchange\" title=\"Return & Exchange\">Find out more</a></p>"
+          }
+        },
+        "collapsible_tab_3": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Materials",
+            "content": "<p><strong>Fabric</strong></p>\n  <ul><li>76% Polyamide</li><li>24% Polyamide</li><li>100% Cotton Gusset</li></ul>"
+          }
+        },
+        "collapsible_tab_4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Thoughtfully made",
+            "content": "<p><strong>Thoughtfully Made</strong><br/>Our bras are crafted with care in certified factories, ensuring safe, ethical, and sustainable manufacturing processes.</p><p><strong>Eco-Friendly Packaging</strong><br/>We use biodegradable polybags and 100% recyclable cardboard mailer boxes to minimize our environmental impact.</p><p><strong>Commitment to Recycling</strong><br/>We've recycled and donated thousands of bras to organizations supporting women in need, reducing waste and giving back to the community.</p><p><strong>Water Conservation</strong><br/>In our fabric dyeing process, we clean and reuse about 50% of the water consumed, significantly reducing our water footprint.</p>"
+          }
+        },
+        "social_share": {
+          "type": "social_share",
+          "settings": {}
+        },
+        "inventory_counter": {
+          "type": "inventory_counter",
+          "settings": {
+            "title": "Availability",
+            "inventory_threshold": 40,
+            "stock_countdown_max": 100,
+            "show_status_bar": true,
+            "show_untracked_quantity": false
+          }
+        },
+        "custom_liquid_leakproof": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<a class=\"leakproof-link\" href=\"#\" style=\"display: none\">Leakproof Guide</a>\n\n<div class=\"leakproof-slider\" style=\"display: none;\">\n\t<div class=\"title\">\n\t\t<span><!-- &lt;  -->Leakproof Guide</span>\n\t\t<a class=\"leakproof-close\">&#10006;</a>\n\t</div>\n\t<table class=\"table table-leakproof\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Ultra</th>\n\t\t\t\t<th>Absorbs</th>\n\t\t\t\t<th>Good For</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td><img src=\"https://cdn.shopify.com/s/files/1/0921/0347/5547/files/ultra-v2.svg\" alt=\"Ultra Icon\" />\n</td>\n\t\t\t\t<td>\n\t\t\t\t\tabout 13-17 tsp<br>\n\t\t\t\t\tabout 3.5-4.5 regular pads<br>\n\t\t\t\t\tabout 7-9 super tampons<br>\n\t\t\t\t\tabout 2-3 menstrual cups\n\t\t\t\t</td>\n\t\t\t\t<td>\n\t\t\t\t\textra heavy period days<br>\n\t\t\t\t\tovernight protection<br>\n\t\t\t\t\tlight bladder leaks\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n\n\t<table class=\"table table-leakproof\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Heavy</th>\n\t\t\t\t<th>Absorbs</th>\n\t\t\t\t<th>Good For</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td><img src=\"https://cdn.shopify.com/s/files/1/0921/0347/5547/files/heavy-v2.svg\" alt=\"Heavy Icon\" />\n</td>\n\t\t\t\t<td>\n\t\t\t\t\tabout 6-11 tsp<br>\n\t\t\t\t\tabout 1.5-3 regular pads<br>\n\t\t\t\t\tabout 3-6 super tampons<br>\n\t\t\t\t\tabout 1-2 menstrual cups\n\t\t\t\t</td>\n\t\t\t\t<td>\n\t\t\t\t\theavy period days<br>\n\t\t\t\t\tovernight protection<br>\n\t\t\t\t\tlight bladder leaks\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n\n\t<table class=\"table table-leakproof\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Moderate</th>\n\t\t\t\t<th>Absorbs</th>\n\t\t\t\t<th>Good For</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td><img src=\"https://cdn.shopify.com/s/files/1/0921/0347/5547/files/moderate-v2.svg\" alt=\"Moderate Icon\" />\n</td>\n\t\t\t\t<td>\n\t\t\t\t\tabout 3-6 tsp<br>\n\t\t\t\t\tabout 1-1.5 regular pads<br>\n\t\t\t\t\tabout 2-3 super tampons<br>\n\t\t\t\t\tabout 0.5-1 menstrual cups\n\t\t\t\t</td>\n\t\t\t\t<td>\n\t\t\t\t\tmoderate period days<br>\n\t\t\t\t\tlight bladder leaks<br>\n\t\t\t\t\tsweat\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n\n\t<table class=\"table table-leakproof\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Light</th>\n\t\t\t\t<th>Absorbs</th>\n\t\t\t\t<th>Good For</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td><img src=\"https://cdn.shopify.com/s/files/1/0921/0347/5547/files/light-v2.svg\" alt=\"Light Icon\" />\n</td>\n\t\t\t\t<td>\n\t\t\t\t\tabout 1-3 tsp<br>\n\t\t\t\t\tabout 1-3 pantyliners<br>\n\t\t\t\t\tabout 1-3 regular tampons<br>\n\t\t\t\t\tabout 0.5 menstrual cups\n\t\t\t\t</td>\n\t\t\t\t<td>\n\t\t\t\t\tlight period days<br>\n\t\t\t\t\tsweat and discharge\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n\n\t<table class=\"table table-leakproof\">\n\t\t<thead>\n\t\t\t<tr>\n\t\t\t\t<th>Essential</th>\n\t\t\t\t<th>Absorbs</th>\n\t\t\t\t<th>Good For</th>\n\t\t\t</tr>\n\t\t</thead>\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td><img src=\"https://cdn.shopify.com/s/files/1/0921/0347/5547/files/essential-v2.svg\" alt=\"Essential Icon\" />\n</td>\n\t\t\t\t<td>\n\t\t\t\t\t0 tsp\n\t\t\t\t</td>\n\t\t\t\t<td>\n\t\t\t\t\teveryday wear<br>\n\t\t\t\t\tno leakproof protection\n\t\t\t\t</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n</div>"
+          }
+        }
+      },
+      "block_order": [
+        "rating_badge",
+        "header",
+        "price",
+        "free_shipping",
+        "custom_liquid_leakproof",
+        "variant_picker",
+        "inventory_counter",
+        "stock_alert",
+        "buy_buttons",
+        "shipping_widget",
+        "social_share",
+        "collapsible_tab_1",
+        "collapsible_tab_2",
+        "collapsible_tab_3",
+        "collapsible_tab_4"
+      ],
+      "custom_css": [
+        ".product-item__inner {background-color: #f6f7f8; border-radius: 15px;}"
+      ]
+    },
+    "selluxe_also_in_kURGAU": {
+      "type": "press-slider",
+      "settings": {
+        "title": "AS SEEN IN",
+        "repeat": 3,
+        "color_background": "#f6f7f8"
+      },
+      "blocks": {
+        "logo_0": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/VOGUE_LOGO.svg"
+          }
+        },
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Cherries.webp"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Cherries_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "logo_0",
+        "logo_1",
+        "logo_2"
+      ]
+    },
+    "ss_text_block_38wFEF": {
+      "type": "ss-text-block",
+      "settings": {
+        "color_background": "#ffffff"
+      },
+      "blocks": {
+        "text_jWtCLX": {
+          "type": "text",
+          "settings": {
+            "font_size_mobile": 15,
+            "font_size": 18,
+            "color": "#121212",
+            "text": "<p>Don´t take our word for it, see <strong>why others love Cherries</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_jWtCLX"
+      ]
+    },
+    "ss_video_slider_ipDV4f": {
+      "type": "ss-video-slider",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "repeat": 4,
+        "padding_top": 0,
+        "padding_bottom": 75
+      },
+      "blocks": {
+        "video_0": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_0",
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    },
+    "173551597051aa713f": {
+      "type": "judgeme-reviews",
+      "settings": {
+        "layout": "apps",
+        "padding": "top-bottom",
+        "title": "Customer Reviews"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "selluxe_also_in_kURGAU",
+    "ss_text_block_38wFEF",
+    "ss_video_slider_ipDV4f",
+    "recently-viewed-products",
+    "173551597051aa713f"
+  ]
+}

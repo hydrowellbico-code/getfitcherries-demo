@@ -1,0 +1,13 @@
+<dl data-unit-price-container class="unit-price">
+  <dt>
+    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.unit_price' | t }}</span>
+  </dt>
+  <dd class="unit-price__price"><span data-unit-price>{% if variant.unit_price_measurement %}{{ variant.unit_price | money }}{% endif %}</span><span aria-hidden="true">/</span
+      ><span class="visually-hidden">{{ 'products.product.unit_price_per' | t }}&nbsp;</span><span data-unit-base><span data-unit-price-base-unit>
+        {%- if variant.unit_price_measurement -%}
+          {%- if variant.unit_price_measurement.reference_value != 1 -%}{{ variant.unit_price_measurement.reference_value }}{%- endif -%}
+          {{ variant.unit_price_measurement.reference_unit }}
+        {%- endif -%}
+      </span></span>
+  </dd>
+</dl>

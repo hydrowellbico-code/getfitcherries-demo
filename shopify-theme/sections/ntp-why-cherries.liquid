@@ -1,0 +1,104 @@
+{{ 'NTP-why-cherries.css' | asset_url | stylesheet_tag }}
+<section
+  class="ntp-why-cherries"
+  style="
+    --ntp-wc-bg: {{ section.settings.color_background }};
+    --ntp-wc-title-color: {{ section.settings.color_title }};
+    --ntp-wc-title-size: {{ section.settings.title_size }}px;
+    --ntp-wc-title-size-mobile: {{ section.settings.title_size_mobile }}px;
+    --ntp-wc-heading-color: {{ section.settings.color_heading }};
+    --ntp-wc-heading-size: {{ section.settings.heading_size }}px;
+    --ntp-wc-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --ntp-wc-desc-color: {{ section.settings.color_description }};
+    --ntp-wc-desc-size: {{ section.settings.description_size }}px;
+    --ntp-wc-desc-size-mobile: {{ section.settings.description_size_mobile }}px;
+    --ntp-wc-pt: {{ section.settings.padding_top }}px;
+    --ntp-wc-pb: {{ section.settings.padding_bottom }}px;
+    --ntp-wc-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+    --ntp-wc-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  "
+>
+  <div class="ntp-why-cherries__inner">
+    {%- if section.settings.title != blank -%}<h2 class="ntp-why-cherries__title">{{ section.settings.title }}</h2>{%- endif -%}
+    <div class="ntp-why-cherries__grid">
+    {%- for block in section.blocks -%}
+      <div class="ntp-why-cherries__card" {{ block.shopify_attributes }}>
+            <div class="ntp-why-cherries__card-image">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 800 }}"
+                  srcset="
+                    {{ block.settings.image | image_url: width: 400 }} 400w,
+                    {{ block.settings.image | image_url: width: 600 }} 600w,
+                    {{ block.settings.image | image_url: width: 800 }} 800w
+                  "
+                  sizes="(max-width: 749px) calc(100vw - 32px), calc((100vw - 96px - 48px) / 3)"
+                  alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'ntp-why-cherries__placeholder' }}
+              {%- endif -%}
+            </div>
+
+            <div class="ntp-why-cherries__card-content">
+              <div class="ntp-why-cherries__card-heading">
+                {%- if block.settings.icon != blank -%}
+                  <div class="ntp-why-cherries__card-icon">
+                    <img
+                      src="{{ block.settings.icon | image_url: width: 80 }}"
+                      alt=""
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                    >
+                  </div>
+                {%- endif -%}
+                <p class="ntp-why-cherries__card-title">{{ block.settings.title }}</p></div>
+              {%- if block.settings.description != blank -%}<p class="ntp-why-cherries__card-description">{{ block.settings.description }}</p>{%- endif -%}
+            </div>
+          </div>
+    {%- endfor -%}
+    </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Cherries",
+  "tag": "section",
+  "class": "section-ntp-why-cherries-wrapper",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Why Cherries fits different?" },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color_title", "label": "Title", "default": "#111111" },
+    { "type": "range", "id": "title_size", "label": "Title size", "min": 16, "max": 60, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "title_size_mobile", "label": "Title size (mobile)", "min": 16, "max": 60, "step": 1, "unit": "px", "default": 28 },
+    { "type": "color", "id": "color_heading", "label": "Card heading", "default": "#111111" },
+    { "type": "range", "id": "heading_size", "label": "Card heading size", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Card heading size (mobile)", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 14 },
+    { "type": "color", "id": "color_description", "label": "Card text", "default": "#111111" },
+    { "type": "range", "id": "description_size", "label": "Card text size", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "description_size_mobile", "label": "Card text size (mobile)", "min": 10, "max": 30, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "title", "label": "Heading", "default": "Heading" },
+        { "type": "textarea", "id": "description", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Why Cherries", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

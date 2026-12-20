@@ -1,0 +1,366 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "left_badge": "shopify://shop_images/banner-pdp-blk-friday.png",
+        "show_description_tab": true,
+        "description_open": true,
+        "hide_sizekick": true,
+        "deal_title": "★ BLACK FRIDAY SALE ★",
+        "deal_unit_label": "/Bra",
+        "deal_collection": "1-1",
+        "deal_choose_image": "shopify://shop_images/Kaching-Bundles-Google_Gemini_Generated_Image.png",
+        "deal_badge_image": "shopify://shop_images/BFCM_Kaching.png"
+      },
+      "blocks": {
+        "rating_badge": {
+          "type": "rating_badge",
+          "settings": {}
+        },
+        "header": {
+          "type": "header",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "divider": false,
+            "discount_text": "Buy 2, Get 1 Free",
+            "discount_color": "#ffffff",
+            "discount_background": "#f4c6cf"
+          }
+        },
+        "free_shipping": {
+          "type": "free_shipping",
+          "settings": {
+            "color": "#00a103"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "stock_alert": {
+          "type": "stock_alert",
+          "settings": {
+            "text": "Black Friday Sale: Low Stock",
+            "dot_color": "#ffa500"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "button_label": "Add to Bag",
+            "show_bundle_deal": true,
+            "sticky_mobile": true
+          }
+        },
+        "shipping_widget": {
+          "type": "shipping_widget",
+          "settings": {
+            "text": "Free shipping to"
+          }
+        },
+        "selluxe_sale_announcement_QhLW9j": {
+          "type": "sale_announcement",
+          "settings": {
+            "heading": "Buy 2, Get 2 Free",
+            "text": "Add 4 bras to your cart and the discount will be applied automatically",
+            "background": "#f4c6cf",
+            "color": "#000000"
+          }
+        },
+        "collapsible_tab_1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>Due to the influx of orders from our ongoing <strong>sale</strong>, there will be a slight delay in dispatch. Rest assured, all orders will be shipped within a <strong>24-48 hour timeframe</strong>. Depending on your  geographic location, the delivery may take approximately <strong>5-7 business days</strong>.<br/><br/>Although we offer shipping to all countries, a few islands are excluded from our delivery area. If your country is available during checkout we ship to your country. We also provide standard international tracked shipping at no additional cost on all orders.</p>"
+          }
+        },
+        "collapsible_tab_2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Returns & Exchange",
+            "content": "<p>Perfect fit promise: We offer 14-Day refunds and exchanges. The product must be in new condition with the tags on. <a href=\"/pages/return-exchange\" title=\"Return & Exchange\">Find out more</a></p>"
+          }
+        },
+        "collapsible_tab_3": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Materials",
+            "content": "<p><strong>Cup Fabric</strong></p><ul><li>82% Nylon</li><li>18% Spandex</li></ul><p><strong>Flank Lining</strong></p><ul><li>82% Nylon</li><li>18% Spandex</li></ul><p><strong>Cup Lining</strong></p><ul><li>100% Polyester</li></ul>"
+          }
+        },
+        "collapsible_tab_4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Thoughtfully made",
+            "content": "<p><strong>Thoughtfully Made</strong><br/>Our bras are crafted with care in certified factories, ensuring safe, ethical, and sustainable manufacturing processes.</p><p><strong>Eco-Friendly Packaging</strong><br/>We use biodegradable polybags and 100% recyclable cardboard mailer boxes to minimize our environmental impact.</p><p><strong>Commitment to Recycling</strong><br/>We've recycled and donated thousands of bras to organizations supporting women in need, reducing waste and giving back to the community.</p><p><strong>Water Conservation</strong><br/>In our fabric dyeing process, we clean and reuse about 50% of the water consumed, significantly reducing our water footprint.</p>"
+          }
+        },
+        "deal_f46e05f1": {
+          "type": "deal_bar",
+          "settings": {
+            "title": "Buy 1",
+            "subtitle": "Standard price",
+            "buy": 1,
+            "get": 0,
+            "preselected": false,
+            "badge_size": 65
+          }
+        },
+        "deal_7d232164": {
+          "type": "deal_bar",
+          "settings": {
+            "title": "Buy 2 Get 2 Free",
+            "subtitle": "BLACK FRIDAY OFFER",
+            "buy": 2,
+            "get": 2,
+            "preselected": true,
+            "badge_text": "[total] total",
+            "badge_size": 55,
+            "gift_1": "cherries-bra-washing-bag",
+            "gift_1_text": "+ Free Washing Bag"
+          }
+        },
+        "deal_a753df43": {
+          "type": "deal_bar",
+          "settings": {
+            "title": "Buy 3 Get 3 Free",
+            "subtitle": "BLACK FRIDAY SPECIAL",
+            "buy": 3,
+            "get": 3,
+            "preselected": false,
+            "badge_text": "MOST POPULAR",
+            "badge_size": 65,
+            "gift_1": "cherries-bra-washing-bag",
+            "gift_1_text": "+ Free Washing Bag",
+            "gift_2": "gift-card",
+            "gift_2_text": "+ Free 20 EUR Gift Card"
+          }
+        },
+        "custom_liquid_share_script": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<script>\n  document.addEventListener('DOMContentLoaded', function () {\n    // Move Shop Pay div before social share div\n    var shopPayDiv = document.querySelector('.product-form__shop-pay.fs-body-75');\n    var socialShareDiv = document.querySelector('.product-block-social-share.product__block.product__block--medium');\n\n    if (shopPayDiv && socialShareDiv && socialShareDiv.parentNode) {\n      socialShareDiv.parentNode.insertBefore(shopPayDiv, socialShareDiv);\n    }\n\n    // Hide the sale announcement div\n    var saleAnnouncement = document.querySelector('.selluxe_sale_announcement_QhLW9j--custom-container');\n    if (saleAnnouncement) {\n      saleAnnouncement.style.display = 'none';\n    }\n  });\n</script>"
+          }
+        },
+        "social_share": {
+          "type": "social_share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "rating_badge",
+        "header",
+        "price",
+        "free_shipping",
+        "variant_picker",
+        "stock_alert",
+        "buy_buttons",
+        "shipping_widget",
+        "selluxe_sale_announcement_QhLW9j",
+        "custom_liquid_share_script",
+        "social_share",
+        "collapsible_tab_1",
+        "collapsible_tab_2",
+        "collapsible_tab_3",
+        "collapsible_tab_4",
+        "deal_f46e05f1",
+        "deal_7d232164",
+        "deal_a753df43"
+      ],
+      "custom_css": [
+        ".product-item__inner {background-color: #f6f7f8; border-radius: 15px;}"
+      ]
+    },
+    "selluxe_also_in_kURGAU": {
+      "type": "press-slider",
+      "settings": {
+        "title": "AS SEEN IN",
+        "repeat": 3,
+        "color_background": "#f6f7f8"
+      },
+      "blocks": {
+        "logo_0": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/VOGUE_LOGO.svg"
+          }
+        },
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Cherries.webp"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Cherries_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "logo_0",
+        "logo_1",
+        "logo_2"
+      ]
+    },
+    "ss_text_block_38wFEF": {
+      "type": "ss-text-block",
+      "settings": {
+        "color_background": "#ffffff"
+      },
+      "blocks": {
+        "text_jWtCLX": {
+          "type": "text",
+          "settings": {
+            "font_size_mobile": 15,
+            "font_size": 18,
+            "color": "#121212",
+            "text": "<p>Don´t take our word for it, see <strong>why others love Cherries</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_jWtCLX"
+      ]
+    },
+    "ss_video_slider_ipDV4f": {
+      "type": "ss-video-slider",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "repeat": 4,
+        "padding_top": 0,
+        "padding_bottom": 75
+      },
+      "blocks": {
+        "video_0": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_0",
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "image_compare_kCziM8": {
+      "type": "image-compare",
+      "settings": {
+        "heading": "The difference",
+        "image_before": "shopify://shop_images/IMG_3713.jpg",
+        "image_after": "shopify://shop_images/64.jpg",
+        "label_before": "Before",
+        "label_after": "After",
+        "overlay_before": 10,
+        "overlay_after": 0,
+        "image_max_width": 700,
+        "subheading": "<p>No more cup gaps! Our bras are meticulously <strong>crafted for smaller cup sizes</strong>, ensuring a perfect, <strong>gap-free fit.</strong></p><p>Enhanced <strong>natural lift</strong>, no bulky pads. Experience subtle, flattering support with every wear.</p><p>Designed for <strong>all-day comfort.</strong> Enjoy a seamless blend of comfort and style, tailored for everyday wear.</p>"
+      }
+    },
+    "collapsible_row_list_zwjLdN": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading": "Curious to confident",
+        "heading_alignment": "left",
+        "title_style": "heading",
+        "content_width": "700",
+        "padding": "top-bottom",
+        "divider": "none",
+        "animate": true
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How padded are the bras?",
+            "content": "<p>Cherries bras are lightly padded. We make sure to highlight your natural shape.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I know what size to get?",
+            "content": "<p>Although many customers use their normal size. You can find your Cherries <a href=\"/pages/fit-guide\" target=\"_blank\" title=\"Fit-guide\">here</a></p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I exchange my bra if they don't fit?",
+            "content": "<p>We do offer the possibility to exchange your bras if they do not fit. But we recommend to select your size carefully. To avoid returns as much as possible. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2"
+      ],
+      "custom_css": [
+        ".collapsible-row-list {background-color: #f6f7f8;}"
+      ]
+    },
+    "recommendations": {
+      "type": "judgeme-reviews",
+      "settings": {
+        "layout": "plain",
+        "title": "Customer Reviews"
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    },
+    "custom_liquid_eWtDJd": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script>\n  window.addEventListener('load', function() {\n  var _learnq = window._learnq || [];\n  function addedToCart() {\n   fetch(`${window.location.origin}/cart.js`)\n   .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price/100,\n      $value: data.total_price/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n       _learnq.push(['track', 'Added to Cart', cart]);\n       klAjax = false;\n      }\n   }))\n  };\n  (function (ns, fetch) {\n    ns.fetch = function() {\n      const response = fetch.apply(this, arguments);\n      response.then(res => {\n        if (`${window.location.origin}/cart/add.js`\n          .includes(res.url) && res.url !== '') {\n              addedToCart()\n        }\n      });\n      return response\n     }\n  }(window, window.fetch));\n  var klAjax = true;\n  var atcButtons = document.querySelectorAll(\"form[action*='/cart/add'] button[type='submit']\");\n  for (var i = 0; i < atcButtons.length; i++) { \n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n  }\n  });\n</script>"
+      }
+    },
+    "173551597051aa713f": {
+      "type": "judgeme-reviews",
+      "settings": {
+        "layout": "apps",
+        "padding": "top-bottom",
+        "title": "Customer Reviews"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "selluxe_also_in_kURGAU",
+    "ss_text_block_38wFEF",
+    "ss_video_slider_ipDV4f",
+    "image_compare_kCziM8",
+    "collapsible_row_list_zwjLdN",
+    "recommendations",
+    "recently-viewed-products",
+    "custom_liquid_eWtDJd",
+    "173551597051aa713f"
+  ]
+}

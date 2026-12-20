@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.log
+.env*
+tsconfig.tsbuildinfo
+next-env.d.ts
+# capture data (~160 Mo, generated from the live capture) and media (~550 Mo) are not versioned
+public
+src/data/sections
+src/data/markets

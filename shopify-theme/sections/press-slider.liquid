@@ -1,0 +1,90 @@
+<style>
+  .selluxe-slider__container {
+    padding: 40px 0;
+    background-color: {{ section.settings.color_background }};
+  }
+  .selluxe-slider__container p {
+    font-weight: 400;
+    text-align: center;
+    font-size: 22px;
+    color: black;
+  }
+  .selluxe-slider {
+    width: 99%;
+    margin: auto;
+    overflow: hidden;
+  }
+  .selluxe-slider ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    column-gap: 85px;
+    animation: slide {{ section.settings.speed }}s linear infinite;
+  }
+  .selluxe-slider li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+  }
+  .selluxe-slider img {
+    display: block;
+    width: 150px;
+    height: auto;
+  }
+  @media only screen and (max-width: 768px) {
+    .selluxe-slider {
+      width: 100%;
+    }
+    .selluxe-slider ul {
+      column-gap: 45px;
+    }
+  }
+  @keyframes slide {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+</style>
+<div class="selluxe-slider__container">
+  <p>{{ section.settings.title }}</p>
+  <div class="selluxe-slider">
+    <ul>
+      {%- for i in (1..section.settings.repeat) -%}
+        {%- for block in section.blocks %}
+          <li {{ block.shopify_attributes }}>
+              <div style="width: 150px;">
+                {%- if block.settings.logo != blank %}
+                <img
+                  src="{{ block.settings.logo | image_url: width: 2400 }}"
+                  alt="logo"
+                  height=""
+                  width=""
+                  loading="lazy"
+                >
+                {%- endif %}
+              </div>
+          </li>
+        {%- endfor -%}
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Press logo slider",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "AS SEEN IN" },
+    { "type": "range", "id": "repeat", "label": "Repeat the logos (scrolling loop)", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "speed", "label": "Scroll duration", "min": 4, "max": 60, "step": 1, "unit": "s", "default": 10 },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#f6f7f8" }
+  ],
+  "blocks": [
+    { "type": "logo", "name": "Logo", "settings": [{ "type": "image_picker", "id": "logo", "label": "Logo" }] }
+  ],
+  "presets": [{ "name": "Press logo slider", "blocks": [{ "type": "logo" }, { "type": "logo" }, { "type": "logo" }] }]
+}
+{% endschema %}

@@ -1,0 +1,128 @@
+<div
+  data-section-id="{{ section.id }}"
+  data-section-type="image-compare"
+  class="
+    image-compare
+    image-compare--{{ section.settings.aspect_ratio }}
+    image-compare--horizontal
+    image-compare--image-left
+    image-compare--justify-center
+    section
+    section--divider-none
+    section--vertical-padding-top-bottom
+
+      animation
+      animation--image-compare
+
+  "
+  style="
+    --slider-color: {{ section.settings.color_slider }};
+    --slider-arrows-color: {{ section.settings.color_slider_arrows }};
+    --image-max-width: {{ section.settings.image_max_width }}px;
+    --text-alignment: center;
+  ";
+>
+  <div class="image-compare__inner">
+    <div class="image-compare__text-container">
+      <div class="image-compare__text-container-inner">
+        <div class="section-introduction animation--section-introduction">
+          {%- if section.settings.heading != blank -%}<h2 class="ff-heading fs-heading-3-base section-introduction__heading">
+              {{ section.settings.heading }}
+            </h2>{%- endif %}
+          {%- if section.settings.subheading != blank -%}<div class="ff-body fs-body-100 rte section-introduction__subheading">
+              {{ section.settings.subheading }}
+            </div>{%- endif %}
+
+</div>
+      </div>
+    </div>
+
+    <div class="image-compare__image-container">
+      <div class="image-compare__image-container-inner">
+        {%- for side in (1..2) -%}
+          {%- liquid
+            if side == 1
+              assign side_name = 'before'
+              assign image = section.settings.image_before
+              assign label = section.settings.label_before
+              assign opacity = section.settings.overlay_before
+              assign h_pos = 'flex-start'
+            else
+              assign side_name = 'after'
+              assign image = section.settings.image_after
+              assign label = section.settings.label_after
+              assign opacity = section.settings.overlay_after
+              assign h_pos = 'flex-end'
+            endif
+          -%}
+          <div
+            class="
+              image-compare__image-wrapper
+              "
+            style="
+              --overlay-background: #000000;
+
+              --overlay-opacity: {{ opacity | divided_by: 100.0 }};
+              --filter-amount: ;
+              --text-horizontal-position: {{ h_pos }};
+              --text-vertical-position: {{ h_pos }};
+              --color-text: #000000;
+              --color-text-container: #ffffff;
+            "
+          >
+              <div class="image-compare__image-{{ side_name }}" >
+                {%- if image != blank -%}
+                  {% render 'image', image: image, wrapper_class: 'image-compare__image', aspect_ratio: section.settings.aspect_ratio, animate: true, style: '--focal-alignment: center;', sizes: '(min-width: 960px) calc(100vw - calc(2 * 3.3vw)), calc(100vw - calc(2 * clamp(18px, 3.3vw, 3.3vw)))', alt: '' %}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+                <div class="image-compare__overlay"></div>
+                {%- if label != blank -%}<div class="image-compare__label-container-wrapper animation--label">
+                    <div class="image-compare__label-container">
+                      <div class="image-compare__label-container-inner section-blocks animation--section-blocks"><div class="image-compare__label-container-text ff-body fs-body-75 fs-body-100-ns  section-blocks__text">
+                            {{ label }}
+                          </div></div>
+                    </div>
+                  </div>{%- endif -%}
+              </div>
+          </div>
+        {%- endfor -%}
+      </div><input
+          type="range"
+          value="50"
+          step="any"
+          aria-label="Percentage of after photo shown"
+          class="image-compare__slider"
+          orient="horizontal"
+        >
+        <div class="image-compare__slider-line" aria-hidden="true"></div>
+        <div class="image-compare__slider-button" aria-hidden="true">
+          <div class="image-compare__slider-button-arrows">
+            <div class="image-compare__slider-button-arrow image-compare__slider-button-arrow-before">{% render 'icon', icon: 'chevron-small' %}</div>
+            <div class="image-compare__slider-button-arrow image-compare__slider-button-arrow-after">{% render 'icon', icon: 'chevron-small' %}</div>
+          </div>
+        </div></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image compare",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What a Cherries bra does" },
+    { "type": "richtext", "id": "subheading", "label": "Subheading" },
+    { "type": "image_picker", "id": "image_before", "label": "Before image" },
+    { "type": "text", "id": "label_before", "label": "Before label", "default": "Before" },
+    { "type": "range", "id": "overlay_before", "label": "Before overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 10 },
+    { "type": "image_picker", "id": "image_after", "label": "After image" },
+    { "type": "text", "id": "label_after", "label": "After label", "default": "After" },
+    { "type": "range", "id": "overlay_after", "label": "After overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0 },
+    { "type": "select", "id": "aspect_ratio", "label": "Image shape", "options": [{ "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }, { "value": "landscape", "label": "Landscape" }], "default": "square" },
+    { "type": "range", "id": "image_max_width", "label": "Image max width", "min": 300, "max": 1400, "step": 50, "unit": "px", "default": 700 },
+    { "type": "color", "id": "color_slider", "label": "Slider", "default": "#000000" },
+    { "type": "color", "id": "color_slider_arrows", "label": "Slider arrows", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "Image compare" }]
+}
+{% endschema %}

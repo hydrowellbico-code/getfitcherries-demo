@@ -1,0 +1,24 @@
+{%- comment -%} Sort options (filter bar / drawer). results (collection or search), suffix ('' or '--mobile'), with_data (adds data-sort-item-input) {%- endcomment -%}
+{%- assign current_sort = results.sort_by | default: results.default_sort_by -%}
+{%- for option in results.sort_options -%}
+  {%- assign option_id = option.name | handleize -%}<li class="filter-item">
+                  <label data-sort for="filter-{{ option_id }}{{ suffix }}" class="filter-item__content">
+                    <input
+                      type="radio"
+                      name="sort_by"
+                      {% if with_data %}data-sort-item-input{% endif %}
+                      {% if option.value == current_sort %}  checked{% endif %}
+                      value="{{ option.value }}"
+                      data-value-escaped="{{ option.value | escape }}"
+                      id="filter-{{ option_id }}{{ suffix }}"
+                      class="filter-item__radio visually-hidden"
+                    >
+                    <div class="filter-item__content-inner">
+                      <div class="filter-input__input">
+                        <div class="indicator"></div>
+                      </div>
+                      <span class="filter-item__label">{{ option.name }}</span>
+                    </div>
+                  </label>
+                </li>
+{%- endfor -%}

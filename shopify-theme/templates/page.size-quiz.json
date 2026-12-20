@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "1762538582d76b578c": {
+      "type": "image-banner-button",
+      "settings": {
+        "image": "shopify://shop_images/desktop_hero_banner.jpg",
+        "image_mobile": "shopify://shop_images/desktop_hero_banner.jpg",
+        "height": 500,
+        "height_mobile": 500,
+        "color_overlay": "#000000",
+        "overlay_opacity": 0,
+        "heading": "Shop Confidently with True Fit",
+        "heading_size": 48,
+        "color_heading": "#000000",
+        "text": "Take the guesswork out of shopping. With True Fit, you’ll get personalized size recommendations tailored to you—and even your whole family. Create profiles for everyone, including kids, and enjoy stress-free shopping with confidence. Just complete a quick fit survey once per category, and receive instant, accurate suggestions every time you shop.",
+        "text_size": 18,
+        "color_text": "#000000",
+        "alignment": "left",
+        "content_width": 600,
+        "button_label": "LET'S BEGIN",
+        "button_title": "Find Your True Fit Now!",
+        "button_truefit": true,
+        "truefit_category": "Bras",
+        "truefit_gender": "Female",
+        "truefit_age_group": "Adult",
+        "truefit_locale": "en_NL"
+      },
+      "custom_css": [
+        "h1 {font-family: \"ITC Stepp\"; font-weight: normal; font-size: 48px; text-transform: uppercase; text-align: center;}"
+      ]
+    }
+  },
+  "order": [
+    "1762538582d76b578c"
+  ]
+}

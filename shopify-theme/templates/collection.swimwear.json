@@ -1,0 +1,236 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-promo-banner",
+      "settings": {
+        "label": "Black Friday Sale",
+        "label_border": "shopify://shop_images/Group_7224.png",
+        "offer": "<p><span style=\"\n    color: #ffffff;\n    text-shadow: 0px 0px 3px #000;\n    font-weight: 600;\nbackground: none;\n\">BUY 1,</span> <span>GET 1, 50% OFF</span></p>\n<h3 style=\"\n    color: #fff;\n    text-shadow: 0px 0px 6px #000;\n    font-weight: 600;\nbackground: none;\n\">On Swimwear</h3>",
+        "text": "Step into summer with sunshine, confidence, and effortlessly chic looks.",
+        "narrower": false,
+        "image": "shopify://shop_images/Untitled_design_2.jpg",
+        "image_mobile": "shopify://shop_images/Untitled_design_8.jpg"
+      },
+      "custom_css": [
+        "@media (max-width: 768px) {.collection-banner_label span {font-size: 28px; }} .collection-banner_text {background: #ffffff82; padding: 4px 7px; border-radius: 5px; text-shadow: 0 0 2px #fff; width: fit-content;}"
+      ]
+    },
+    "press": {
+      "type": "press-logos",
+      "settings": {
+        "title": "As seen in",
+        "repeat": 6,
+        "speed": 60,
+        "color_background": "#ffefef"
+      },
+      "blocks": {
+        "logo_0": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_1.png"
+          }
+        },
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_2_2.png"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_1_1.png"
+          }
+        },
+        "logo_3": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_2_1.png"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_2_3.png"
+          }
+        }
+      },
+      "block_order": [
+        "logo_0",
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4"
+      ]
+    },
+    "collection": {
+      "type": "collection-tabs-grid",
+      "settings": {
+        "story_icons": false,
+        "products_per_tab": 50,
+        "quick_add": true,
+        "hide_swatches": true
+      },
+      "blocks": {
+        "block_CqLmPh": {
+          "type": "tab",
+          "settings": {
+            "label": "Swimwear 🔥"
+          }
+        },
+        "block_Xgjx4g": {
+          "type": "tab",
+          "settings": {
+            "label": "Shop All",
+            "collection": "all-products"
+          }
+        },
+        "usp_0": {
+          "type": "usp",
+          "settings": {
+            "subtitle": "Stock Up & Save.",
+            "title": "Buy 1,",
+            "title_underline": "Get 1 50% Off.",
+            "description": "One for the pool. One for the beach. Stock up while you can.",
+            "image": "shopify://shop_images/image_29_07be5bc1-a675-421a-98e2-e465a0d2bbdb.png",
+            "image_mobile": "shopify://shop_images/image_29_0a3112ef-34d7-44e5-9c99-e9ca83bf0efe.png",
+            "image_bottom": 0
+          }
+        },
+        "usp_1": {
+          "type": "usp",
+          "settings": {
+            "title": "Made for",
+            "title_underline": "AA–C Cups.",
+            "description": "Every style is designed exclusively for smaller busts. No compromises. No padding tricks.",
+            "image": "shopify://shop_images/image_28_7ff95b0a-a85f-42c0-83c6-aad2a52ab21e.png",
+            "image_mobile": "shopify://shop_images/image_28_95d91fa5-c57c-49ce-955e-106ee7edf332.png",
+            "image_bottom": 0
+          }
+        },
+        "usp_2": {
+          "type": "usp",
+          "settings": {
+            "title": "Fits like it was made for your body. Because it was.",
+            "title_size": "clamp(18px, 11.6cqw, 32px)",
+            "description": "Body-hugging fabrics that moves with you - zero gaps, all day.",
+            "image": "shopify://shop_images/image_30_6e3bf8f9-3495-4747-bafc-f1c68da2be78.png",
+            "image_mobile": "shopify://shop_images/image_30_9720d727-d99e-4b4e-8fbf-4c24c583099b.png",
+            "image_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "block_CqLmPh",
+        "block_Xgjx4g",
+        "usp_0",
+        "usp_1",
+        "usp_2"
+      ]
+    },
+    "headline": {
+      "type": "collection-headline",
+      "settings": {
+        "image": "shopify://shop_images/Frame_1000003016.png",
+        "headline": "Loved By 120.000+ Women"
+      }
+    },
+    "ss_video_slider_ipDV4f": {
+      "type": "ss-video-slider",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "repeat": 4,
+        "padding_top": 0,
+        "padding_bottom": 75
+      },
+      "blocks": {
+        "video_0": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_0",
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "collapsible_row_list_zwjLdN": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading": "Curious to confident",
+        "heading_alignment": "center",
+        "title_style": "body",
+        "content_width": "700",
+        "padding": "top-bottom",
+        "divider": "none",
+        "animate": true
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How padded are the bras?",
+            "content": "<p>Cherries bras are lightly padded. We make sure to highlight your natural shape.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I know what size to get?",
+            "content": "<p>Although many customers use their normal size. You can find your Cherries <a href=\"/pages/fit-guide\" target=\"_blank\" title=\"Fit-guide\">here</a></p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I exchange my bra if they don't fit?",
+            "content": "<p>We do offer the possibility to exchange your bras if they do not fit. But we recommend to select your size carefully. To avoid returns as much as possible. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2"
+      ],
+      "custom_css": [
+        ".collapsible-row-list {background-color: white;}"
+      ]
+    },
+    "reviews": {
+      "type": "judgeme-reviews",
+      "settings": {
+        "layout": "plain",
+        "title": "Customer Reviews"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "press",
+    "collection",
+    "headline",
+    "ss_video_slider_ipDV4f",
+    "collapsible_row_list_zwjLdN",
+    "reviews"
+  ]
+}

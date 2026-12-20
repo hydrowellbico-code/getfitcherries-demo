@@ -1,0 +1,24 @@
+<style>.colec_press_logos_outer {position: relative;/* max-width: 1920px; */margin: auto;}.colec_press_logos_outer .section_holder {position: relative;max-width: 100vw;margin: auto;line-height: 1;background: {{ section.settings.color_background }};} @keyframes logo_scroll {0% {transform: translate(0);}100% {transform: translate(-50%);}}.colec_press_logos_outer .press_logos_wrapper {display: grid;margin: auto;grid-template-columns: 125px 1fr;grid-gap: 20px 70px;padding: 0 50px;align-items: center;padding-top: 16px;padding-bottom: 16px;}.colec_press_logos_outer .title_wrap {font-size: 24px;letter-spacing: 0.5px;color: #000000;margin: 0;font-family: "ITC Stepp"; }.colec_press_logos_outer .auto_scrolling_logos {width: 100%;overflow: hidden;min-width: 1px;}.colec_press_logos_outer .logos_wrap {display: flex;animation: logo_scroll {{ section.settings.speed }}s infinite linear;align-items: center;width: fit-content;}.colec_press_logos_outer .logos_wrap img {height: 30px;width: auto;display: block;margin: 0 50px;}@media screen and (max-width: 900px) {.colec_press_logos_outer .section_holder {/* padding: 14px 20px; */}.colec_press_logos_outer .press_logos_wrapper {/* height: 90px; */justify-items: center;text-align: center;padding: 0;padding-top: 16px;padding-bottom: 16px;align-content: center;gap: 16px;}.colec_press_logos_outer .logos_wrap img { max-height: 20px;margin: 0 25px;}.colec_press_logos_outer .title_wrap { font-size: 18px;}.colec_press_logos_outer .logos_wrap {/* animation: logo_scroll 20s infinite linear; */}}</style><div class="colec_press_logos_outer "><div id="press_ress"><div class="section_holder"><div class="press_logos_wrapper"><h3 class="title_wrap">{{ section.settings.title }}</h3><div class="auto_scrolling_logos"><div class="logos_wrap">
+{%- for i in (1..section.settings.repeat) -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.logo != blank -%}<img src="{{ block.settings.logo | img_url: '500x' }}" alt="logo" class="press_logo" width="auto" height="auto" >{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+</div></div></div></div></div></div>
+
+{% schema %}
+{
+  "name": "Press logos",
+  "class": "index-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "As seen in" },
+    { "type": "range", "id": "repeat", "label": "Repeat the logos (scrolling loop)", "min": 2, "max": 10, "step": 1, "default": 6 },
+    { "type": "range", "id": "speed", "label": "Scroll duration", "min": 10, "max": 120, "step": 5, "unit": "s", "default": 60 },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#ffefef" }
+  ],
+  "blocks": [
+    { "type": "logo", "name": "Logo", "settings": [{ "type": "image_picker", "id": "logo", "label": "Logo" }] }
+  ],
+  "presets": [{ "name": "Press logos", "blocks": [{ "type": "logo" }, { "type": "logo" }, { "type": "logo" }] }]
+}
+{% endschema %}

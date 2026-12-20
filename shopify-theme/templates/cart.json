@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "cross_sells_heading": "Complete the look",
+        "cross_sells": [
+          "classic-thong-copy",
+          "lace-string-copy",
+          "lace-string"
+        ]
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

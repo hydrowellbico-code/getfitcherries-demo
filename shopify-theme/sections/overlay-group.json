@@ -1,0 +1,49 @@
+{
+  "type": "custom.overlay",
+  "name": "Overlays",
+  "sections": {
+    "cart-drawer": {
+      "type": "amp-cart",
+      "settings": {
+        "heading": "Cart",
+        "upsell_heading": "Buy more & save!",
+        "upsell_products": [
+          "cherries-bra-washing-bag"
+        ],
+        "payment_icons": "shopify://shop_images/cherries-payments_86f629e1-aee2-4bc9-bdf7-b7e4e86237e7.svg",
+        "guarantee": "Easy Size Exchanges"
+      },
+      "blocks": {
+        "tier_free_shipping": {
+          "type": "tier",
+          "settings": {
+            "title": "Free Shipping",
+            "threshold": 2762
+          }
+        },
+        "tier_5_off": {
+          "type": "tier",
+          "settings": {
+            "title": "5% OFF",
+            "threshold": 10128
+          }
+        },
+        "tier_15_off": {
+          "type": "tier",
+          "settings": {
+            "title": "15% OFF",
+            "threshold": 18414
+          }
+        }
+      },
+      "block_order": [
+        "tier_free_shipping",
+        "tier_5_off",
+        "tier_15_off"
+      ]
+    }
+  },
+  "order": [
+    "cart-drawer"
+  ]
+}

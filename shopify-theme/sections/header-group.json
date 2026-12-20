@@ -1,0 +1,158 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "sticky": "desktop-and-mobile",
+        "autoplay": false,
+        "autoplay_delay": 4,
+        "color_background": "#7d7d7d",
+        "color_text": "#ffffff"
+      },
+      "blocks": {
+        "announcement_0": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>BLACK FRIDAY SALE | BUY 2 GET 2 FREE</p>",
+            "link": "/collections/bras"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_0"
+      ],
+      "custom_css": [
+        ".announcement-bar__item {align-content: center;}"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "sticky_header": true,
+        "logo_width": 120,
+        "mobile_logo_width": 90,
+        "color_text_transparent": "#ffffff",
+        "color_cart_count_transparent": "#000000"
+      },
+      "blocks": {
+        "mnav_category_0": {
+          "type": "mnav_category",
+          "settings": {
+            "label": "Bras",
+            "link": "/collections/bhs",
+            "image": "shopify://shop_images/nbYAaO1SRICFq4CS14CBFkpv1WINCe06z8Rr1rWs.png"
+          }
+        },
+        "mnav_category_1": {
+          "type": "mnav_category",
+          "settings": {
+            "label": "Underwear",
+            "link": "/collections/underwear",
+            "image": "shopify://shop_images/du0hC8qpVctcZEaDwNIp2qPeRWR6FAkR4ZMYfLzw.png"
+          }
+        },
+        "mnav_category_2": {
+          "type": "mnav_category",
+          "settings": {
+            "label": "Bundles",
+            "link": "/collections/bundles",
+            "image": "shopify://shop_images/NjFrpE0skIwXQTmDsw4ohDaLNVqmhZS3AZ2XGtHj.png"
+          }
+        },
+        "mnav_category_3": {
+          "type": "mnav_category",
+          "settings": {
+            "label": "Swimwear",
+            "link": "/collections/swimwear",
+            "image": "shopify://shop_images/gKpGg3TL2cvmsAUWpG4tPvOIbDvKcREvOl1jWvIe.png"
+          }
+        },
+        "mnav_category_4": {
+          "type": "mnav_category",
+          "settings": {
+            "label": "Crop Top",
+            "link": "/products/shaping-crop-top",
+            "image": "shopify://shop_images/I3G3jDlchfTKGbZXCyncfCDpyQLg0jKouMeDLH6H.png"
+          }
+        },
+        "mnav_category_5": {
+          "type": "mnav_category",
+          "settings": {
+            "label": "Loungewear",
+            "link": "/collections/lounge",
+            "image": "shopify://shop_images/SRg1xhJdSVVz5kDo4m4SlRYCpR2XJ1N8lZqGN0nz.png"
+          }
+        },
+        "mnav_utility_6": {
+          "type": "mnav_utility",
+          "settings": {
+            "label": " Size Quiz",
+            "link": "/pages/size-quiz",
+            "icon": "shopify://shop_images/mobile-menu-icon-size-quiz.svg"
+          }
+        },
+        "mnav_utility_7": {
+          "type": "mnav_utility",
+          "settings": {
+            "label": "Fit Guide",
+            "link": "/pages/fit-guide",
+            "icon": "shopify://shop_images/mobile-menu-icon-fit-guide.svg"
+          }
+        },
+        "mnav_utility_8": {
+          "type": "mnav_utility",
+          "settings": {
+            "label": "About Us",
+            "link": "/pages/about-us",
+            "icon": "shopify://shop_images/mobile-menu-icon-about-us.svg"
+          }
+        },
+        "mnav_utility_9": {
+          "type": "mnav_utility",
+          "settings": {
+            "label": "Contact",
+            "link": "/pages/contact",
+            "icon": "shopify://shop_images/mobile-menu-icon-contact.svg"
+          }
+        },
+        "mnav_utility_10": {
+          "type": "mnav_utility",
+          "settings": {
+            "label": "FAQ",
+            "link": "/pages/faq",
+            "icon": "shopify://shop_images/mobile-menu-icon-faq.svg"
+          }
+        },
+        "mnav_utility_11": {
+          "type": "mnav_utility",
+          "settings": {
+            "label": "Register / Login",
+            "link": "/account",
+            "icon": "shopify://shop_images/mobile-menu-icon-account.svg"
+          }
+        }
+      },
+      "block_order": [
+        "mnav_category_0",
+        "mnav_category_1",
+        "mnav_category_2",
+        "mnav_category_3",
+        "mnav_category_4",
+        "mnav_category_5",
+        "mnav_utility_6",
+        "mnav_utility_7",
+        "mnav_utility_8",
+        "mnav_utility_9",
+        "mnav_utility_10",
+        "mnav_utility_11"
+      ]
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_description_tab": false,
+        "description_open": true,
+        "hide_sizekick": true,
+        "deal_title": "★ BLACK FRIDAY SALE ★",
+        "deal_unit_label": "/Bra",
+        "deal_collection": "1-1",
+        "deal_choose_image": "shopify://shop_images/Kaching-Bundles-Google_Gemini_Generated_Image.png",
+        "deal_badge_image": "shopify://shop_images/BFCM_Kaching.png"
+      },
+      "blocks": {
+        "rating_badge": {
+          "type": "rating_badge",
+          "settings": {}
+        },
+        "header": {
+          "type": "header",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "divider": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "stock_alert": {
+          "type": "stock_alert",
+          "settings": {
+            "text": "Black Friday Sale: Low Stock",
+            "dot_color": "#00ff6b"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "button_label": "Add to Bag",
+            "show_bundle_deal": false,
+            "sticky_mobile": false
+          }
+        },
+        "shipping_widget": {
+          "type": "shipping_widget",
+          "settings": {
+            "text": "Free shipping to"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "inventory_counter": {
+          "type": "inventory_counter",
+          "settings": {
+            "title": "Availability",
+            "inventory_threshold": 40,
+            "stock_countdown_max": 100,
+            "show_status_bar": true,
+            "show_untracked_quantity": false
+          }
+        },
+        "image_payments": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/heyshape-payments.svg",
+            "max_width": 350,
+            "max_width_mobile": 350,
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "rating_badge",
+        "header",
+        "price",
+        "variant_picker",
+        "inventory_counter",
+        "stock_alert",
+        "buy_buttons",
+        "shipping_widget",
+        "image_payments",
+        "description"
+      ],
+      "custom_css": [
+        ".product-item__inner {background-color: #f6f7f8; border-radius: 15px;}"
+      ]
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    },
+    "custom_liquid_eWtDJd": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script>\n  window.addEventListener('load', function() {\n  var _learnq = window._learnq || [];\n  function addedToCart() {\n   fetch(`${window.location.origin}/cart.js`)\n   .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price/100,\n      $value: data.total_price/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n       _learnq.push(['track', 'Added to Cart', cart]);\n       klAjax = false;\n      }\n   }))\n  };\n  (function (ns, fetch) {\n    ns.fetch = function() {\n      const response = fetch.apply(this, arguments);\n      response.then(res => {\n        if (`${window.location.origin}/cart/add.js`\n          .includes(res.url) && res.url !== '') {\n              addedToCart()\n        }\n      });\n      return response\n     }\n  }(window, window.fetch));\n  var klAjax = true;\n  var atcButtons = document.querySelectorAll(\"form[action*='/cart/add'] button[type='submit']\");\n  for (var i = 0; i < atcButtons.length; i++) { \n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n  }\n  });\n</script>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recently-viewed-products",
+    "custom_liquid_eWtDJd"
+  ]
+}

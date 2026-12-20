@@ -1,0 +1,115 @@
+<link href="{{ 'fit-guide.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+<script src="{{ 'fit-guide.js' | asset_url }}" defer></script>{%- liquid
+  assign heads = section.settings.columns | split: '|'
+  assign rows = section.settings.rows | newline_to_br | split: '<br />'
+  assign row_count = 0
+  for row in rows
+    if row != blank
+      assign row_count = row_count | plus: 1
+    endif
+  endfor
+-%}
+<section class="fit-guide fit-guide-section fit-guide-conversion" data-fit-guide-section="conversion">
+    <div class="fit-guide-container fit-guide-conversion__inner">
+      {%- if section.settings.title != blank -%}<h2 class="fit-guide-title fit-guide-conversion__title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="fit-guide-body fit-guide-conversion__body">{{ section.settings.text }}</p>{%- endif -%}
+      <fit-guide-accordion class="fit-guide-accordion fit-guide-conversion__acc">
+        <details class="fit-guide-accordion__item fit-guide-conversion__item">
+          <summary class="fit-guide-accordion__trigger fit-guide-conversion__trigger">
+            <span class="fit-guide-accordion__question fit-guide-conversion__label" id="fit-guide-conv-label-{{ section.id }}">{{ section.settings.label }}</span>
+            <svg
+
+              class="fit-guide-accordion__chevron"
+
+              viewBox="0 0 13 8"
+
+              preserveAspectRatio="none"
+
+              aria-hidden="true"
+
+              focusable="false"
+
+            >
+
+              <path d="M0.871 0H12.129L6.5 6Z" fill="currentColor" />
+
+            </svg>
+          </summary>
+          <div class="fit-guide-accordion__panel">
+            <div class="fit-guide-accordion__answer fit-guide-conversion__answer">
+              <div class="fit-guide-conversion__frame">
+                <div
+                  class="fit-guide-conversion__scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-labelledby="fit-guide-conv-label-{{ section.id }}"
+                ><table
+                    class="fit-guide-conversion__table"
+                    style="--fit-guide-conv-cols: {{ heads.size }};"
+                  >
+                    <caption class="fit-guide-visually-hidden">{{ section.settings.label }}</caption>
+                    <thead>
+                      <tr>{% for head in heads %}<th scope="col">{{ head | strip }}</th>{% endfor %}</tr>
+                    </thead>
+                    <tbody>{% for row in rows %}{% assign cells = row | strip | split: '|' %}{% if cells.size > 0 %}<tr >{% for cell in cells %}<td>{{ cell | strip }}</td>{% endfor %}</tr>{% endif %}{% endfor %}</tbody>
+                  </table>
+                </div>
+              </div>
+              {%- if section.settings.note != blank -%}<p class="fit-guide-conversion__note">{{ section.settings.note | replace: '[count]', row_count }}</p>{%- endif -%}
+            </div>
+          </div>
+        </details>
+      </fit-guide-accordion>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Size conversion chart",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Already know your bra size?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Use the chart below to compare your size across different international sizing systems."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Chart title (accordion)",
+      "default": "International size conversion chart"
+    },
+    {
+      "type": "text",
+      "id": "columns",
+      "label": "Columns (separated by |)",
+      "default": "US|Alpha|UK|EU|AUS|FR|IT"
+    },
+    {
+      "type": "textarea",
+      "id": "rows",
+      "label": "Sizes (one row per line, values separated by |)",
+      "default": "30A|XXS|30A|65A|8A|80A|0A\n30B|XXS|30B|65B|8B|80B|0B\n30C|XXS|30C|65C|8C|80C|0C"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under the chart ([count] = number of sizes)",
+      "default": "Scrolls to all [count] sizes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size conversion chart"
+    }
+  ]
+}
+{% endschema %}

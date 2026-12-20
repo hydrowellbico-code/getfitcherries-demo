@@ -1,0 +1,163 @@
+<link href="{{ 'fit-guide.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+<script src="{{ 'fit-guide.js' | asset_url }}" defer></script><section class="fit-guide fit-guide-hero fit-guide-hero--align-mobile-{{ section.settings.align_mobile }} fit-guide-hero--align-desktop-{{ section.settings.align_desktop }}" data-fit-guide-section="hero"><div class="fit-guide-hero__media" aria-hidden="true">
+      {%- assign img_d = section.settings.image_desktop | default: section.settings.image_mobile -%}
+      {%- assign img_m = section.settings.image_mobile | default: section.settings.image_desktop -%}
+      {%- if img_m != blank %}
+      <picture><source
+            media="(min-width: 960px)"
+            srcset="{{ img_d | image_url: width: 1440 }} 1440w, {{ img_d | image_url: width: 1920 }} 1920w, {{ img_d | image_url: width: 2880 }} 2880w"
+            sizes="100vw"
+            width="{{ img_d.width }}"
+            height="{{ img_d.height }}"
+          ><img src="{{ img_m | image_url: width: 1080 }}" alt="" srcset="{{ img_m | image_url: width: 390 }} 390w, {{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1080 }} 1080w, {{ img_m | image_url: width: 1440 }} 1440w, {{ img_m | image_url: width: 1920 }} 1920w" width="{{ img_m.width }}" height="{{ img_m.height }}" loading="eager" class="fit-guide-hero__img" sizes="100vw" fetchpriority="high">
+      </picture>
+      {%- endif %}
+    </div><div class="fit-guide-container">
+    <div class="fit-guide-hero__inner">
+      {%- if section.settings.eyebrow != blank -%}<p class="fit-guide-hero__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.title != blank -%}<h1 class="fit-guide-hero__title">{{ section.settings.title }}</h1>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="fit-guide-hero__body">{{ section.settings.text }}</p>{%- endif -%}
+      {%- if section.settings.show_dot -%}<div class="fit-guide-hero__dot" aria-hidden="true"></div>{%- endif -%}
+      {%- if section.settings.button_label != blank %}
+        <a
+          class="fit-guide-btn fit-guide-hero__cta fit-guide-hero__cta--{{ section.settings.button_size }}"
+          href="{{ section.settings.button_link }}"
+          {% if section.settings.button_link contains '#' %}data-fit-guide-anchor="{{ section.settings.button_link }}"{% endif %}
+        >{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fit guide hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Image (desktop, 960 px and wider)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image (mobile)"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SIZE GUIDE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Find your perfect bra size"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Get your personalized size recommendation in 3 simple steps – in less than 2 minutes."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dot",
+      "label": "Show the decorative dot",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label",
+      "default": "FIND MY SIZE"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Link (#fit-guide-finder scrolls to the size finder)",
+      "default": "#fit-guide-finder"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "align_desktop",
+      "label": "Text alignment (desktop)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "align_mobile",
+      "label": "Text alignment (mobile)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fit guide hero"
+    }
+  ]
+}
+{% endschema %}

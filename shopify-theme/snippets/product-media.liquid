@@ -1,0 +1,35 @@
+{%- comment -%}
+  Stiletto product media (image / video). media, mobile (carousel slide), priority, sizes
+{%- endcomment -%}
+<div
+  class="
+    media
+    media--has-lightbox
+  "
+  data-media-id="{{ media.id }}"
+  data-media-type="{{ media.media_type }}"
+  data-has-mobile-video-modal="{% if mobile %}true{% else %}false{% endif %}"
+  {%- if media.media_type == 'video' or media.media_type == 'external_video' %}
+    data-loop="true"
+    style="--video-aspect-ratio: {{ media.preview_image.width }} / {{ media.preview_image.height }};"
+    data-interactive
+  {%- endif -%}
+>
+  {%- case media.media_type -%}
+    {%- when 'image' -%}
+      <a
+        href="{{ media.preview_image | image_url }}" class="lightbox-image no-transition"
+        data-pswp-src="{{ media.preview_image | image_url }}"
+        data-pswp-width="{{ media.preview_image.width }}"
+        data-pswp-height="{{ media.preview_image.height }}"
+        data-cropped="true">
+      {% render 'image', image: media.preview_image, aspect_ratio: 'square', animate: animate, sizes: sizes, priority: priority, alt: product.title %}
+    </a>
+    {%- when 'video' -%}
+      {{ media | video_tag: image_size: '1024x', playsinline: true, preload: 'metadata', aria-label: product.title }}
+    {%- when 'external_video' -%}
+      {{ media | external_video_tag }}
+    {%- else -%}
+      {{ media | media_tag }}
+  {%- endcase -%}
+</div>

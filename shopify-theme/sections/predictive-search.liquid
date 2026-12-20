@@ -1,0 +1,102 @@
+{%- comment -%} Stiletto quick search results (fetched by theme.js from /search/suggest?section_id=predictive-search). {%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign terms = predictive_search.terms | escape -%}
+  {%- if predictive_search.resources.queries.size > 0 -%}
+      <h4 class="quick-search__header ff-body fs-body-100">
+        <span class="t-subdued">{{ 'general.search.suggestions' | t }}</span>
+      </h4>
+      <ul class="quick-search__suggested-queries-list list-reset">
+        {%- for query in predictive_search.resources.queries -%}<li class="quick-search__suggested-queries-list-item">
+            <a href="{{ query.url }}" class="quick-search__result ff-body fs-body-75">
+              <p
+                class="quick-search__result-details quick-search__result-details--query"
+                aria-label="{{ query.text | escape }}"
+              >
+                {{ query.styled_text }}
+              </p>
+            </a>
+          </li>{%- endfor -%}
+      </ul>
+  {%- endif -%}
+  {%- assign popular = linklists[settings.popular_searches_menu] -%}
+  {%- if popular.links.size > 0 -%}
+      <div class="quick-popular-searches">
+        <h4 class="quick-search__header ff-body fs-body-100">
+          <span class="t-subdued">{{ settings.popular_searches_heading }}</span>
+        </h4>
+        <ul class="quick-search__suggested-queries-list list-reset">
+          {%- for link in popular.links %}
+          <li class="quick-search__suggested-queries-list-item">
+            <a href="{{ link.url }}" class="quick-search__result ff-body fs-body-75">
+              <p class="quick-search__result-details quick-search__result-details--query">{{ link.title }}</p>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+  {%- endif -%}
+  {%- if settings.search_collection != blank -%}
+    {%- capture gfc_quick -%}{% render 'collection-search', terms: predictive_search.terms, mode: 'quick', max_results: 3 %}{%- endcapture -%}
+    {%- if gfc_quick != blank -%}
+      <h4 class="quick-search__header ff-body fs-body-100">
+        <span class="t-subdued">{{ 'general.search.products' | t }}</span>
+      </h4>
+      {{ gfc_quick }}
+    {%- endif -%}
+  {%- elsif predictive_search.resources.products.size > 0 -%}
+      <h4 class="quick-search__header ff-body fs-body-100">
+        <span class="t-subdued">{{ 'general.search.products' | t }}</span>
+      </h4>
+      {%- for product in predictive_search.resources.products -%}<a
+            class="quick-search__result quick-search__result--product quick-search__result--columns"
+            href="{{ product.url }}"
+          >
+            {%- if product.featured_media -%}<div class="quick-search__result-image-wrapper">
+                {% render 'image', image: product.featured_media.preview_image, wrapper_class: 'quick-search__result-image', aspect_ratio: 'portrait', style: '--object-fit: cover;', sizes: '200px', max_width: 800, alt: product.title %}
+              </div>{%- endif -%}
+            <div class="quick-search__result-details ff-body fs-body-75">
+              <div class="quick-search__result-info">
+                <div class="quick-search__result-heading fs-product-card-title">{{ product.title }}</div></div>
+                <span class="quick-search__result-price">
+                  {%- if product.compare_at_price > product.price %}
+                    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+                    <s>{{ product.compare_at_price | money }}</s><span class="sale">{{ product.price | money }}</span>
+                  {%- elsif product.price_varies %}
+                    {%- assign price_min = product.price_min | money -%}
+                    {{ 'products.product.from_price' | t: price: price_min }}
+                  {%- else %}
+                    {{ product.price | money }}
+                  {%- endif %}
+{% render 'unit-price', variant: product.selected_or_first_available_variant %}</span>
+            </div>
+          </a>
+      {%- endfor -%}
+  {%- endif -%}
+  {%- liquid
+    assign qs_collections = ''
+    for collection in predictive_search.resources.collections
+      if settings.search_collection == blank or settings.search_collection_prefix == blank or collection.handle contains settings.search_collection_prefix
+        capture qs_item
+          echo '<a class="quick-search__result" href="' | append: collection.url | append: '"><div class="quick-search__result-heading ff-body fs-body-75">' | append: collection.title | append: '</div></a>'
+        endcapture
+        assign qs_collections = qs_collections | append: qs_item
+      endif
+    endfor
+  -%}
+  {%- if qs_collections != blank -%}
+      <h4 class="quick-search__header ff-body fs-body-100">
+        <span class="t-subdued">{{ 'general.search.collections' | t }}</span>
+      </h4>
+      {{ qs_collections }}
+  {%- endif -%}
+  {%- if predictive_search.resources.pages.size > 0 and settings.search_collection == blank -%}
+      <h4 class="quick-search__header ff-body fs-body-100">
+        <span class="t-subdued">{{ 'general.search.pages' | t }}</span>
+      </h4>
+      {%- for page in predictive_search.resources.pages %}
+          <a class="quick-search__result" href="{{ page.url }}">
+            <div class="quick-search__result-heading ff-body fs-body-75">{{ page.title }}</div>
+          </a>
+      {%- endfor %}
+  {%- endif -%}
+{%- endif -%}

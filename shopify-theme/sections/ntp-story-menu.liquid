@@ -1,0 +1,80 @@
+{{ 'NTP-story-menu.css' | asset_url | stylesheet_tag }}
+<section
+  class="ntp-story-menu"
+  style="
+    --ntp-sm-bg: {{ section.settings.color_background }};
+    --ntp-sm-text-color: {{ section.settings.color_text }};
+    --ntp-sm-text-active-color: {{ section.settings.color_text_active }};
+    --ntp-sm-active-border: {{ section.settings.color_active_border }};
+    --ntp-sm-font-size: {{ section.settings.font_size }}px;
+    --ntp-sm-font-size-mobile: {{ section.settings.font_size_mobile }}px;
+    --ntp-sm-pt: {{ section.settings.padding_top }}px;
+    --ntp-sm-pb: {{ section.settings.padding_bottom }}px;
+    --ntp-sm-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+    --ntp-sm-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  "
+>
+  <div class="ntp-story-menu__inner"><div class="ntp-story-menu__list">
+    {%- for block in section.blocks -%}
+      <a
+            class="ntp-story-menu__item"
+            href="{{ block.settings.link | default: '#' }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="ntp-story-menu__image-wrap">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 300 }}"
+                  srcset="
+                    {{ block.settings.image | image_url: width: 120 }} 120w,
+                    {{ block.settings.image | image_url: width: 240 }} 240w,
+                    {{ block.settings.image | image_url: width: 300 }} 300w
+                  "
+                  sizes="(max-width: 749px) 100px, 120px"
+                  alt="{{ block.settings.label | escape }}"
+                  width="120"
+                  height="153"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'ntp-story-menu__placeholder' }}
+              {%- endif -%}
+            </div>
+            <p class="ntp-story-menu__label">{{ block.settings.label }}</p>
+          </a>
+    {%- endfor -%}
+  </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Story menu",
+  "tag": "section",
+  "class": "section-ntp-story-menu-wrapper",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "color_text_active", "label": "Text (hover)", "default": "#1a1a1a" },
+    { "type": "color", "id": "color_active_border", "label": "Image border (hover)", "default": "#f4c6cf" },
+    { "type": "range", "id": "font_size", "label": "Label size", "min": 10, "max": 24, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "font_size_mobile", "label": "Label size (mobile)", "min": 10, "max": 24, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Category" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Story menu", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

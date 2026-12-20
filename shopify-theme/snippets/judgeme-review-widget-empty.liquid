@@ -1,0 +1,228 @@
+{%- comment -%}
+  Judge.me review widget without any review (e.g. a collection page): the empty state Judge.me renders
+  ("Be the first to write a review" + the Write a review form). Nothing is sent: submitting shows the thank-you notice.
+{%- endcomment -%}
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_base.css" rel="stylesheet" type="text/css" media="all">
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_main.css" rel="stylesheet" type="text/css" media="all">
+<link href="https://cdn.shopify.com/extensions/01a1ced3-0919-7ad9-b5cd-5f6347f722c5/judgeme-858/assets/widget_v3_form.css" rel="stylesheet" type="text/css" media="all">
+{% render 'judgeme-runtime-css' %}
+<div style='clear:both'></div>
+<div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget jdgm--done-setup-widget' data-id='' data-widget-name="review_widget" data-jdgm-empty>
+<div class="jdgm-rev-widg jdgm--js" data-number-of-reviews="0" data-average-rating="0.00">
+  <div class="jdgm-rev-widg__header">
+    <h2 class="jdgm-rev-widg__title">Customer Reviews</h2>
+    <div class="jdgm-row-stars"><div class="jdgm-rev-widg__summary"><div class="jdgm-rev-widg__summary-inner">
+      <div class="jdgm-rev-widg__summary-stars"><span class="jdgm-star jdgm--off"></span><span class="jdgm-star jdgm--off"></span><span class="jdgm-star jdgm--off"></span><span class="jdgm-star jdgm--off"></span><span class="jdgm-star jdgm--off"></span></div>
+      <div class="jdgm-rev-widg__summary-text">Be the first to write a review</div>
+    </div></div><div class="jdgm-widget-actions-wrapper">
+  
+<a href="#" class="jdgm-write-rev-link" aria-expanded="false">Write a review</a></div>
+</div>
+
+<div class="jdgm-form-wrapper" style="display: none">
+  <form class="jdgm-form" novalidate="novalidate">
+    <h3 class="jdgm-form__title">Write a review</h3>
+
+    <div class="jdgm-form__fieldset" aria-label="Rating">
+      <label>Rating</label>
+      <span class="jdgm-form__rating" role="radiogroup" aria-label="Rating" aria-required="true" style="cursor: pointer;"><a data-alt="1" class="jdgm-star jdgm--off" title="1 star" role="radio" aria-checked="false" tabindex="0" aria-label="1 star"></a><a data-alt="2" class="jdgm-star jdgm--off" title="2 stars" role="radio" aria-checked="false" tabindex="-1" aria-label="2 stars"></a><a data-alt="3" class="jdgm-star jdgm--off" title="3 stars" role="radio" aria-checked="false" tabindex="-1" aria-label="3 stars"></a><a data-alt="4" class="jdgm-star jdgm--off" title="4 stars" role="radio" aria-checked="false" tabindex="-1" aria-label="4 stars"></a><a data-alt="5" class="jdgm-star jdgm--off" title="5 stars" role="radio" aria-checked="false" tabindex="-1" aria-label="5 stars"></a><input name="score" type="hidden"></span>
+    </div>
+
+    <div class="jdgm-form__fieldset">
+      
+      <label class="jdgm-form__inline-label" for="jdgm_review_title_{{ section.id | handle }}">Review Title</label><span class="jdgm-countdown"></span>
+      <input id="jdgm_review_title_{{ section.id | handle }}" name="review_title" type="text" placeholder="Give your review a title" aria-label="Review Title">
+    </div>
+
+    <div class="jdgm-form__fieldset">
+      
+      <label class="jdgm-form__inline-label" for="jdgm_review_body_{{ section.id | handle }}">Review content</label><span class="jdgm-countdown"></span>
+      <textarea id="jdgm_review_body_{{ section.id | handle }}" rows="5" name="review_body" required="" placeholder="Start writing here..." aria-label="Review content"></textarea>
+    </div>
+
+    
+      <div class="jdgm-form__fieldset">
+        <label>Picture/Video (optional)</label>
+        
+
+        <div class="jdgm-media-fieldset__container">
+          <div class="jdgm-picture-fieldset__box jdgm-picture-fieldset__box--input">
+            <div class="jdgm-picture-fieldset__box-wrapper">
+              <div class="jdgm-media-fieldset__icon">
+              </div>
+            </div>
+
+            <input type="file" name="media" class="jdgm-media-fieldset__input" multiple="" accept="image/gif,image/jpeg,image/jpg,image/png,image/webp" aria-label="Choose a review picture/video (optional)">
+            <div style="display: none !important" aria-label="Choose a review picture/video (optional)">Choose a review picture/video (optional)</div>
+          </div>
+        </div>
+      </div>
+
+      
+    
+
+    <div class="jdgm-custom-forms"></div>
+
+    <div class="jdgm-form__fieldset">
+      
+      <label class="jdgm-form__inline-label" for="jdgm_review_reviewer_name_{{ section.id | handle }}">Display name</label>
+      
+      <span class="jdgm-form__reviewer-name-format-container">
+        (<label for="jdgm_review_reviewer_name_format_{{ section.id | handle }}" class="jdgm-form__inline-label jdgm-always-visible">displayed publicly like</label>
+        <span class="jdgm-sort-dropdown-wrapper">
+          <select id="jdgm_review_reviewer_name_format_{{ section.id | handle }}" name="reviewer_name_format" class="jdgm-sort-dropdown" aria-label="Name format">
+            
+            
+              <option value="" selected="">John Smith</option>
+            
+              <option value="last_initial">John S.</option>
+            
+              <option value="first_name_only">John</option>
+            
+              <option value="all_initials">J.S.</option>
+            
+              <option value="anonymous">Anonymous</option>
+            
+          </select>
+          <span class="jdgm-sort-dropdown-arrow"></span>
+        </span>
+        )
+      </span>
+
+      <input id="jdgm_review_reviewer_name_{{ section.id | handle }}" name="reviewer_name" type="text" required="" placeholder="Display name" aria-label="Display name">
+    </div>
+
+    <div class="jdgm-form__fieldset jdgm-form__email-fieldset">
+      
+      <label for="jdgm_review_reviewer_email_{{ section.id | handle }}">Email address</label>
+      <input id="jdgm_review_reviewer_email_{{ section.id | handle }}" name="reviewer_email" type="email" required="" autocomplete="email" placeholder="Your email address" aria-label="Email address">
+    </div>
+
+    <div class="jdgm-form__fieldset">
+      <p>How we use your data: We'll only contact you about the review you left, and only if necessary. By submitting your review, you agree to Judge.me's <a href="https://judge.me/terms" target="_blank" rel="nofollow noopener">terms</a>, <a href="https://judge.me/privacy" target="_blank" rel="nofollow noopener">privacy</a> and <a href="https://judge.me/content-policy" target="_blank" rel="nofollow noopener">content</a> policies.</p>
+    </div>
+
+    <div class="jdgm-form__fieldset jdgm-form__fieldset-actions">
+      <a href="#judgeme_product_reviews" role="button" class="jdgm-btn jdgm-btn--border jdgm-cancel-rev ">Cancel review</a>
+      <input type="submit" class="jdgm-btn jdgm-btn--solid jdgm-submit-rev " value="Submit Review">
+    </div>
+  </form>
+</div>
+
+    
+  <div class="jdgm-row-search"><div class="jdgm-review-search-wrapper"><input type="text" class="jdgm-review-search" name="Search" placeholder="Search" aria-label="Search"></div></div><div class="jdgm-form-dynamic-wrapper" style="display: none">
+  <form class="jdgm-form jdgm-form-dynamic" novalidate="novalidate">
+
+    <div class="jdgm-form-dynamic__close jdgm-close-ico"></div>
+
+    <div class="jdgm-form-dynamic__row jdgm-form-dynamic__picture-upload-field" data-pos="0">
+      <div class="jdgm-form-dynamic__row-inner">
+        <div class="jdgm-form__title">Picture/Video (optional)</div>
+        
+
+        <div class="jdgm-form__fieldset">
+          <div class="jdgm-media-fieldset__container">
+            <div class="jdgm-picture-fieldset__box jdgm-picture-fieldset__box--input">
+              <div class="jdgm-picture-fieldset__box-wrapper">
+                <div class="jdgm-media-fieldset__icon">
+                </div>
+              </div>
+
+              <input type="file" name="media" class="jdgm-media-fieldset__input" multiple="" accept="image/gif,image/jpeg,image/jpg,image/png,image/webp" aria-label="Choose a review picture/video (optional)">
+              <div style="display: none !important" aria-label="Choose a review picture/video (optional)">Choose a review picture/video (optional)</div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    <div class="jdgm-form-dynamic__buttons-row"><div class="jdgm-btn jdgm-btn--border jdgm-form-dynamic__back btn btn_c button" tabindex="0" role="button">Back</div><div class="jdgm-btn jdgm-btn--solid jdgm-form-dynamic__next btn btn_c button" tabindex="0" role="button">Next</div></div></div>
+
+    <div class="jdgm-form-dynamic__row" data-pos="1">
+      <div class="jdgm-form-dynamic__row-inner">
+        <div class="jdgm-form__title">Rating</div>
+        <span class="jdgm-form-dynamic__rating" style="cursor: pointer;"><a data-alt="1" class="jdgm-star jdgm--off" title="1 star"></a><a data-alt="2" class="jdgm-star jdgm--off" title="2 stars"></a><a data-alt="3" class="jdgm-star jdgm--off" title="3 stars"></a><a data-alt="4" class="jdgm-star jdgm--off" title="4 stars"></a><a data-alt="5" class="jdgm-star jdgm--off" title="5 stars"></a><input name="score" type="hidden"></span>
+      </div>
+    <div class="jdgm-form-dynamic__buttons-row"><div class="jdgm-btn jdgm-btn--border jdgm-form-dynamic__back btn btn_c button" tabindex="0" role="button">Back</div><div class="jdgm-btn jdgm-btn--solid jdgm-form-dynamic__next btn btn_c button" tabindex="0" role="button">Next</div></div></div>
+
+    <div class="jdgm-form-dynamic__row" data-pos="2">
+      <div class="jdgm-form-dynamic__row-inner">
+        <div class="jdgm-form__fieldset">
+          <label for="jdgm_reviewer_name">Display name</label>
+          <input id="jdgm_reviewer_name" name="reviewer_name" type="text" required="" placeholder="Display name">
+        </div>
+
+        <div class="jdgm-form__fieldset jdgm-form-dynamic__email-fieldset">
+          <label for="jdgm_reviewer_email">Email address</label>
+          <input id="jdgm_reviewer_email" name="reviewer_email" type="email" required="" autocomplete="email" placeholder="Your email address">
+        </div>
+      </div>
+    <div class="jdgm-form-dynamic__buttons-row"><div class="jdgm-btn jdgm-btn--border jdgm-form-dynamic__back btn btn_c button" tabindex="0" role="button">Back</div><div class="jdgm-btn jdgm-btn--solid jdgm-form-dynamic__next btn btn_c button" tabindex="0" role="button">Next</div></div></div>
+
+    <div class="jdgm-form-dynamic__row jdgm-form-dynamic__submit-slide" data-pos="3">
+      <div class="jdgm-form-dynamic__row-inner">
+        <div class="jdgm-form__fieldset">
+          <label class="jdgm-form__inline-label" for="jdgm_review_title">Review Title</label><span class="jdgm-countdown"></span>
+          <input id="jdgm_review_title" name="review_title" type="text" placeholder="Give your review a title">
+        </div>
+
+        <div class="jdgm-form__fieldset">
+          <label class="jdgm-form__inline-label" for="jdgm_review_body">Review content</label><span class="jdgm-countdown"></span>
+          <textarea id="jdgm_review_body" rows="5" name="review_body" required="" placeholder="Start writing here..."></textarea>
+        </div>
+      </div>
+    <div class="jdgm-form-dynamic__buttons-row"><div class="jdgm-btn jdgm-btn--border jdgm-form-dynamic__back btn btn_c button" tabindex="0" role="button">Back</div><div class="jdgm-btn jdgm-btn--solid jdgm-form-dynamic__next btn btn_c button" tabindex="0" role="button">Next</div></div></div>
+
+    <div class="jdgm-custom-forms jdgm-custom-forms-dynamic"></div>
+
+    <input type="submit" class="jdgm-btn jdgm-btn--solid jdgm-form-dynamic__submit-rev " value="Submit Review">
+  </form>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    function size() {
+      var w = root.getBoundingClientRect().width;
+      root.classList.toggle('jdgm-review-widget--medium', w > 420 && w <= 680);
+      root.classList.toggle('jdgm-review-widget--small', w <= 420);
+    }
+    size();
+    root.addEventListener('click', function (e) {
+      var wrap = root.querySelector('.jdgm-form-wrapper');
+      var write = e.target.closest('.jdgm-write-rev-link');
+      if (write) {
+        e.preventDefault();
+        var open = wrap.style.display === 'none';
+        wrap.style.display = open ? '' : 'none';
+        write.setAttribute('aria-expanded', String(open));
+        write.textContent = open ? 'Cancel review' : 'Write a review';
+        return;
+      }
+      if (e.target.closest('.jdgm-cancel-rev')) {
+        e.preventDefault();
+        wrap.style.display = 'none';
+        root.querySelector('.jdgm-write-rev-link').textContent = 'Write a review';
+        return;
+      }
+      var star = e.target.closest('.jdgm-form__rating .jdgm-star');
+      if (star) {
+        e.preventDefault();
+        var v = +star.getAttribute('data-alt');
+        star.parentNode.querySelectorAll('.jdgm-star').forEach(function (s) {
+          var n = +s.getAttribute('data-alt');
+          s.classList.toggle('jdgm--on', n <= v); s.classList.toggle('jdgm--off', n > v);
+        });
+        var input = star.parentNode.querySelector('input[name="score"]');
+        if (input) input.value = v;
+      }
+    });
+    var form = root.querySelector('.jdgm-form');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.closest('.jdgm-form-wrapper').innerHTML = '<div class="jdgm-form__thankyou">Thank you for submitting a review!</div>';
+    });
+  })();
+</script>

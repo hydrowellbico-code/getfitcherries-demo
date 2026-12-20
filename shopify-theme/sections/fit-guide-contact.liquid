@@ -1,0 +1,49 @@
+<link href="{{ 'fit-guide.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+<script src="{{ 'fit-guide.js' | asset_url }}" defer></script><section class="fit-guide fit-guide-contact" data-fit-guide-section="contact">
+
+    <div class="fit-guide-container fit-guide-contact__inner"><div class="fit-guide-contact__copy">
+      {%- if section.settings.title != blank -%}<h2 class="fit-guide-title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="fit-guide-body fit-guide-contact__body">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}<a class="fit-guide-btn fit-guide-contact__cta" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    </div>
+
+  </section>
+
+{% schema %}
+{
+  "name": "Fit guide contact",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Still unsure about your size? We would love to help you find your perfect fit."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fit guide contact"
+    }
+  ]
+}
+{% endschema %}

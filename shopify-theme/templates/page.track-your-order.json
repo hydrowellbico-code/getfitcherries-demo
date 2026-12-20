@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "track_your_order_heading": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Track your order",
+        "size": 2.5,
+        "alignment": "center"
+      }
+    },
+    "main": {
+      "type": "order-tracking",
+      "settings": {
+        "heading": "Order Status",
+        "show_form_title": false,
+        "form_title": "Track your package",
+        "order_placeholder": "Order number or tracking code",
+        "email_placeholder": "Email address",
+        "button_label": "search"
+      }
+    }
+  },
+  "order": [
+    "track_your_order_heading",
+    "main"
+  ]
+}

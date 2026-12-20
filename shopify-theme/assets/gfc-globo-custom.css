@@ -1,0 +1,167 @@
+/* Globo Color Swatch #globo-color-swatch-custom-css (shop custom CSS, appended to <body> by the runtime), captured verbatim. */
+span.rbr-color[data-value="Ecru"] {
+  background-color: #f2eae2 !important;
+}
+span.rbr-color[data-value="Cacao"] {
+  background-color: #794239 !important;
+}
+span.rbr-color[data-value="Sand"] {
+  background-color: #f2eae2 !important;
+}
+span.rbr-color[data-value="Clay"] {
+  background-color: #ddb8a6 !important;
+}
+span.rbr-color[data-value="Ruby"] {
+  background-color: #b31555 !important;
+}
+span.rbr-color[data-value="Nude"] {
+  background-color: #a88364 !important;
+}
+span.rbr-color[data-value="Blush"] {
+  background-color: #ffc0cb !important;
+}
+.product-item__inner.globo-swatch-product-item .product-item__variant-info,
+.product-item__inner.globo-swatch-product-item .product-item__swatch-count {
+    display: none !important;
+}
+.globo-swatch-product-detail .swatch--gl li .globo-detail-button-size-small.globo-detail-button-style-pill, .swatches-globo .swatch--gl li .globo-button-size-small.globo-button-style-pill {
+    padding: 0 !important;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+.globo-detail-style--pill-button {
+    border-color: #000000 !important;
+}
+/*.featured-collection-grid__inner .product-item__variant-info {*/
+/*  display: none;*/
+/*}*/
+
+/*.product-item__meta h5.ff-body.fs-body-50.product-item__swatch-count {*/
+/*    display: none;*/
+/*}*/
+
+ul.value li[data-value="AA"] {
+    order: -1;
+}
+/*------- underwear essential, light, heavy image start -------- */
+.globo-swatch-product-detail .swatch--gl .gcw-detail-style-swatch-in-pill li .swatch-anchor {
+    width: 48px !important;
+    height: 18px !important;
+    flex: 0 0 48px !important;
+    border-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-size: contain !important;
+}
+.globo-swatch-product-detail .swatch--gl li .globo-swatch-detail-pill-border-style-double.globo-swatch-detail-pill-style-circle:before {
+    display: none;
+}
+.globo-swatch-product-detail .gcw-detail-style-swatch-in-pill li.select-option input:checked + .gcw-detail-content-style-swatch-in-pill {
+    border-color: #000000;
+    background-color: #000000;
+}
+.globo-swatch-product-detail .gcw-detail-style-swatch-in-pill li.select-option input:checked + .gcw-detail-content-style-swatch-in-pill .gcw-detail-title--swatch-in-pill {
+  color: #ffffff;
+}
+.gcw-detail-content-style-swatch-in-pill {
+    display: flex;
+    flex-direction: row-reverse;
+}
+legend[data-name='Absorbency'] {
+    width: 45% !important;
+/*    background: #dbdbdb;*/
+    float: left !important;
+    box-sizing: border-box;
+}
+
+a.leakproof-link {
+    font-size: 14px;
+/*    background: #eee;*/
+    width: 50%;
+    float: left;
+    margin-bottom: 10px;
+    text-align: right;
+    text-decoration: underline;
+}
+
+ul.value.g-variant-color-detail.gcw-detail-style-swatch-in-pill {
+    clear: both;
+    box-sizing: border-box;
+}
+
+.leakproof-slider {
+    background: #ffffff;
+    border: solid 1px #ebebeb;
+    position: absolute;
+    z-index: 222;
+    width: 80%;
+    right: 0%;
+    top: 0%;
+    box-shadow: -8px 3px 5px #0000001c;
+    border-radius: 6px;
+    padding: 10px 15px;
+    height: 100%;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+@media (max-width: 768px) {
+    .leakproof-slider {
+        background: #ffffff;
+        border: solid 1px #d5d5d5;
+        position: absolute;
+        z-index: 222;
+        width: 105%;
+        right: -10%;
+        top: -10%;
+        box-shadow: -4px 5px 5px #0000004d;
+        border-radius: 6px;
+        padding: 10px 15px;
+        height: 100%;
+    }
+
+}
+
+
+a.leakproof-close {
+    padding: 0 9px;
+    cursor: pointer;
+}
+
+.leakproof-slider .title {
+    width: 105%;
+    background: #ffffff;
+    margin-left: -15px;
+    margin-top: -10px;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: solid 1px #ededed;
+}
+
+
+table.table-leakproof {
+    background: #f4c6cf45;
+    font-size: 12px;
+    width: 100%;
+    margin-top: 15px;
+    padding: 5px;
+}
+
+table.table-leakproof td, table.table-leakproof th {
+    width: 33.33%;
+    text-align: left;
+    padding: 0 5px;
+    vertical-align: top;
+}
+
+table.table-leakproof td img {
+    max-width: 50px;
+}
+
+/*------- underwear essential, light, heavy image end -------- */

@@ -1,0 +1,19 @@
+<div class="collection-headline_outer">
+    <div class="section collection-headline_box">
+        {%- if section.settings.image != blank %}
+        <img src="{{ section.settings.image | image_url }}">
+        {%- endif %}
+        <h3 class="section_headline">{{ section.settings.headline }}</h3>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection headline",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Loved By 120.000+ Women" }
+  ],
+  "presets": [{ "name": "Collection headline" }]
+}
+{% endschema %}

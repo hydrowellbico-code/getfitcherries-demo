@@ -1,0 +1,77 @@
+<script>
+  console.log('Stiletto v3.2.1 by Fluorescent');
+
+  document.documentElement.className = document.documentElement.className.replace('no-js', '');
+  if (window.matchMedia(`(prefers-reduced-motion: reduce)`) === true || window.matchMedia(`(prefers-reduced-motion: reduce)`).matches === true) {
+    document.documentElement.classList.add('prefers-reduced-motion');
+  } else {
+    document.documentElement.classList.add('do-anim');
+  }
+
+  window.theme = {
+    version: 'v3.2.1',
+    themeName: 'Stiletto',
+    moneyFormat: {{ shop.money_format | json }},
+    strings: {
+      name: {{ shop.name | json }},
+      accessibility: {
+        play_video: "Play",
+        pause_video: "Pause",
+        range_lower: "Lower",
+        range_upper: "Upper"
+      },
+      product: {
+        no_shipping_rates: "Shipping rate unavailable",
+        country_placeholder: "Country\/Region",
+        review: "Write a review"
+      },
+      products: {
+        product: {
+          unavailable: "Unavailable",
+          unitPrice: "Unit price",
+          unitPriceSeparator: "per",
+          sku: "SKU"
+        }
+      },
+      cart: {
+        editCartNote: "Edit order notes",
+        addCartNote: "Add order notes",
+        quantityError: "You have the maximum number of this product in your cart"
+      },
+      pagination: {
+        viewing: {% raw %}"You’re viewing {{ of }} of {{ total }}"{% endraw %},
+        products: "products",
+        results: "results"
+      }
+    },
+    routes: {
+      root: {{ routes.root_url | json }},
+      cart: {
+        base: "/cart",
+        add: "/cart/add",
+        change: "/cart/change",
+        update: "/cart/update",
+        clear: "/cart/clear",
+        // Manual routes until Shopify adds support
+        shipping: "/cart/shipping_rates",
+      },
+      // Manual routes until Shopify adds support
+      products: "/products",
+      productRecommendations: "/recommendations/products",
+      predictive_search_url: '/search/suggest',
+    },
+    icons: {
+      chevron: "\u003cspan class=\"icon icon-new icon-chevron \"\u003e\n  \u003csvg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"\u003e\u003cpath d=\"M1.875 7.438 12 17.563 22.125 7.438\" stroke=\"currentColor\" stroke-width=\"2\"\/\u003e\u003c\/svg\u003e\n\u003c\/span\u003e\n",
+      close: "\u003cspan class=\"icon icon-new icon-close \"\u003e\n  \u003csvg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"\u003e\u003cpath d=\"M2.66 1.34 2 .68.68 2l.66.66 1.32-1.32zm18.68 21.32.66.66L23.32 22l-.66-.66-1.32 1.32zm1.32-20 .66-.66L22 .68l-.66.66 1.32 1.32zM1.34 21.34.68 22 2 23.32l.66-.66-1.32-1.32zm0-18.68 10 10 1.32-1.32-10-10-1.32 1.32zm11.32 10 10-10-1.32-1.32-10 10 1.32 1.32zm-1.32-1.32-10 10 1.32 1.32 10-10-1.32-1.32zm0 1.32 10 10 1.32-1.32-10-10-1.32 1.32z\" fill=\"currentColor\"\/\u003e\u003c\/svg\u003e\n\u003c\/span\u003e\n",
+      zoom: "\u003cspan class=\"icon icon-new icon-zoom \"\u003e\n  \u003csvg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"\u003e\u003cpath d=\"M10.3,19.71c5.21,0,9.44-4.23,9.44-9.44S15.51,.83,10.3,.83,.86,5.05,.86,10.27s4.23,9.44,9.44,9.44Z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"1.63\"\/\u003e\n          \u003cpath d=\"M5.05,10.27H15.54\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"1.63\"\/\u003e\n          \u003cpath class=\"cross-up\" d=\"M10.3,5.02V15.51\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"1.63\"\/\u003e\n          \u003cpath d=\"M16.92,16.9l6.49,6.49\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"1.63\"\/\u003e\u003c\/svg\u003e\n\u003c\/span\u003e\n"
+    },
+    coreData: {
+      n: "Stiletto",
+      v: "v3.2.1",
+    }
+  }
+
+  window.theme.searchableFields = "product_type,title,variants.title,vendor";
+
+  
+</script>

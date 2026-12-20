@@ -1,0 +1,75 @@
+<style>
+  .wndr-sx--heading-{{ section.id }} {
+    font-size: {{ section.settings.size }}rem;
+    text-align: {{ section.settings.alignment }};
+  }
+</style>
+<section
+  id="WS--{{ section.id }}"
+  class="
+    WS--{{ section.id }} wndr-sxn__faq wndr-sxn__section
+    wndr-sxn__custom-html-html
+    wndr-sxn__custom-html-html-width-regular
+  "
+>
+    <article
+      class="
+        wndr-sxn__custom-html-html-block
+        wndr-sxn__custom-html-html-heading-
+"
+    >
+          <div class="wndr-sxn__custom-html-html-content rte">
+<h2 class="wndr-sx--heading wndr-sx--heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+          </div>
+    </article>
+</section>
+
+{% schema %}
+{
+  "name": "Page heading",
+  "class": "wndr-sxn__custom-html-html-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Track your order"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Size",
+      "min": 1,
+      "max": 4,
+      "step": 0.1,
+      "unit": "rem",
+      "default": 2.5
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page heading"
+    }
+  ]
+}
+{% endschema %}

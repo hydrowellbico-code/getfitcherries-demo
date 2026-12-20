@@ -1,0 +1,95 @@
+{%- comment -%}
+  Stiletto product card (search results, product grids, recommendations).
+  product, product_url (optional, e.g. search URLs), initial (adds animation--item-initial)
+{%- endcomment -%}
+{%- liquid
+  assign url = product_url | default: product.url
+  assign second_image = product.media[1].preview_image
+  assign chip_option = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if settings.card_chip_option_name != blank and option_name == settings.card_chip_option_name
+      assign chip_option = option
+    endif
+  endfor
+-%}
+<div
+  class="
+    product-item
+    {% if chip_option %}product-item--with-hover-chips{% endif %}
+    animation
+    animation--item
+    {% if initial %}animation--item-initial{% endif %}
+  "
+  style="--z-index-item: ;"
+>
+  <div class="product-item__inner">
+    <div class="product-item__media {% if second_image %}product-item__media--multiple-images{% endif %}">
+      <a class="product-item__image-link" href="{{ url }}" aria-label="{{ product.title | escape }}">
+        {%- if product.featured_media -%}
+          {% render 'image', image: product.featured_media.preview_image, wrapper_class: 'product-item__image product-item__image--one', aspect_ratio: 'portrait', style: '--object-fit: cover;', sizes: '(max-width: 720px) calc((90vw - 12px) /2), (max-width: 1400px) calc((93.4vw - (12px * 3)) / 4), 304px', min_width: 150, max_width: 800, crop_ratio: 1.5, alt: product.title %}
+        {%- else -%}
+          <div class="image product-item__image product-item__image--one aspect-ratio--portrait">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {%- endif -%}
+        {%- if second_image -%}
+          {% render 'image', image: second_image, wrapper_class: 'product-item__image product-item__image--two', aspect_ratio: 'portrait', style: '--object-fit: cover;', sizes: '(max-width: 720px) calc((90vw - 12px) /2), (max-width: 1400px) calc((93.4vw - (12px * 3)) / 4), 304px', min_width: 150, max_width: 800, crop_ratio: 1.5, disable_lazy_load_animation: true %}
+        {%- endif %}
+      </a>
+      {% render 'product-item-badges', product: product %}
+    </div>
+
+    <div class="product-item__meta">
+      <div class="product-item__text ta-c ">
+        <h4 class="ff-body product-item__product-title fs-product-card-title"><a href="{{ url }}">{{ product.title }}</a></h4>
+
+        <!-- Start of Judge.me code -->
+        <a href="{{ url }}" class="product-item__rating-link">
+      <div class="jdgm-widget jdgm-preview-badge jdgm--done-setup" data-auto-install="false">
+        {% render 'judgeme-badge', product: product %}
+      </div>
+    </a>
+        <!-- End of Judge.me code -->
+
+          {%- assign price_min = product.price_min | money -%}
+          <p class="product-item__price">
+            {%- if product.compare_at_price > product.price %}
+              <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+              {%- if product.price_varies %}
+<span class="sale">{{ 'products.product.from_price' | t: price: price_min }}</span>
+              {%- else %}
+                <s class="t-subdued">{{ product.compare_at_price | money }}</s>
+                <span class="sale">{{ product.price | money }}</span>
+              {%- endif %}
+            {%- elsif product.price_varies %}
+{{ 'products.product.from_price' | t: price: price_min }}
+            {%- else %}
+              <span class="product-item__price">{{ product.price | money }}</span>
+            {%- endif %}
+
+            {% render 'unit-price', variant: product.selected_or_first_available_variant %}
+          </p>
+
+        {%- if chip_option %}
+          <h5 class="ff-body fs-body-50 product-item__swatch-count">
+            {{ chip_option.values.size }} {{ chip_option.name | downcase }}s
+          </h5>
+        {%- endif %}
+      </div>
+      {%- if chip_option -%}
+        <div class="product-item__variant-info">
+
+<div class="product-chips-options">
+  <ul class="product-chips-options__list ff-body fs-body-50">
+    {%- for value in chip_option.values -%}
+      <li class="product-chips-options__item product-chips-options__item--chip">
+        {{ value }}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+</div>
+      {%- endif -%}
+    </div>
+    <div class="product-item__hover-container"></div>
+  </div>
+</div>

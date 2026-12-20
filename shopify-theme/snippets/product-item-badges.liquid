@@ -1,0 +1,42 @@
+{%- comment -%}
+  Product card badges: the promo image badge (theme settings > Product cards) for products tagged with the promo tag,
+  and Stiletto's sold out badge when enabled.
+{%- endcomment -%}
+{%- liquid
+  assign show_promo = false
+  if settings.card_promo_image != blank and settings.card_promo_tag != blank and product.tags contains settings.card_promo_tag
+    assign show_promo = true
+  endif
+  assign show_sale = false
+  if settings.card_sale_tag != blank and product.tags contains settings.card_sale_tag and product.compare_at_price > product.price
+    assign show_sale = true
+  endif
+  assign show_sold_out = false
+  if settings.card_show_sold_out_badge and product.available == false
+    assign show_sold_out = true
+  endif
+-%}
+{%- if show_promo or show_sale or show_sold_out -%}
+<div
+  class="
+    product-badges
+    product-badges--position-top
+    product-badges--position-left
+
+  "
+>
+  {%- if show_promo -%}
+  <div class="custom-product-badge-sale {{ settings.card_promo_class }}"><img
+  src="{{ settings.card_promo_image | image_url }}"
+  alt="{{ settings.card_promo_image.alt | escape }}"
+  style="display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain;"
+/></div>
+  {%- endif %}
+  {%- if show_sale -%}
+  <div class="custom-product-badge-sale" style="color: #FFFFFF; background-color: #000000">SALE</div>
+  {%- endif %}
+  {% if show_sold_out -%}
+    <span class="product-badge product-badge--sold-out fs-body-25">{{ 'products.product.sold_out' | t }}</span>
+  {%- endif %}
+</div>
+{%- endif -%}

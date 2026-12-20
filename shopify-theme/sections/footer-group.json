@@ -1,0 +1,73 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "credits": "All rights reserved.\nSee our terms of use and privacy notice.",
+        "show_payment_icons": true
+      },
+      "blocks": {
+        "text_logo": {
+          "type": "text",
+          "settings": {
+            "hide_title_on_desktop": true,
+            "image": "shopify://shop_images/Ontwerp_zonder_titel_6_dbce8acc-c9ce-436c-8a48-3276de67eae6.png",
+            "image_max_width": 70,
+            "desktop_width": 30,
+            "desktop_padding": 0
+          }
+        },
+        "spacer": {
+          "type": "spacer",
+          "settings": {
+            "hide_title_on_desktop": true,
+            "desktop_width": 10
+          }
+        },
+        "links_company": {
+          "type": "links",
+          "settings": {
+            "title": "Company",
+            "menu": "footer",
+            "collapse": true,
+            "hide_title_on_desktop": false,
+            "desktop_width": 15,
+            "desktop_padding": 4
+          }
+        },
+        "links_links": {
+          "type": "links",
+          "settings": {
+            "title": "Links",
+            "menu": "footer-links",
+            "collapse": false,
+            "hide_title_on_desktop": false,
+            "desktop_width": 15,
+            "desktop_padding": 4
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Newsletter",
+            "show_social": true,
+            "desktop_width": 30,
+            "desktop_padding": 0
+          }
+        }
+      },
+      "block_order": [
+        "text_logo",
+        "spacer",
+        "links_company",
+        "links_links",
+        "newsletter"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

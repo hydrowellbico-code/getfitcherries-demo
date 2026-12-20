@@ -1,0 +1,1096 @@
+{%- liquid
+  assign reviews_url = section.settings.reviews_page.url | default: '/pages/customer-reviews'
+-%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /><style data-shopify>.ntp-rv-section-{{ section.id }} {
+    display: block;
+    overflow: hidden;
+    background-color: {{ section.settings.color_background }};
+    border-radius: 16px;
+  }
+
+  .ntp-rv-container-{{ section.id }} {
+    margin: 0 auto;
+    padding: 40px 18px;
+    position: relative;
+  }
+
+  .ntp-rv-header-{{ section.id }} {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .ntp-rv-heading-{{ section.id }} {
+    font-family: 'Libre Caslon Condensed', 'Playfair Display', 'Georgia', serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: normal;
+    color: #111;
+    margin: 0 0 10px 0;
+    line-height: 36.4px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .ntp-rv-rating-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .ntp-rv-rating-stars-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .ntp-rv-rating-stars-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .ntp-rv-rating-text-{{ section.id }} {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    color: #111;
+    font-weight: 400;
+  }
+
+  .ntp-rv-slider-wrapper-{{ section.id }} {
+    position: relative;
+  }
+  @media screen and (max-width: 768px) {
+    .ntp-rv-slider-wrapper-{{ section.id }} {
+      margin-right: -18px;
+    }
+    [class*='ntp-rv-slider-wrapper']:has(.swiper-slide.swiper-slide-active[data-review-index='4']){
+      margin-right: 0;
+    }
+  }
+
+  .ntp-rv-slider-{{ section.id }} {
+    /* overflow: hidden !important; */
+    padding: 2px;
+  }
+
+  .ntp-rv-slide-{{ section.id }} {
+    position: relative;
+    box-sizing: border-box !important;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 9.6 / 14;
+  }
+   /* @media screen and (max-width: 768px) {
+    .swiper-slide:last-child {
+      margin-right: 18px !important;
+    }
+  } */
+
+  .ntp-rv-slide--video-{{ section.id }} {
+    box-shadow: 0px 1px 4px rgba(0,0,0,0.15);
+  }
+
+  .ntp-rv-video-wrap-{{ section.id }} {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ntp-rv-video-wrap-{{ section.id }}::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(0,0,0,0.2);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .ntp-rv-video-wrap-{{ section.id }} video,
+  .ntp-rv-video-wrap-{{ section.id }} iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none;
+    border: 0;
+  }
+
+  .ntp-rv-controls-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    padding: 10px;
+  }
+
+  .ntp-rv-sound-btn-{{ section.id }},
+  .ntp-rv-action-btn-{{ section.id }} {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,239,239,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    z-index: 2;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 10px 0 rgba(0,0,0,.15);
+  }
+
+  .ntp-rv-sound-btn-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+    fill: #ffefef;
+  }
+
+  .ntp-rv-action-btn-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ntp-rv-action-btn-{{ section.id }} svg path {
+    fill: #ffefef;
+  }
+
+  .ntp-rv-sound-btn-{{ section.id }} .ntp-rv-unmute-icon-{{ section.id }} { display: none; }
+  .ntp-rv-sound-btn-{{ section.id }}.active .ntp-rv-unmute-icon-{{ section.id }} { display: block; }
+  .ntp-rv-sound-btn-{{ section.id }}.active .ntp-rv-mute-icon-{{ section.id }} { display: none; }
+
+  .ntp-rv-action-btn-{{ section.id }} .ntp-rv-pause-icon-{{ section.id }} { display: none !important; }
+  .ntp-rv-action-btn-{{ section.id }}.active .ntp-rv-pause-icon-{{ section.id }} { display: block !important; }
+  .ntp-rv-action-btn-{{ section.id }}.active .ntp-rv-play-icon-{{ section.id }} { display: none !important; }
+
+  .ntp-rv-slide--review-{{ section.id }} {
+    background: #ffffff;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.15);
+  }
+
+  .ntp-rv-review-card-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: #FFF;
+    box-shadow: 0 2px 6px 0 rgba(15, 15, 20, 0.05), 0 8px 24px -2px rgba(15, 15, 20, 0.09);
+  }
+
+  .ntp-rv-review-top-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ntp-rv-review-author-row-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    margin-bottom: -4px;
+  }
+
+  .ntp-rv-review-avatar-{{ section.id }} {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .ntp-rv-review-avatar-bg-{{ section.id }} {
+    width: 30px;
+    height: 30px;
+    background: #ececec;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ntp-rv-review-avatar-bg-{{ section.id }} svg {
+    width: 18px;
+    height: 17px;
+    opacity: 0.5;
+  }
+
+  .ntp-rv-review-verified-{{ section.id }} {
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 15px;
+    height: 15px;
+    background: #ad0b29;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ntp-rv-review-verified-{{ section.id }} svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .ntp-rv-review-author-name-{{ section.id }} {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ntp-rv-review-stars-row-{{ section.id }} {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .ntp-rv-review-stars-row-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .ntp-rv-review-content-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ntp-rv-review-title-{{ section.id }} {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+    line-height: 1.35;
+    flex-shrink: 0;
+  }
+
+  .ntp-rv-review-body-{{ section.id }} {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #111;
+    margin: 0;
+    line-height: 1.45;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    /* -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent 100%); */
+  }
+
+  .ntp-rv-review-product-link-{{ section.id }} {
+    display: block;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 12px;
+    color: {{ section.settings.star_color }};
+    text-decoration: underline;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+
+  .ntp-rv-review-bottom-{{ section.id }} {
+    padding: 0 16px 16px;
+    flex-shrink: 0;
+  }
+
+  .ntp-rv-review-date-{{ section.id }} {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    color: #111;
+    font-weight: 400;
+    display: block;
+  }
+
+  .ntp-rv-btn-prev-{{ section.id }},
+  .ntp-rv-btn-next-{{ section.id }} {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 100px;
+    background: #434343;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    box-shadow: 0 0 5px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .ntp-rv-btn-prev-{{ section.id }} { left: -16px !important; }
+  .ntp-rv-btn-next-{{ section.id }} { right: -16px !important; }
+  @media screen and (max-width: 1023px) {
+    .ntp-rv-btn-prev-{{ section.id }} { left: 4px !important; }
+    .ntp-rv-btn-next-{{ section.id }} { right: 4px !important; }
+  }
+
+  /* On mobile the wrapper bleeds 18px past the right padding (margin-right: -18px),
+     so add those 18px back to keep the next arrow as far from the edge as the prev one. */
+  @media screen and (max-width: 768px) {
+    .ntp-rv-btn-next-{{ section.id }} { right: 22px !important; }
+    .ntp-rv-slider-wrapper-{{ section.id }}:has(.swiper-slide.swiper-slide-active[data-review-index='4']) .ntp-rv-btn-next-{{ section.id }} {
+      right: 4px !important;
+    }
+  }
+  .ntp-rv-btn-prev-{{ section.id }} .animate-icon,
+  .ntp-rv-btn-next-{{ section.id }} .animate-icon {
+    pointer-events: none;
+    place-items: center;
+    display: grid;
+  }
+
+  .ntp-rv-btn-prev-{{ section.id }} .animate-icon::before,
+  .ntp-rv-btn-next-{{ section.id }} .animate-icon::before {
+    content: "";
+    grid-area: 1 / -1;
+    transition: all .2s ease;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    box-sizing: border-box;
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    position: relative;
+    left: -1px;
+  }
+
+  .ntp-rv-btn-prev-{{ section.id }} .animate-icon::before {
+    left: unset;
+    right: -1px;
+    border-right: 0;
+    border-top: 0;
+    border-bottom: 2px solid currentColor;
+    border-left: 2px solid currentColor;
+  }
+
+  .ntp-rv-btn-prev-{{ section.id }} span,
+  .ntp-rv-btn-next-{{ section.id }} span { color: #fff; }
+
+  .ntp-rv-btn-prev-{{ section.id }}.swiper-button-disabled,
+  .ntp-rv-btn-next-{{ section.id }}.swiper-button-disabled { display: none; }
+
+  .ntp-rv-btn-prev-{{ section.id }}:hover,
+  .ntp-rv-btn-next-{{ section.id }}:hover {
+    background: #ffffff;
+    transition: all 0.3s ease;
+  }
+  .ntp-rv-btn-prev-{{ section.id }}:hover .animate-icon,
+  .ntp-rv-btn-next-{{ section.id }}:hover .animate-icon { color: #434343; }
+
+  @media (min-width: 1024px) {
+    .ntp-rv-section-{{ section.id }} {
+      background-color: #f9f8f6;
+      border-radius: 0;
+    }
+
+    .ntp-rv-container-{{ section.id }} {
+      padding: 80px;
+    }
+
+    .ntp-rv-header-{{ section.id }} {
+      margin-bottom: 40px;
+    }
+
+    .ntp-rv-heading-{{ section.id }} {
+      font-size: 33.75px;
+      margin-bottom: 14px;
+    }
+
+    .ntp-rv-rating-stars-{{ section.id }} svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .ntp-rv-rating-text-{{ section.id }} {
+      font-size: 13px;
+      color: #737373;
+      letter-spacing: 0.3px;
+    }
+
+    .ntp-rv-slide-{{ section.id }} {
+      border-radius: 20px;
+    }
+
+    .ntp-rv-slide--video-{{ section.id }} {
+      box-shadow: 0px 1.3px 5.2px rgba(0,0,0,0.15);
+    }
+
+    .ntp-rv-slide--review-{{ section.id }} {
+      box-shadow: 0px 2px 6px rgba(15,15,20,0.05), 0px 8px 24px -2px rgba(15,15,20,0.09);
+    }
+
+    .ntp-rv-review-top-{{ section.id }} {
+      padding: 20px;
+    }
+
+    .ntp-rv-review-author-name-{{ section.id }} {
+      font-size: 16px;
+    }
+
+    .ntp-rv-review-title-{{ section.id }} {
+      color: #1a1a1a;
+    }
+
+    .ntp-rv-review-body-{{ section.id }} {
+      font-size: 13px;
+      color: #616161;
+      line-height: 20px;
+    }
+
+    .ntp-rv-review-product-link-{{ section.id }} {
+      font-size: 11px;
+      color: #8c8c8c;
+      letter-spacing: 0.6px;
+    }
+
+    .ntp-rv-review-bottom-{{ section.id }} {
+      background: #f5f5f5;
+      padding: 10px 16px;
+    }
+
+    .ntp-rv-review-date-{{ section.id }} {
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* .ntp-rv-btn-prev-{{ section.id }} { left: 0 !important; }
+    .ntp-rv-btn-next-{{ section.id }} { right: 0 !important; } */
+  }</style>
+  <style>
+    .ntp-rv-container-{{ section.id }} { max-width: 100rem; }
+  </style>
+
+
+
+
+
+  <style>
+    @media (min-width: 1024px) {
+      .ntp-rv-btn-prev-{{ section.id }},
+      .ntp-rv-btn-next-{{ section.id }} { display: flex; }
+    }
+  </style>
+
+
+<style>
+  .ntp-rv-slider-{{ section.id }}:not(.is-ready) {
+    visibility: hidden;
+  }
+  .ntp-rv-slider-{{ section.id }}.preview .swiper-wrapper {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .ntp-rv-slider-{{ section.id }}.preview .ntp-rv-slide-{{ section.id }} {
+    width: calc((100% - 13px * 0.2) / 1.2);
+    flex-shrink: 0;
+  }
+  .ntp-rv-slider-{{ section.id }}.preview .ntp-rv-slide-{{ section.id }}:not(:first-child) {
+    margin-left: 13px;
+  }
+  @media (min-width: 1024px) {
+    .ntp-rv-slider-{{ section.id }}.preview .ntp-rv-slide-{{ section.id }} {
+      width: calc((100% - 16px * 2) / 3);
+    }
+  }
+</style>
+
+<div class="ntp-rv-section-{{ section.id }}">
+  <div class="ntp-rv-container-{{ section.id }}">
+
+    <div class="ntp-rv-header-{{ section.id }}">
+      <h2 class="ntp-rv-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <div class="ntp-rv-rating-{{ section.id }}" id="ntp-rv-rating-{{ section.id }}"></div>
+    </div>
+
+    <div class="ntp-rv-slider-wrapper-{{ section.id }}">
+      <div class="ntp-rv-slider-{{ section.id }} preview">
+        <div class="swiper-wrapper">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign video_src = ''
+              for source in block.settings.video.sources
+                if source.format == 'mp4' and source.height <= 1080
+                  assign video_src = source.url
+                endif
+              endfor
+            -%}
+              <div class="swiper-slide ntp-rv-slide-{{ section.id }} ntp-rv-slide--video-{{ section.id }}" >
+                <div class="ntp-rv-controls-{{ section.id }}">
+                  
+                    <button class="ntp-rv-sound-btn-{{ section.id }}" type="button" aria-label="Toggle sound">
+                      <svg class="ntp-rv-mute-icon-{{ section.id }}" viewBox="0 0 24 24" width="24" height="24"><path fill="none" d="M0 0h24v24H0z"></path><path d="M5.889 16H2a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h3.889l5.294-4.332a.5.5 0 0 1 .817.387v15.89a.5.5 0 0 1-.817.387L5.89 16zm14.525-4l3.536 3.536-1.414 1.414L19 13.414l-3.536 3.536-1.414-1.414L17.586 12 14.05 8.464l1.414-1.414L19 10.586l3.536-3.536 1.414 1.414L20.414 12z"></path></svg>
+                      <svg class="ntp-rv-unmute-icon-{{ section.id }}" viewBox="0 0 24 24" width="24" height="24"><path fill="none" d="M0 0h24v24H0z"></path><path d="M5.889 16H2a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h3.889l5.294-4.332a.5.5 0 0 1 .817.387v15.89a.5.5 0 0 1-.817.387L5.89 16zm13.517 4.134l-1.416-1.416A8.978 8.978 0 0 0 21 12a8.982 8.982 0 0 0-3.304-6.968l1.42-1.42A10.976 10.976 0 0 1 23 12c0 3.223-1.386 6.122-3.594 8.134zm-3.543-3.543l-1.422-1.422A3.993 3.993 0 0 0 16 12c0-1.43-.75-2.685-1.88-3.392l1.439-1.439A5.991 5.991 0 0 1 18 12c0 1.842-.83 3.49-2.137 4.591z"></path></svg>
+                    </button>
+                  
+                  
+                    <button class="ntp-rv-action-btn-{{ section.id }}" type="button" aria-label="Play/Pause">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="ntp-rv-play-icon-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="ntp-rv-pause-icon-{{ section.id }}"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+                    </button>
+                  
+                </div>
+                <div class="ntp-rv-video-wrap-{{ section.id }}"><video data-src="{{ video_src }}" {% if forloop.first %}autoplay {% endif %}muted playsinline preload="none" loop class="lazy"></video></div>
+              </div>
+            {%- if section.settings.show_reviews %}
+              <div class="swiper-slide ntp-rv-slide-{{ section.id }} ntp-rv-slide--review-{{ section.id }}" data-review-index="{{ forloop.index0 }}">
+                <div class="ntp-rv-review-card-{{ section.id }}">
+                  <div class="ntp-rv-review-top-{{ section.id }}">
+                    <div class="ntp-rv-review-author-row-{{ section.id }}">
+                      <div class="ntp-rv-review-avatar-{{ section.id }}">
+                        <div class="ntp-rv-review-avatar-bg-{{ section.id }}">
+                          <svg viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="5" r="4" stroke="#999" stroke-width="1.2" fill="none"/>
+                            <path d="M1 17.5C1 13.36 4.36 10 8.5 10H11.5C15.64 10 19 13.36 19 17.5" stroke="#999" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                        <div class="ntp-rv-review-verified-{{ section.id }}">
+                          <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 6.5L5 8.5L9 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                      </div>
+                      <span class="ntp-rv-review-author-name-{{ section.id }}"></span>
+                    </div>
+                    <div class="ntp-rv-review-stars-row-{{ section.id }}">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="{{ section.settings.star_color }}"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="{{ section.settings.star_color }}"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="{{ section.settings.star_color }}"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="{{ section.settings.star_color }}"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="{{ section.settings.star_color }}"/></svg>
+                    </div>
+                    <div class="ntp-rv-review-content-{{ section.id }}">
+                      <p class="ntp-rv-review-title-{{ section.id }}"></p>
+                      <p class="ntp-rv-review-body-{{ section.id }}"></p>
+                      <a class="ntp-rv-review-product-link-{{ section.id }}" href="{{ reviews_url }}#judgeme_product_reviews" target="_blank" rel="noopener"></a>
+                    </div>
+                  </div>
+                  <div class="ntp-rv-review-bottom-{{ section.id }}">
+                    <span class="ntp-rv-review-date-{{ section.id }}"></span>
+                  </div>
+                </div>
+              </div>
+            {%- endif %}
+          {%- endfor %}
+        </div>
+      </div>
+
+      <button class="ntp-rv-btn-prev-{{ section.id }}" type="button" aria-label="Previous slide">
+        <span class="animate-icon"></span>
+      </button>
+      <button class="ntp-rv-btn-next-{{ section.id }}" type="button" aria-label="Next slide">
+        <span class="animate-icon"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="ntp-rv-reviews-data-{{ section.id }}">
+{
+  "reviewsPageUrl": {{ reviews_url | json }}
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"></script>
+
+
+
+<script>
+(function() {
+  var sectionId = '{{ section.id }}';
+  var starColor = '{{ section.settings.star_color }}';
+  var reviewsPageUrl = {{ reviews_url | json }};
+
+  function generateStarSVG(fillPercent) {
+    var gradId = 'ntp-rv-grad-' + sectionId + '-' + Math.random().toString(36).substr(2, 5);
+    if (fillPercent >= 100) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="' + starColor + '"/></svg>';
+    } else if (fillPercent <= 0) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" stroke="' + starColor + '" stroke-width="1" fill="transparent"/></svg>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none"><defs><linearGradient id="' + gradId + '"><stop offset="' + fillPercent + '%" stop-color="' + starColor + '"/><stop offset="' + fillPercent + '%" stop-color="transparent"/></linearGradient></defs><path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="url(#' + gradId + ')" stroke="' + starColor + '" stroke-width="0.5"/></svg>';
+  }
+
+  function renderRating(rating) {
+    var ratingEl = document.getElementById('ntp-rv-rating-' + sectionId);
+    if (!ratingEl) return;
+    var starRating = rating > 4.5 ? 5 : rating;
+    var starsHtml = '<div class="ntp-rv-rating-stars-' + sectionId + '">';
+    for (var i = 1; i <= 5; i++) {
+      var pct = Math.min(100, Math.max(0, (starRating - (i - 1)) * 100));
+      starsHtml += generateStarSVG(pct);
+    }
+    starsHtml += '</div>';
+    starsHtml += '<span class="ntp-rv-rating-text-' + sectionId + '">' + rating.toFixed(2) + ' out of 5</span>';
+    ratingEl.innerHTML = starsHtml;
+  }
+
+  function parseReviews(widgetHtml) {
+    if (!widgetHtml) return [];
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(widgetHtml, 'text/html');
+    var revEls = doc.querySelectorAll('.jdgm-rev');
+    var reviews = [];
+
+    revEls.forEach(function(rev) {
+      var ratingEl = rev.querySelector('.jdgm-rev__rating, [data-score]');
+      var score = 0;
+      if (ratingEl) {
+        score = parseInt(ratingEl.getAttribute('data-score') || '0', 10);
+        if (!score) {
+          var onStars = rev.querySelectorAll('.jdgm--on');
+          score = onStars.length;
+        }
+      }
+
+      var bodyEl = rev.querySelector('.jdgm-rev__body');
+      var bodyText = bodyEl ? bodyEl.textContent.trim() : '';
+      var words = bodyText.split(/\s+/).filter(function(w) { return w.length > 0; });
+
+      if (score === 5 && words.length >= 8) {
+        var authorEl = rev.querySelector('.jdgm-rev__author');
+        var titleEl = rev.querySelector('.jdgm-rev__title, b.jdgm-rev__title');
+        var timestampEl = rev.querySelector('.jdgm-rev__timestamp');
+        var productLinkEl = rev.querySelector('.jdgm-rev__prod-link, .jdgm-rev__product-link, a[data-product-url], .jdgm-rev__product-info a');
+        var reviewId = rev.getAttribute('data-review-id') || '';
+        var dateContent = '';
+        if (timestampEl) {
+          dateContent = timestampEl.getAttribute('data-content') || timestampEl.textContent.trim();
+        }
+
+        var productName = '';
+        var productUrl = '';
+        if (productLinkEl) {
+          productName = productLinkEl.textContent.trim();
+          productUrl = productLinkEl.getAttribute('href') || '';
+        }
+        if (!productName) {
+          productName = rev.getAttribute('data-product-title') || '';
+        }
+        if (!productUrl) {
+          productUrl = rev.getAttribute('data-product-url') || '';
+          if (productUrl && productUrl.indexOf('/') !== 0 && productUrl.indexOf('http') !== 0) {
+            productUrl = '/products/' + productUrl;
+          }
+        }
+
+        reviews.push({
+          author: authorEl ? authorEl.textContent.trim() : 'Customer',
+          title: titleEl ? titleEl.textContent.trim() : '',
+          body: bodyText,
+          date: timestampEl ? timestampEl.textContent.trim() : '',
+          dateISO: dateContent,
+          product: productName,
+          productUrl: productUrl,
+          reviewId: reviewId
+        });
+      }
+    });
+
+    reviews.sort(function(a, b) {
+      var dA = a.dateISO ? new Date(a.dateISO) : new Date(0);
+      var dB = b.dateISO ? new Date(b.dateISO) : new Date(0);
+      return dB - dA;
+    });
+
+    return reviews.slice(0, 5);
+  }
+
+  // Judge.me stores the product handle that was current when the review was left.
+  // Some of those are market-specific duplicates (-us, -au, -it) that are not
+  // published on this storefront any more, so the href it prints 404s. Resolve
+  // the handle to a live product before using it: exact handle, then the same
+  // handle on another market suffix, then a lookup by product name.
+  var MARKET_SUFFIXES = ['eu', 'de', 'us', 'uk', 'au', 'ca', 'nl', 'it', 'fr', 'es', 'int'];
+  var TITLE_MATCH_MIN = 0.5;
+  var SHOP_ROOT = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+  var productUrlCache = {};
+
+  function shopPath(path) {
+    return (SHOP_ROOT + path).replace(/\/{2,}/g, '/');
+  }
+
+  function handleFromUrl(url) {
+    var match = (url || '').match(/\/products\/([^\/?#]+)/);
+    return match ? match[1] : '';
+  }
+
+  // The PDP renders the Judge.me widget under #judgeme_product_reviews, so the
+  // anchor lands the visitor on the reviews of the product they just read about.
+  function withReviewsAnchor(url) {
+    if (!url) return url;
+    return url.split('#')[0] + '#judgeme_product_reviews';
+  }
+
+  // HEAD keeps this to a status check - the product .js payload is never downloaded.
+  function productExists(handle) {
+    return fetch(shopPath('products/' + handle + '.js'), { method: 'HEAD' })
+      .then(function(res) { return res.ok ? handle : null; })
+      .catch(function() { return null; });
+  }
+
+  // Checked in parallel, not in sequence: serially this cost ~8s on a dead handle.
+  // Candidate order still decides the winner, so the result is deterministic.
+  function findByMarketSuffix(handle) {
+    var parts = handle.split('-');
+    if (MARKET_SUFFIXES.indexOf(parts[parts.length - 1]) > -1) parts.pop();
+    var base = parts.join('-');
+
+    var candidates = [base];
+    MARKET_SUFFIXES.forEach(function(suffix) { candidates.push(base + '-' + suffix); });
+    candidates = candidates.filter(function(candidate) {
+      return candidate && candidate !== handle;
+    });
+
+    return Promise.all(candidates.map(productExists)).then(function(results) {
+      for (var i = 0; i < results.length; i++) {
+        if (results[i]) return results[i];
+      }
+      return null;
+    });
+  }
+
+  function normalizeTitle(title) {
+    return (title || '')
+      .toLowerCase()
+      .replace(/[‐-―]/g, ' ')
+      .replace(/\bbh\b/g, 'bra')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  // Weglot translates the product name on the reviews page, so the review may say
+  // "Push-up-BH" while the catalogue says "Push-up Bra". Score on shared tokens
+  // rather than an exact match, and prefer the candidate with the least noise.
+  function titleScore(a, b) {
+    var left = normalizeTitle(a).split(' ').filter(Boolean);
+    var right = normalizeTitle(b).split(' ').filter(Boolean);
+    if (!left.length || !right.length) return 0;
+
+    var pool = right.slice();
+    var matched = 0;
+    left.forEach(function(token) {
+      var idx = pool.indexOf(token);
+      if (idx > -1) { matched++; pool.splice(idx, 1); }
+    });
+    return matched / (left.length + right.length - matched);
+  }
+
+  function findByTitle(productName) {
+    var query = normalizeTitle(productName);
+    if (!query) return Promise.resolve(null);
+
+    var url = shopPath('search/suggest.json') +
+      '?q=' + encodeURIComponent(query) +
+      '&resources[type]=product&resources[limit]=6';
+
+    return fetch(url)
+      .then(function(res) { return res.json(); })
+      .then(function(json) {
+        var results = json.resources && json.resources.results;
+        var products = (results && results.products) || [];
+        var best = null;
+        products.forEach(function(product) {
+          var score = titleScore(productName, product.title);
+          if (score >= TITLE_MATCH_MIN && (!best || score > best.score)) {
+            best = { handle: product.handle, score: score };
+          }
+        });
+        return best ? best.handle : null;
+      })
+      .catch(function() { return null; });
+  }
+
+  function resolveProductUrl(rawUrl, productName) {
+    var handle = handleFromUrl(rawUrl);
+    if (!handle) return Promise.resolve(null);
+
+    if (!productUrlCache[handle]) {
+      productUrlCache[handle] = productExists(handle)
+        .then(function(found) {
+          if (found) return withReviewsAnchor(rawUrl);
+          // Both lookups run concurrently; the suffix match is preferred when
+          // both hit, because it is an exact handle match rather than a guess.
+          return Promise.all([findByMarketSuffix(handle), findByTitle(productName)])
+            .then(function(results) { return results[0] || results[1]; })
+            .then(function(alt) {
+              return alt ? withReviewsAnchor(shopPath('products/' + alt)) : null;
+            });
+        });
+    }
+    return productUrlCache[handle];
+  }
+
+  function populateReviewCards(reviews) {
+    for (var i = 0; i < 5; i++) {
+      var cards = document.querySelectorAll('.ntp-rv-section-' + sectionId + ' [data-review-index="' + i + '"]');
+      cards.forEach(function(card) {
+        if (i < reviews.length) {
+          var r = reviews[i];
+          var authorEl = card.querySelector('.ntp-rv-review-author-name-' + sectionId);
+          var titleEl = card.querySelector('.ntp-rv-review-title-' + sectionId);
+          var bodyEl = card.querySelector('.ntp-rv-review-body-' + sectionId);
+          var productEl = card.querySelector('.ntp-rv-review-product-link-' + sectionId);
+          var dateEl = card.querySelector('.ntp-rv-review-date-' + sectionId);
+
+          if (authorEl) authorEl.textContent = r.author;
+          if (titleEl) titleEl.textContent = r.title || r.body.substring(0, 80);
+          if (bodyEl) bodyEl.textContent = r.body;
+          if (productEl) {
+            if (r.product) {
+              var fallbackUrl = reviewsPageUrl + '#judgeme_product_reviews';
+              productEl.textContent = r.product;
+              productEl.href = r.productUrl || fallbackUrl;
+              productEl.style.display = '';
+
+              if (r.productUrl) {
+                var linkEl = productEl;
+                resolveProductUrl(r.productUrl, r.product).then(function(url) {
+                  linkEl.href = url || fallbackUrl;
+                });
+              }
+            } else {
+              productEl.style.display = 'none';
+            }
+          }
+          if (dateEl) {
+            var displayDate = '';
+            var dateSource = r.dateISO || r.date;
+            if (dateSource) {
+              var d = new Date(dateSource);
+              if (!isNaN(d.getTime())) {
+                var mm = d.getMonth() + 1;
+                var dd = d.getDate();
+                displayDate = (mm < 10 ? '0' + mm : mm) + '/' + (dd < 10 ? '0' + dd : dd) + '/' + d.getFullYear();
+              }
+            }
+            if (!displayDate) displayDate = r.date || '';
+            dateEl.textContent = displayDate;
+          }
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  }
+
+  function parseBadgeRating(badgeHtml) {
+    if (!badgeHtml) return null;
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(badgeHtml, 'text/html');
+    var badgeEl = doc.querySelector('[data-average-rating]');
+    if (badgeEl) {
+      return parseFloat(badgeEl.getAttribute('data-average-rating'));
+    }
+    return null;
+  }
+
+  function initNTPReviewSlider() {
+    var sliderEl = document.querySelector('.ntp-rv-slider-' + sectionId);
+    if (!sliderEl) return;
+    sliderEl.classList.remove('preview');
+
+    if (typeof LazyLoad !== 'undefined') {
+      new LazyLoad();
+    }
+
+    var dataEl = document.getElementById('ntp-rv-reviews-data-' + sectionId);
+    var data = {};
+    try { data = JSON.parse(dataEl.textContent); } catch(e) {}
+
+    renderRating({{ section.settings.rating }});
+
+    fetch(reviewsPageUrl)
+      .then(function(r) { return r.text(); })
+      .then(function(html) {
+        var reviews = parseReviews(html);
+        populateReviewCards(reviews);
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(html, 'text/html');
+        var badgeEl = doc.querySelector('[data-average-rating]');
+        if (badgeEl) {
+          var r = parseFloat(badgeEl.getAttribute('data-average-rating'));
+          if (r) renderRating(r);
+        }
+      })
+      .catch(function() {});
+
+    var startIndex = 0;
+    var slider = new Swiper('.ntp-rv-slider-' + sectionId, {
+      effect: 'slide',
+      navigation: {
+        nextEl: '.ntp-rv-btn-next-' + sectionId,
+        prevEl: '.ntp-rv-btn-prev-' + sectionId
+      },
+      loop: false,
+      initialSlide: startIndex,
+      resistanceRatio: 0.85,
+      observer: true,
+      observeParents: true,
+      breakpoints: {
+        320: {
+          slidesPerView: 1.2,
+          centeredSlides: false,
+          spaceBetween: 13
+        },
+        768: {
+          slidesPerView: 2.3,
+          centeredSlides: false,
+          spaceBetween: 16
+        },
+        1024: {
+          slidesPerView: 3,
+          centeredSlides: false,
+          spaceBetween: 16
+        }
+      },
+      on: {
+        init: function(swiper) {
+          swiper.slideTo(startIndex, 0, false);
+          swiper.el.classList.add('is-ready');
+        }
+      }
+    });
+
+    // The section can be hidden (display:none) when Swiper is constructed, in which case it
+    // measures a zero-width container and never sizes the slides - they stay full-width and the
+    // section renders many times too tall. Re-measure as soon as it actually gets a layout box.
+    if (window.ResizeObserver) {
+      var sizeWatcher = new ResizeObserver(function() {
+        if (slider.destroyed) return;
+        if (slider.el.clientWidth > 0 && (!slider.slidesSizesGrid || !slider.slidesSizesGrid.length)) {
+          slider.update();
+        }
+      });
+      sizeWatcher.observe(slider.el);
+    }
+
+    slider.on('slideChange', function() {
+      var slides = slider.slides;
+      var activeSlide = slides[slider.activeIndex];
+      slides.forEach(function(slide) {
+        if (!slide.classList.contains('ntp-rv-slide--video-' + sectionId)) return;
+        var video = slide.querySelector('video');
+        var frame = slide.querySelector('iframe');
+        var btn = slide.querySelector('.ntp-rv-action-btn-' + sectionId);
+        if (video) video.pause();
+        if (frame) { var s2 = frame.getAttribute('data-src2'); if (s2) frame.src = s2; }
+        if (btn) btn.classList.remove('active');
+      });
+      if (activeSlide && activeSlide.classList.contains('ntp-rv-slide--video-' + sectionId)) {
+        var video = activeSlide.querySelector('video');
+        var frame = activeSlide.querySelector('iframe');
+        var btn = activeSlide.querySelector('.ntp-rv-action-btn-' + sectionId);
+        if (video) video.play();
+        if (frame) { var s1 = frame.getAttribute('data-src1'); if (s1) frame.src = s1; }
+        if (btn) btn.classList.add('active');
+      }
+    });
+
+    document.querySelectorAll('.ntp-rv-slide--video-' + sectionId).forEach(function(el) {
+      var actionBtn = el.querySelector('.ntp-rv-action-btn-' + sectionId);
+      var soundBtn = el.querySelector('.ntp-rv-sound-btn-' + sectionId);
+      var video = el.querySelector('video');
+      var frame = el.querySelector('iframe');
+
+      if (actionBtn) {
+        actionBtn.addEventListener('click', function() {
+          actionBtn.classList.toggle('active');
+          if (actionBtn.classList.contains('active')) {
+            document.querySelectorAll('.ntp-rv-slide--video-' + sectionId).forEach(function(other) {
+              if (other !== el) {
+                var ob = other.querySelector('.ntp-rv-action-btn-' + sectionId);
+                var ov = other.querySelector('video');
+                var of2 = other.querySelector('iframe');
+                if (ob) ob.classList.remove('active');
+                if (ov) ov.pause();
+                if (of2) { var s2 = of2.getAttribute('data-src2'); if (s2) of2.src = s2; }
+              }
+            });
+            if (video) video.play();
+            if (frame) { var s1 = frame.getAttribute('data-src1'); if (s1) frame.src = s1; }
+          } else {
+            if (video) video.pause();
+            if (frame) { var s2 = frame.getAttribute('data-src2'); if (s2) frame.src = s2; }
+          }
+        });
+      }
+
+      if (soundBtn) {
+        soundBtn.addEventListener('click', function() {
+          soundBtn.classList.toggle('active');
+          if (soundBtn.classList.contains('active')) {
+            if (video) video.muted = false;
+            if (frame) { var src = frame.getAttribute('src'); if (src) { var mi = src.indexOf('mute='); if (mi !== -1 && src.charAt(mi + 5) === '1') frame.src = src.slice(0, mi + 5) + '0' + src.slice(mi + 6); } }
+          } else {
+            if (video) video.muted = true;
+            if (frame) { var src = frame.getAttribute('src'); if (src) { var mi = src.indexOf('mute='); if (mi !== -1 && src.charAt(mi + 5) === '0') frame.src = src.slice(0, mi + 5) + '1' + src.slice(mi + 6); } }
+          }
+        });
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initNTPReviewSlider);
+
+  if (typeof Shopify !== 'undefined' && Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function(e) {
+      if (e.detail && e.detail.sectionId === sectionId) initNTPReviewSlider();
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Review video slider",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What Our Customers Say" },
+    { "type": "text", "id": "rating", "label": "Rating shown before the reviews load", "default": "4.78" },
+    { "type": "checkbox", "id": "show_reviews", "label": "Show a review card after each video", "default": true },
+    { "type": "page", "id": "reviews_page", "label": "Reviews page (5-star reviews are read from it)" },
+    { "type": "color", "id": "star_color", "label": "Stars", "default": "#e995a5" },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#f6f7f8" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Review video slider", "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }] }]
+}
+{% endschema %}

@@ -1,0 +1,154 @@
+{%- paginate search.results by section.settings.per_page -%}
+{%- liquid
+  assign terms = search.terms
+  assign results_count = search.results_count
+  if settings.search_collection != blank and search.performed
+    capture results_count
+      render 'collection-search', terms: search.terms, mode: 'count'
+    endcapture
+    assign results_count = results_count | strip | plus: 0
+  endif
+  capture clear_url
+    echo routes.search_url | append: '?q=' | append: search.terms | url_escape
+    echo '&options%5Bprefix%5D=last'
+  endcapture
+-%}
+<div
+  data-section-id="{{ section.id }}"
+  data-section-type="search"
+  data-layout-type="grid"
+  data-collection-columns-desktop="{{ section.settings.columns_desktop }}"
+  data-search-term=""
+  data-pagination-type="paginated"
+  data-search-item-count="{{ results_count }}"
+>
+  <header
+    class="
+      search-header
+        animation
+        animation--search-banner
+    "
+  >
+    <div class="search-header__inner section-blocks animation--section-blocks">
+      <h1 class="search-header__title ff-heading fs-heading-2-base fs-heading-1-base-ns section-blocks__heading">
+        {%- if search.performed -%}
+          {{ 'general.search.results_for_html' | t: count: results_count, terms: terms }}
+        {%- else -%}
+          {{ 'general.search.title' | t }}
+        {%- endif %}
+</h1>
+      <form
+        class="search-form"
+        action="{{ routes.search_url }}"
+        method="get"
+        role="search"
+      >
+        <div class="search-form__input-wrapper">
+          <label for="Search" class="visually-hidden">{{ 'general.search.placeholder' | t }}</label>
+          <input
+            data-search-input
+            type="search"
+            name="q"
+            id="Search"
+            class="search-form__input input"
+            value="{{ terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            autocomplete="off"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="search-form__submit" aria-label="{{ 'general.search.submit' | t }}">
+            {% render 'icon', icon: 'search' %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </header>
+  <div
+    class="
+      section
+      section--full-width
+      search
+      search--pagination-paginated
+      search--has-filter-bar
+        animation
+        animation--search
+    "
+    data-enable-sticky-filter-sidebar="true"
+    style="
+      --search-columns-desktop: {{ section.settings.columns_desktop }};
+      --search-columns-mobile: {{ section.settings.columns_mobile }};
+    "
+  >
+    {%- if search.performed %}
+      <div class="search__divider"></div>
+    {%- endif -%}
+    <div class="search__inner">
+        <div class="search__container">
+          <div class="search__content">
+            {%- if search.performed -%}
+              {% render 'filters', results: search, clear_url: clear_url, terms: terms, results_count: results_count %}
+            {%- endif -%}
+<div class="search__main-area"><div class="search__window">
+                <div class="search__loading" data-loading>
+                  <div class="loader">
+  <div class="loader__wrap">
+    <div class="loader__bar"></div>
+  </div>
+</div>
+                </div>
+                <div
+                  id="root"
+                  class="animation--search-items"
+                  data-partial
+                  data-search-results-count="{{ results_count }}"
+                >
+                  <div
+                    class="
+                      search__results
+                      search__infinite-container
+                      {% if results_count == 0 %}  search__results--no-products{% endif %}
+                    "
+                  >
+                    {%- comment -%} gfc-search-count {%- endcomment -%}
+                    {%- if settings.search_collection != blank and search.performed -%}
+                      {% render 'collection-search', terms: search.terms, mode: 'items' %}
+                    {%- else -%}
+                    {%- for item in search.results -%}
+                      {%- case item.object_type -%}
+                        {%- when 'product' -%}
+                          {% render 'product-item', product: item, product_url: item.url, initial: true %}
+                        {%- else -%}
+                          <a class="search__result-item search__result-item--{{ item.object_type }}" href="{{ item.url }}">
+                            <p class="search__result-item-type fs-body-50 t-subdued">{{ item.object_type | capitalize }}</p>
+                            <h3 class="search__result-item-title ff-heading fs-heading-5-base">{{ item.title }}</h3>
+                          </a>
+                      {%- endcase -%}
+                    {%- endfor -%}
+                    {%- endif -%}
+                  </div>
+                  {%- if search.performed and results_count > 0 and settings.search_collection == blank %}
+                        <div>
+                          {% render 'pagination', paginate: paginate, item_label: 'results' %}
+                        </div>
+                  {%- endif %}
+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% render 'filter-drawer', results: search, clear_url: clear_url, terms: terms, results_count: results_count %}
+  </div>
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Search results",
+  "class": "search-section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 16 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns (mobile)", "min": 1, "max": 3, "step": 1, "default": 2 }
+  ]
+}
+{% endschema %}

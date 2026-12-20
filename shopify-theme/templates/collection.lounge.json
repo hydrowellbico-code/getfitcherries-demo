@@ -1,0 +1,374 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-promo-banner",
+      "settings": {
+        "label": "Halloween Sale",
+        "label_border": "shopify://shop_images/Group_7224.png",
+        "offer": "<p><span>40% off</span></p>\n<h3>on All Lounge Sets!</h3>",
+        "narrower": false,
+        "image": "shopify://shop_images/Lounge_Banner_-_Desktop.jpg",
+        "image_mobile": "shopify://shop_images/Lounge_Banner_-_Mobile.jpg"
+      },
+      "blocks": {
+        "feature_0": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/beach_13797662_1_65d5aa4f-bc5d-481b-8c71-23c9ef1b5ed1.png",
+            "title": "For Any Occasion"
+          }
+        },
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/beach_13797662_1_1.png",
+            "title": "Made for AA-C Cups Only"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/beach_13797662_1_2.png",
+            "title": "Body Hugging Fit"
+          }
+        }
+      },
+      "block_order": [
+        "feature_0",
+        "feature_1",
+        "feature_2"
+      ],
+      "custom_css": [
+        ".collection-banner_offer {max-width: 400px; display: flex; flex-direction: column; align-items: center;} .collection-banner_offer p span {font-size: 60px; border-radius: 5px;} .collection-banner_offer h3 {font-size: 28px; color: #3c1f1d; width: 100%; text-align: center;} @media (max-width: 768px) {.collection-banner_label span {font-size: 28px; } .collection-banner_offer {align-items: flex-start; } .collection-banner_offer p span {font-size: 30px; } .collection-banner_offer h3 {font-size: 14px; color: #3c1f1d; width: 100%; text-align: left; }}"
+      ]
+    },
+    "press": {
+      "type": "press-logos",
+      "settings": {
+        "title": "As seen in",
+        "repeat": 6,
+        "speed": 60,
+        "color_background": "#ffefef"
+      },
+      "blocks": {
+        "logo_0": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_1.png"
+          }
+        },
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_2_2.png"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_1_1.png"
+          }
+        },
+        "logo_3": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_2_1.png"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Feminine_Balance_Gummies_2_3.png"
+          }
+        }
+      },
+      "block_order": [
+        "logo_0",
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4"
+      ]
+    },
+    "collection": {
+      "type": "collection-tabs-grid",
+      "settings": {
+        "story_icons": false,
+        "products_per_tab": 50,
+        "quick_add": true
+      },
+      "blocks": {
+        "block_JdnjFQ": {
+          "type": "tab",
+          "settings": {
+            "label": "Loungewear 🔥"
+          }
+        }
+      },
+      "block_order": [
+        "block_JdnjFQ"
+      ]
+    },
+    "headline": {
+      "type": "collection-headline",
+      "settings": {
+        "image": "shopify://shop_images/Frame_1000003016.png",
+        "headline": "Loved By 120.000+ Women"
+      }
+    },
+    "ss_video_slider_ipDV4f": {
+      "type": "ss-video-slider",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "repeat": 4,
+        "padding_top": 0,
+        "padding_bottom": 75
+      },
+      "blocks": {
+        "video_0": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_0",
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "1762437637570c5c02": {
+      "type": "judgeme-reviews-carousel",
+      "settings": {
+        "title": "Let Cherries customers speak for us",
+        "rating": "4.78",
+        "count": 7561,
+        "shop_count": 152
+      },
+      "blocks": {
+        "review_0": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Perfekt für den Alltag",
+            "body": "<p>Bequem und passgenau</p>",
+            "author": "Jomi",
+            "date": "11/14/2026",
+            "product_url": "/products/smooth-silhouette-eu",
+            "product_title": "Smooth Silhouette - T-Shirt Bra"
+          }
+        },
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Excellent quality",
+            "body": "<p>Excellent quality, perfect fit and great cost/performance ratio</p>",
+            "author": "Anonymous",
+            "date": "11/13/2026",
+            "product_url": "/products/smooth-silhouette-eu",
+            "product_title": "Smooth Silhouette - T-Shirt Bra"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Love this bra",
+            "body": "<p>Love this bra, so pretty and comfortable</p>",
+            "author": "MEG",
+            "date": "11/13/2026",
+            "product_url": "/products/weekend-charm-racerback-us",
+            "product_title": "Weekend Charm Racerback Push-Up Bra"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "No gaps finally!",
+            "body": "<p>This bra fits! Thank goodness, I was getting so mad with gaps if I used bras off the high street shops, or having no shape with bralettes. This is the perfect daily bra for the small chested!</p>",
+            "author": "MEG",
+            "date": "11/13/2026",
+            "product_url": "/products/24-7-lift-us",
+            "product_title": "24/7 Lift - Push-up Bra"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Love the bikini, just needs wilder cups!!",
+            "body": "<p>Absolutely love how these bikinis push the girls up and bring them together. They give great lift and shape! My only downside is that I found the cups quite small and narrow. As a woman with a more muscular build and broader shoulders, I feel the cups could be wider to better accommodate a broader frame. Other than that, really happy with the lift and overall look!! The bottoms were great too! They fitted perfectly and were really flattering. ❤</p>",
+            "author": "Client vérifié",
+            "date": "11/13/2026",
+            "product_url": "/products/bikini-1",
+            "product_title": "Bella Push Up Bikini - Top and Bottom - Burgundy"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Second time is the carm",
+            "body": "<p>So first one i ordered didnt fit right second one did they just need to adjust there size metter gave me the wrong band size but I got what I normally get for a band size and it fits perfectly thank you.</p>",
+            "author": "Amy",
+            "date": "11/12/2026",
+            "product_url": "/",
+            "product_title": "Cherries"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Good",
+            "body": "<p>Good. Bra does and looks as advertised .</p>",
+            "author": "Anonymous",
+            "date": "11/12/2026",
+            "product_url": "/products/office-elegance-us",
+            "product_title": "Office Elegance - Wireless Push-up Bra"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "I am very happy with it!!",
+            "body": "<p>It is comfortable and no gaps. I forget I have it on.  The only suggestion I would have is if the sides could be a bit wider to help with skin that wants to hang over the edge. Older bodies start to have that issue! 😊</p>",
+            "author": "Anonymous",
+            "date": "11/12/2026",
+            "product_url": "/products/office-elegance-us",
+            "product_title": "Office Elegance - Wireless Push-up Bra"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Amazing",
+            "body": "<p>These bras are amazing. I have never, ever found a bra that has fit me and provided lift until now, and I'm in my early 40s. For over 10 years, I've been wearing sports bras or bralettes only. There are other companies that claim to be for small chests, but their bras didn't fit me right– I either have gaping or I don't fill the cups. But with Cherries, I'm very satisfied.</p>",
+            "author": "Anonymous",
+            "date": "11/12/2026",
+            "product_url": "/products/date-night-lace-us",
+            "product_title": "Date Night Lace - Push-Up Bra"
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "True to size",
+            "body": "<p>True to size, comfortable</p>",
+            "author": "Anonymous",
+            "date": "11/12/2026",
+            "product_url": "/products/office-elegance-au",
+            "product_title": "Office Elegance - Wireless Push-up Bra"
+          }
+        },
+        "review_10": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Great Bra! Love it for a small bust",
+            "body": "<p>Great Bra! Love it for a small bust.</p>",
+            "author": "Client vérifié",
+            "date": "11/11/2026",
+            "product_url": "/products/24-7-lift-us",
+            "product_title": "24/7 Lift - Push-up Bra"
+          }
+        },
+        "review_11": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Love both styles!",
+            "body": "<p>Love both styles I bought!!</p>",
+            "author": "Anonymous",
+            "date": "11/11/2026",
+            "product_url": "/products/office-elegance-us",
+            "product_title": "Office Elegance - Wireless Push-up Bra"
+          }
+        },
+        "review_12": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Comfy and works",
+            "body": "<p>Fits great and definitely pushs up the girls!</p>",
+            "author": "Client vérifié",
+            "date": "11/11/2026",
+            "product_url": "/products/all-you-us",
+            "product_title": "All You - Wireless Push-Up Bra"
+          }
+        },
+        "review_13": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Perfect fit",
+            "body": "<p>Perfect fit. Since breastfeeding my 3 kids for 4.5years in total, I couldn’t find anything to fit, until Cherries</p>",
+            "author": "Brooke",
+            "date": "11/11/2026",
+            "product_url": "/products/date-night-lace-au",
+            "product_title": "Date Night Lace - Push-Up Bra"
+          }
+        },
+        "review_14": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Love it!",
+            "body": "<p>I think it is the best model they have!</p>",
+            "author": "Rina",
+            "date": "11/10/2026",
+            "product_url": "/products/office-elegance-us",
+            "product_title": "Office Elegance - Wireless Push-up Bra"
+          }
+        }
+      },
+      "block_order": [
+        "review_0",
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9",
+        "review_10",
+        "review_11",
+        "review_12",
+        "review_13",
+        "review_14"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "press",
+    "collection",
+    "headline",
+    "ss_video_slider_ipDV4f",
+    "1762437637570c5c02"
+  ]
+}

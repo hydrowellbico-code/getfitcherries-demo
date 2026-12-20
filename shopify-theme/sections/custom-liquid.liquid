@@ -1,0 +1,21 @@
+<div
+    class="
+      section
+      section--divider-none
+      section--vertical-padding-{{ section.settings.padding }}
+    "
+  >
+    {{ section.settings.custom_liquid }}
+  </div>
+
+{% schema %}
+{
+  "name": "Custom liquid",
+  "tag": "section",
+  "settings": [
+    { "type": "liquid", "id": "custom_liquid", "label": "Custom liquid" },
+    { "type": "select", "id": "padding", "label": "Vertical padding", "options": [{ "value": "none", "label": "None" }, { "value": "top-bottom", "label": "Top and bottom" }, { "value": "top-only", "label": "Top only" }, { "value": "bottom-only", "label": "Bottom only" }], "default": "none" }
+  ],
+  "presets": [{ "name": "Custom liquid" }]
+}
+{% endschema %}

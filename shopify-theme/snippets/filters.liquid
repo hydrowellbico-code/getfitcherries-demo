@@ -1,0 +1,170 @@
+{%- comment -%}
+  Stiletto filter bar (desktop), mobile filter buttons and filter / sort drawer. results (collection or search), clear_url, terms (search), results_count
+{%- endcomment -%}
+{%- liquid
+  assign current_sort = results.sort_by | default: results.default_sort_by
+  assign sort_label = ''
+  for option in results.sort_options
+    if option.value == current_sort
+      assign sort_label = option.name
+    endif
+  endfor
+  assign active_count = 0
+  for filter in results.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value or filter.max_value.value
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+{%- capture active_filters -%}
+<div class="active-filters" data-active-filters>
+  {%- for filter in results.filters -%}
+    {%- for value in filter.active_values -%}
+      <a href="{{ value.url_to_remove }}" class="active-filters__active-filter no-transition btn btn--text-link fs-body-75" data-remove-filter>
+        <span>{{ value.label }}</span>{% render 'icon', icon: 'close' %}
+      </a>
+    {%- endfor -%}
+    {%- if filter.type == 'price_range' and filter.min_value.value or filter.type == 'price_range' and filter.max_value.value -%}
+      <a href="{{ filter.url_to_remove }}" class="active-filters__active-filter no-transition btn btn--text-link fs-body-75" data-remove-filter>
+        <span>{{ filter.min_value.value | default: 0 | money }} - {{ filter.max_value.value | default: filter.range_max | money }}</span>{% render 'icon', icon: 'close' %}
+      </a>
+    {%- endif -%}
+  {%- endfor %}
+<a
+    href="{{ clear_url }}"
+    class="active-filters__active-filter active-filters__clear no-transition btn btn--text-link fs-body-75"
+    data-clear-all-filters
+  >
+    <span>{{ 'collections.filters.clear_filters' | t }}</span>
+  </a>
+</div>
+{%- endcapture -%}
+            <form
+  class="
+    filter-bar
+    filter-bar--sticky
+    animation--filter-bar
+  "
+  data-filter-form
+  data-filter-bar
+>{% if terms %}<input type="hidden" name="q" value="{{ terms | escape }}">
+    <input name="options[prefix]" type="hidden" value="last">{% endif %}<div class="filter-bar__inner"><button
+          type="button"
+          class="filter-bar__button filter-bar__button--filters"
+          data-dropdown-toggle="filter-bar-filters"
+          data-filter-location="filter_bar"
+          aria-expanded="false"
+            aria-controls="filter-bar-filters"
+        >
+          {% render 'icon', icon: 'filter' %}
+          <span class="filter-bar__button-text">
+              {{ 'collections.filters.filter' | t }}{% if active_count > 0 %} ({{ active_count }}){% endif %}
+</span>{% render 'icon', icon: 'chevron-small' %}
+</button>{% if terms %}<p class="filter-bar__results-count fs-body-75" data-results-count>
+          {{ 'collections.filters.results_count' | t: count: results_count }}
+        </p>{% endif %}<div class="filter-bar__sort-group" data-filter-group><button
+            type="button"
+            class="filter-bar__button filter-bar__button--sort"
+            data-filter-group-label
+            data-dropdown-toggle="filter-bar-sort"
+            aria-expanded="false"
+            aria-controls="filter-bar-sort"
+          >
+            <span data-sort-label>{{ 'collections.sorting.sort' | t }}: {{ sort_label }}</span>
+            {% render 'icon', icon: 'chevron-small' %}
+          </button>
+          <div
+            id="filter-bar-sort"
+            class="filter-group__values"
+            data-dropdown="filter-bar-sort"
+            aria-hidden="true"
+          >
+            <ul class="filter-group__list filter-group__list--sort">{% render 'filter-sort-list', results: results, suffix: '', with_data: true %}</ul>
+          </div>
+        </div></div><div
+        id="filter-bar-filters"
+        class="filter-bar__filters"
+        data-filter-bar-filters
+        data-dropdown="filter-bar-filters"
+        aria-hidden="true"
+        style="display: none"
+      >
+        <div class="filter-bar__filters-inner" data-filter-bar-filters-inner>
+          {%- for filter in results.filters -%}
+            {%- assign group_id = filter.label | handleize -%}
+            <div class="filter-group" data-filter-group>
+              <button
+                type="button"
+                class="filter-group__label"
+                data-filter-group-label
+                data-dropdown-toggle="{{ filter.label | escape }}"
+                aria-expanded="false"
+                aria-controls="{{ group_id }}"
+              >
+                {{ filter.label }}
+{% render 'icon', icon: 'chevron-small' %}
+              </button>
+              <div
+                id="{{ group_id }}"
+                class="filter-group__values"
+                data-filter-type="{{ filter.type }}"
+                data-dropdown="{{ filter.label | escape }}"
+                data-filter-group-values
+                aria-hidden="true"
+              >
+                <div class="filter-group__values-header" data-group-values-header="{{ filter.label | escape }}">
+                  <span class="filter-group__values-active-values fs-body-50">{{ 'collections.filters.selected_count' | t: count: filter.active_values.size }}
+</span>
+                  <button
+                    type="button"
+                    class="btn btn--text-link fs-body-50 filter-group__reset"
+                    data-filter-group-reset
+                  >
+                    {{ 'collections.filters.clear' | t }}
+                  </button>
+                </div>
+                {%- if filter.type == 'price_range' -%}
+                  {% render 'filter-price', filter: filter, location: 'top-bar' %}
+                {%- else -%}<ul
+                      class="filter-group__list "
+                    >
+                  {%- for value in filter.values -%}{% render 'filter-item', filter: filter, value: value, location: 'top-bar' %}{%- endfor -%}
+                </ul>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div><div class="filter-bar__active-filters">{{ active_filters }}
+</div></form>
+<div class="filter-bar__wash"></div>
+            <div
+  class="
+    mobile-filters
+    active
+    mobile-filters--sticky
+    mobile-filters--has-grid
+    show
+    animation--mobile-filters
+  "
+  data-mobile-filters
+><div class="mobile-filters__group" data-group="Filter">
+      <button
+        type="button"
+        class="mobile-filters__button"
+        data-mobile-filters-toggle
+        data-filter-drawer-target="__tags"
+        data-tags-dropdown
+      >
+        {% render 'icon', icon: 'filter' %}
+        {{ 'collections.filters.filter' | t }}{% if active_count > 0 %} ({{ active_count }}){% endif %}
+</button>
+    </div><div class="mobile-filters__group" data-group="">
+      <button type="button" class="mobile-filters__button" data-filter-drawer-target="__sort" data-sort-dropdown>
+        {% render 'icon', icon: 'sort' %}
+        {{ 'collections.sorting.sort' | t }}
+      </button>
+    </div></div>

@@ -1,0 +1,68 @@
+<div
+  class="
+    apps
+    section
+    section--divider-none
+    section--vertical-padding-{{ section.settings.padding }}
+      animation
+      animation--apps
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="apps"
+>
+  <div class="section-introduction animation--section-introduction">
+    {%- if section.settings.heading != blank -%}<h2 class="apps__heading ff-heading fs-heading-3-base section-introduction__heading">
+        {{ section.settings.heading }}
+      </h2>{%- endif -%}
+  </div>
+  {%- for block in section.blocks -%}
+    <div class="animation--item">{% render block %}</div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Apps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Vertical padding",
+      "options": [
+        {
+          "value": "top-bottom",
+          "label": "Top and bottom"
+        },
+        {
+          "value": "top-only",
+          "label": "Top only"
+        },
+        {
+          "value": "bottom-only",
+          "label": "Bottom only"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "top-bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{
+  "current": {
+    "favicon": "shopify://shop_images/Ontwerp_zonder_titel_6.png",
+    "card_promo_image": "shopify://shop_images/blck-frday-b2g2-collection-banner.png",
+    "quickadd_close_icon": "shopify://shop_images/streamline_delete-1-solid.png",
+    "quickadd_arrow_icon": "shopify://shop_images/weui_arrow-filled.png",
+    "search_suggestions_menu": "search-suggestions",
+    "popular_searches_menu": "popular-searches",
+    "social_facebook_link": "https://www.facebook.com/profile.php?id=61563394026013",
+    "social_instagram_link": "https://www.instagram.com/getfitcherries/"
+  },
+  "presets": {
+    "Default": {}
+  }
+}

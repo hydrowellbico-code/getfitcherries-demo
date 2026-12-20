@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "settings": {
+        "text_position": "right",
+        "text_position_mobile": "right",
+        "color_text": "#ffffff",
+        "overlay_opacity": 0,
+        "image": "shopify://shop_images/Mobile_Image_from_Google_Drive.png"
+      }
+    },
+    "feature_section_bUJFed": {
+      "type": "feature-icons",
+      "settings": {
+        "color_background": "#f9f9f9"
+      },
+      "blocks": {
+        "feature_size": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/icon-size.png",
+            "heading": "<p>Made For AA-C Cups</p>"
+          }
+        },
+        "feature_gaps": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/icon-hand-love.png",
+            "heading": "<h3>No More Cup Gaps</h3>"
+          }
+        },
+        "feature_boost": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/icon-rocket.png",
+            "heading": "<p>Instant Confidence Boost</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_size",
+        "feature_gaps",
+        "feature_boost"
+      ]
+    },
+    "product-grid": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": 2
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "feature_section_bUJFed",
+    "product-grid"
+  ]
+}

@@ -1,0 +1,977 @@
+{%- comment -%} ProductWiz Rio gallery app block (static rebuild: the captured block, product data from Liquid,
+  variant -> media mapping from the gfc-pdp-data chunk; runtime + stylesheet are the app's own assets) {%- endcomment -%}
+<script>
+  var __gfcRioData = (window.__GFC_PDP || {})[{{ gfc_pdp_key | json }}] || {};
+  var __gfcRioOptions = [{%- for option in product.options_with_values -%}{"name":{{ option.name | json }},"position":{{ option.position }},"values":[{%- for value in option.values -%}{{ value.name | default: value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}];
+  function __gfcRioVariantImages(product) {
+    if (!__gfcRioData.vi) return null;
+    var media = product.media || [];
+    var out = { mapping: [] };
+    Object.keys(__gfcRioData.vi).forEach(function (k) { out[k] = __gfcRioData.vi[k]; });
+    (product.variants || []).forEach(function (v) {
+      var pos = __gfcRioData.map && __gfcRioData.map[v.title];
+      if (!pos) return;
+      var ids = [];
+      pos.forEach(function (p) { if (media[p]) ids.push(String(media[p].id)); });
+      out.mapping.push({ id: String(v.id), media: ids });
+    });
+    return out;
+  }
+</script>
+{% raw %}<script>
+  if (typeof __productWizRio !== 'undefined') {
+    throw new Error('Rio code has already been instantiated!');
+  }
+  var __productWizRioProduct = {% endraw %}{{ product | json }}{% raw %};
+  if (typeof __productWizRioProduct === 'object' && __productWizRioProduct !== null) {
+    __productWizRioProduct.options = __gfcRioOptions;
+  }
+  
+  var __productWizRioGzipDecoder=(()=>{var N=Object.defineProperty;var Ar=Object.getOwnPropertyDescriptor;var Mr=Object.getOwnPropertyNames;var Sr=Object.prototype.hasOwnProperty;var Ur=(r,n)=>{for(var t in n)N(r,t,{get:n[t],enumerable:!0})},Fr=(r,n,t,e)=>{if(n&&typeof n=="object"||typeof n=="function")for(let i of Mr(n))!Sr.call(r,i)&&i!==t&&N(r,i,{get:()=>n[i],enumerable:!(e=Ar(n,i))||e.enumerable});return r};var Cr=r=>Fr(N({},"__esModule",{value:!0}),r);var Jr={};Ur(Jr,{U8fromBase64:()=>pr,decodeGzippedJson:()=>gr});var f=Uint8Array,S=Uint16Array,Dr=Int32Array,ir=new f([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ar=new f([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Tr=new f([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),or=function(r,n){for(var t=new S(31),e=0;e<31;++e)t[e]=n+=1<<r[e-1];for(var i=new Dr(t[30]),e=1;e<30;++e)for(var l=t[e];l<t[e+1];++l)i[l]=l-t[e]<<5|e;return{b:t,r:i}},sr=or(ir,2),fr=sr.b,Ir=sr.r;fr[28]=258,Ir[258]=28;var hr=or(ar,0),Zr=hr.b,jr=hr.r,k=new S(32768);for(o=0;o<32768;++o)g=(o&43690)>>1|(o&21845)<<1,g=(g&52428)>>2|(g&13107)<<2,g=(g&61680)>>4|(g&3855)<<4,k[o]=((g&65280)>>8|(g&255)<<8)>>1;var g,o,I=function(r,n,t){for(var e=r.length,i=0,l=new S(n);i<e;++i)r[i]&&++l[r[i]-1];var y=new S(n);for(i=1;i<n;++i)y[i]=y[i-1]+l[i-1]<<1;var p;if(t){p=new S(1<<n);var z=15-n;for(i=0;i<e;++i)if(r[i])for(var U=i<<4|r[i],w=n-r[i],a=y[r[i]-1]++<<w,s=a|(1<<w)-1;a<=s;++a)p[k[a]>>z]=U}else for(p=new S(e),i=0;i<e;++i)r[i]&&(p[i]=k[y[r[i]-1]++]>>15-r[i]);return p},Z=new f(288);for(o=0;o<144;++o)Z[o]=8;var o;for(o=144;o<256;++o)Z[o]=9;var o;for(o=256;o<280;++o)Z[o]=7;var o;for(o=280;o<288;++o)Z[o]=8;var o,ur=new f(32);for(o=0;o<32;++o)ur[o]=5;var o;var Br=I(Z,9,1);var Er=I(ur,5,1),j=function(r){for(var n=r[0],t=1;t<r.length;++t)r[t]>n&&(n=r[t]);return n},v=function(r,n,t){var e=n/8|0;return(r[e]|r[e+1]<<8)>>(n&7)&t},R=function(r,n){var t=n/8|0;return(r[t]|r[t+1]<<8|r[t+2]<<16)>>(n&7)},Gr=function(r){return(r+7)/8|0},lr=function(r,n,t){return(n==null||n<0)&&(n=0),(t==null||t>r.length)&&(t=r.length),new f(r.subarray(n,t))};var Or=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],u=function(r,n,t){var e=new Error(n||Or[r]);if(e.code=r,Error.captureStackTrace&&Error.captureStackTrace(e,u),!t)throw e;return e},qr=function(r,n,t,e){var i=r.length,l=e?e.length:0;if(!i||n.f&&!n.l)return t||new f(0);var y=!t,p=y||n.i!=2,z=n.i;y&&(t=new f(i*3));var U=function(nr){var tr=t.length;if(nr>tr){var er=new f(Math.max(tr*2,nr));er.set(t),t=er}},w=n.f||0,a=n.p||0,s=n.b||0,x=n.l,B=n.d,F=n.m,C=n.n,G=i*8;do{if(!x){w=v(r,a,1);var O=v(r,a+1,3);if(a+=3,O)if(O==1)x=Br,B=Er,F=9,C=5;else if(O==2){var L=v(r,a,31)+257,Y=v(r,a+10,15)+4,K=L+v(r,a+5,31)+1;a+=14;for(var D=new f(K),P=new f(19),h=0;h<Y;++h)P[Tr[h]]=v(r,a+h*3,7);a+=Y*3;for(var Q=j(P),yr=(1<<Q)-1,wr=I(P,Q,1),h=0;h<K;){var V=wr[v(r,a,yr)];a+=V&15;var c=V>>4;if(c<16)D[h++]=c;else{var A=0,E=0;for(c==16?(E=3+v(r,a,3),a+=2,A=D[h-1]):c==17?(E=3+v(r,a,7),a+=3):c==18&&(E=11+v(r,a,127),a+=7);E--;)D[h++]=A}}var X=D.subarray(0,L),m=D.subarray(L);F=j(X),C=j(m),x=I(X,F,1),B=I(m,C,1)}else u(1);else{var c=Gr(a)+4,q=r[c-4]|r[c-3]<<8,d=c+q;if(d>i){z&&u(0);break}p&&U(s+q),t.set(r.subarray(c,d),s),n.b=s+=q,n.p=a=d*8,n.f=w;continue}if(a>G){z&&u(0);break}}p&&U(s+131072);for(var mr=(1<<F)-1,xr=(1<<C)-1,$=a;;$=a){var A=x[R(r,a)&mr],M=A>>4;if(a+=A&15,a>G){z&&u(0);break}if(A||u(2),M<256)t[s++]=M;else if(M==256){$=a,x=null;break}else{var b=M-254;if(M>264){var h=M-257,T=ir[h];b=v(r,a,(1<<T)-1)+fr[h],a+=T}var H=B[R(r,a)&xr],J=H>>4;H||u(3),a+=H&15;var m=Zr[J];if(J>3){var T=ar[J];m+=R(r,a)&(1<<T)-1,a+=T}if(a>G){z&&u(0);break}p&&U(s+131072);var _=s+b;if(s<m){var rr=l-m,zr=Math.min(m,_);for(rr+s<0&&u(3);s<zr;++s)t[s]=e[rr+s]}for(;s<_;++s)t[s]=t[s-m]}}n.l=x,n.p=$,n.b=s,n.f=w,x&&(w=1,n.m=F,n.d=B,n.n=C)}while(!w);return s!=t.length&&y?lr(t,0,s):t.subarray(0,s)};var dr=new f(0);var Lr=function(r){(r[0]!=31||r[1]!=139||r[2]!=8)&&u(6,"invalid gzip data");var n=r[3],t=10;n&4&&(t+=(r[10]|r[11]<<8)+2);for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!r[t++]);return t+(n&2)},Pr=function(r){var n=r.length;return(r[n-4]|r[n-3]<<8|r[n-2]<<16|r[n-1]<<24)>>>0};function vr(r,n){var t=Lr(r);return t+8>r.length&&u(6,"invalid gzip data"),qr(r.subarray(t,-8),{i:2},n&&n.out||new f(Pr(r)),n&&n.dictionary)}var W=typeof TextDecoder<"u"&&new TextDecoder,$r=0;try{W.decode(dr,{stream:!0}),$r=1}catch{}var Hr=function(r){for(var n="",t=0;;){var e=r[t++],i=(e>127)+(e>223)+(e>239);if(t+i>r.length)return{s:n,r:lr(r,t-1)};i?i==3?(e=((e&15)<<18|(r[t++]&63)<<12|(r[t++]&63)<<6|r[t++]&63)-65536,n+=String.fromCharCode(55296|e>>10,56320|e&1023)):i&1?n+=String.fromCharCode((e&31)<<6|r[t++]&63):n+=String.fromCharCode((e&15)<<12|(r[t++]&63)<<6|r[t++]&63):n+=String.fromCharCode(e)}};function cr(r,n){if(n){for(var t="",e=0;e<r.length;e+=16384)t+=String.fromCharCode.apply(null,r.subarray(e,e+16384));return t}else{if(W)return W.decode(r);var i=Hr(r),l=i.s,t=i.r;return t.length&&u(8),l}}function pr(r){let n=atob(r),t=new Uint8Array(n.length);for(let e=0;e<n.length;e++)t[e]=n.charCodeAt(e);return t}function gr(r){let n=pr(r),t=vr(n);return JSON.parse(cr(t))}return Cr(Jr);})();
+
+  var __productWizRioVariantsData = null;
+  if (__productWizRioVariantsData && typeof __productWizRioVariantsData === 'string') {
+    try {
+      __productWizRioVariantsData = JSON.parse(__productWizRioVariantsData);
+    } catch (e) {
+      console.warn('Failed to parse rio-variants metafield:', e);
+      __productWizRioVariantsData = null;
+    }
+  }
+  
+  if (__productWizRioVariantsData && typeof __productWizRioVariantsData === 'object' && __productWizRioVariantsData.compressed) {
+    try {
+      __productWizRioVariantsData = __productWizRioGzipDecoder.decodeGzippedJson(__productWizRioVariantsData.compressed);
+    } catch (e) {
+      console.warn('Failed to decompress rio-variants metafield:', e);
+      __productWizRioVariantsData = null;
+    }
+  }
+  
+  if (__productWizRioVariantsData && 
+      __productWizRioVariantsData.variants && 
+      Array.isArray(__productWizRioVariantsData.variants)) {
+    
+    let mergedVariants = (__productWizRioProduct.variants || []).slice();
+
+    let existingIds = new Map();
+    mergedVariants.forEach(function(variant) {
+      existingIds.set(variant.id, true);
+    });
+
+    let newVariantsAdded = 0;
+    __productWizRioVariantsData.variants.forEach(function(metaVariant) {
+      if (!existingIds.has(metaVariant.id)) {
+        mergedVariants.push(metaVariant);
+        newVariantsAdded++;
+      }
+    });
+
+    __productWizRioProduct.variants = mergedVariants;
+    __productWizRioProduct.variantsCount = mergedVariants.length;
+    __productWizRioProduct.available = mergedVariants.some(function(v) { return v.available; });
+
+    if (newVariantsAdded > 0) {
+      try {
+        let productOptionValues = (__productWizRioProduct.options || []).map(function(option) {
+          return option && Array.isArray(option.values) ? option.values : [];
+        });
+        let valueMaps = productOptionValues.map(function() { return new Map(); });
+
+        // Default-language option values, in the same order as the translated ones.
+        let defaultOptions = __productWizRioVariantsData.productOptions;
+        if (Array.isArray(defaultOptions)) {
+          defaultOptions.forEach(function(option, index) {
+            if (!valueMaps[index] || !option) {
+              return;
+            }
+            let values = [option.values, option.valuesWithVariants].find(function(candidate) {
+              return Array.isArray(candidate) && candidate.length === productOptionValues[index].length;
+            });
+            if (!values) {
+              return;
+            }
+            values.forEach(function(value, valueIndex) {
+              valueMaps[index].set(value, productOptionValues[index][valueIndex]);
+            });
+          });
+        }
+
+        // Fill any gaps from the variants that are in both Liquid and rio-variants.
+        let metaVariantsById = new Map();
+        __productWizRioVariantsData.variants.forEach(function(metaVariant) {
+          metaVariantsById.set(metaVariant.id, metaVariant);
+        });
+        let liquidVariantsCount = mergedVariants.length - newVariantsAdded;
+        mergedVariants.slice(0, liquidVariantsCount).forEach(function(variant) {
+          let metaVariant = metaVariantsById.get(variant.id);
+          if (!metaVariant || !Array.isArray(metaVariant.options) || !Array.isArray(variant.options)) {
+            return;
+          }
+          metaVariant.options.forEach(function(value, index) {
+            if (valueMaps[index] && !valueMaps[index].has(value) && variant.options[index] != null) {
+              valueMaps[index].set(value, variant.options[index]);
+            }
+          });
+        });
+
+        let needsTranslation = valueMaps.some(function(valueMap) {
+          return Array.from(valueMap.entries()).some(function(entry) { return entry[0] !== entry[1]; });
+        });
+        if (needsTranslation) {
+          mergedVariants.slice(liquidVariantsCount).forEach(function(variant) {
+            if (!Array.isArray(variant.options)) {
+              return;
+            }
+            let translatedOptions = variant.options.map(function(value, index) {
+              return valueMaps[index] && valueMaps[index].has(value) ? valueMaps[index].get(value) : value;
+            });
+            variant.options = translatedOptions;
+            translatedOptions.forEach(function(value, index) {
+              if (index < 3) {
+                variant['option' + (index + 1)] = value;
+              }
+            });
+            variant.title = translatedOptions.join(' / ');
+          });
+        }
+      } catch (e) {
+        console.warn('Failed to translate rio-variants option values:', e);
+      }
+    }
+  }
+
+  var __productWizRioHasOnlyDefaultVariant = !!__gfcRioData.only_default;
+  var __productWizRioAssets = null;
+  if (typeof __productWizRioAssets === 'string') {
+    __productWizRioAssets = JSON.parse(__productWizRioAssets);
+  }
+
+  var __productWizRioVariantImages = __gfcRioVariantImages(__productWizRioProduct);
+  if (__productWizRioVariantImages && typeof __productWizRioVariantImages === 'object' && __productWizRioVariantImages.compressed) {
+    try {
+      __productWizRioVariantImages = __productWizRioGzipDecoder.decodeGzippedJson(__productWizRioVariantImages.compressed);
+    } catch (e) {
+      console.warn('Failed to decompress rio variant images metafield:', e);
+      __productWizRioVariantImages = null;
+    }
+  }
+
+  var __productWizRioProductOptions = __gfcRioData.po || null;
+  if (__productWizRioProductOptions && typeof __productWizRioProductOptions === 'object' && __productWizRioProductOptions.compressed) {
+    try {
+      __productWizRioProductOptions = __productWizRioGzipDecoder.decodeGzippedJson(__productWizRioProductOptions.compressed);
+    } catch (e) {
+      console.warn('Failed to decompress rio product options metafield:', e);
+      __productWizRioProductOptions = null;
+    }
+  }
+  
+  
+  var __productWizRioProductOptionsGroups = null;
+  var __productWizRioProductOptionsGroupsSupplemental = [];
+  
+  
+  if (Array.isArray(__productWizRioProductOptionsGroups)) {
+    let metadataGroup = __productWizRioProductOptionsGroups.find(function(group) { return group.rioMetadata === true; });
+    if (metadataGroup && metadataGroup.rioSwatchConfigs) {
+      try {
+        let swatchConfigs = metadataGroup.rioSwatchConfigs;
+
+        if (typeof swatchConfigs === 'string') {
+          swatchConfigs = JSON.parse(swatchConfigs);
+        }
+        if (typeof swatchConfigs === 'object' && swatchConfigs.compressed) {
+          swatchConfigs = __productWizRioGzipDecoder.decodeGzippedJson(swatchConfigs.compressed);
+        }
+
+        __productWizRioProductOptionsGroups = __productWizRioProductOptionsGroups
+          .filter(function(group) { return group.rioMetadata !== true; })
+          .map(function(group) {
+            if (group.swatchConfigId && swatchConfigs[group.swatchConfigId]) {
+              return {
+                ...group,
+                swatchConfig: JSON.stringify(swatchConfigs[group.swatchConfigId]),
+                swatchConfigId: undefined
+              };
+            }
+            return group;
+          });
+      } catch (e) {
+        console.warn('Failed to inflate group products swatch configs:', e);
+        __productWizRioProductOptionsGroups = __productWizRioProductOptionsGroups.filter(function(group) { return group.rioMetadata !== true; });
+      }
+    }
+  }
+  var __productWizRioProductOptionsSettings = null;
+  if (__productWizRioProductOptions && __productWizRioProductOptionsSettings && !!__productWizRioProductOptionsSettings.translationAppIntegration) {
+    (() => {
+      try {
+        const options = __productWizRioProductOptions;
+        const product = __productWizRioProduct;
+        options.options.forEach((option, index) => {
+          const optionProduct = product.options[index];
+          option.name = optionProduct.name;
+          option.id = optionProduct.name;
+          option.values.forEach((value, index2) => {
+            const valueProduct = optionProduct.values[index2];
+            value.id = valueProduct;
+            value.name = valueProduct;
+            if (
+              value.config.backgroundImage &&
+              typeof value.config.backgroundImage.id === 'string' &&
+              value.config.backgroundImage.id.startsWith('variant-image://')
+            ) {
+              const image = value.config.backgroundImage;
+              const src = image.id.replace('variant-image://', '');
+              const srcJ = JSON.parse(src);
+              srcJ.id = option.id;
+              srcJ.value = value.id;
+              image.id = 'variant-image://' + JSON.stringify(srcJ);
+            }
+          });
+        });
+      } catch (err) {
+        console.log('Failed to re-index for app translation integration:');
+        console.log(err);
+      }
+    })();
+  }
+  var __productWizRioProductOptionsGroupsShop = {"disabled":true};
+  if (__productWizRioProductOptionsGroupsShop && __productWizRioProductOptionsGroupsShop.disabled === true) {
+    __productWizRioProductOptionsGroups = null;
+    __productWizRioProductOptionsGroupsSupplemental = [];
+  }
+  if (!__productWizRioProductOptions && Array.isArray(__productWizRioProductOptionsGroups)) {
+    (() => {
+      try {
+        const productId = `${__productWizRioProduct.id}`;
+        const hasGps = !!__productWizRioProductOptionsGroups.find(x => x.selectedProducts.includes(productId));
+        if (hasGps) {
+          __productWizRioProductOptions = { enabled: true, options: {}, settings: {} };
+        }
+      } catch (err) {
+        console.log('Failed trying to scaffold GPS:');
+        console.log(err);
+      }
+    })();
+  }
+  var __productWizRioShop = {"disabled":false};
+  var __productWizRioProductOptionsShop = {"disabled":true};
+  var __productWizRioProductGallery = {"disabled":false};
+  var __productWizRio = {};
+  var __productWizRioOptions = {};
+{% endraw %}  __productWizRio.moneyFormat = {{ shop.money_format | json }};
+  __productWizRio.moneyFormatWithCurrency = {{ shop.money_with_currency_format | json }};
+{% raw %}  __productWizRio.theme = 'stiletto';
+  (function() {
+    function insertGalleryPlaceholder(e,i){try{var t=__productWizRio.config["breakpoint"];const c="string"==typeof t&&window.matchMedia(`(min-width:${t})`).matches,g=__productWizRio.config[c?"desktop":"mobile"]["vertical"];var o=(()=>{const i=e=>{e=("model"===e.media_type?e.preview_image:e).aspect_ratio;return 1/("number"==typeof e?e:1)};var t=new URL(document.location).searchParams.get("variant")||null,t=(e=>{const{productRio:i,product:t}=__productWizRio;let o=e;if("string"!=typeof(o="string"!=typeof o||t.variants.find(e=>""+e.id===o)?o:null)&&(e=t.variants.find(e=>e.available),o=e?""+e.id:""+t.variants[0].id),!Array.isArray(i)){var e=0<t.media.length?t.media[0]:null,l=t.variants.find(e=>""+e.id===o);if(l){const n=l.featured_media?l.featured_media.id:null;if(n){l=t.media.find(e=>e.id===n);if(l)return l}}return e}l=i.find(e=>e.id===o);if(l&&Array.isArray(l.media)&&0<l.media.length)if(g){const r=[];if(l.media.forEach(i=>{var e=t.media.find(e=>""+e.id===i);e&&r.push(e)}),0<r.length)return r}else{const a=l.media[0];e=t.media.find(e=>""+e.id===a);if(e)return e}return null})(t);if(Array.isArray(t)){var o=t.map(e=>i(e));let e=1;return(100*(e=0<o.length&&(o=Math.max(...o),Number.isFinite(o))?o:e)).toFixed(3)+"%"}return t?(100*i(t)).toFixed(3)+"%":null})();if("string"!=typeof o)console.log("Rio: Gallery placeholder gallery ratio could not be found. Bailing out.");else{var l=(e=>{var i=__productWizRio.config[c?"desktop":"mobile"]["thumbnails"];if("object"==typeof i){var{orientation:i,container:t,thumbnailWidth:o}=i;if("left"===i||"right"===i){i=Number.parseFloat(e);if(Number.isFinite(i)){e=i/100;if("number"==typeof t)return(100*t*e).toFixed(3)+"%";if("number"==typeof o)return o*e+"px"}}}return null})(o),n="string"==typeof l?`calc(${o} - ${l})`:o,r="string"==typeof(s=__productWizRio.config[c?"desktop":"mobile"].maxHeight)&&s.endsWith("px")&&!g?s:null,a="string"==typeof r?`min(${n}, ${r})`:n;const p=document.createElement("div"),f=(p.style.display="block",p.style.marginTop="-50px",p.style.pointerEvents="none",p.style.paddingBottom=`calc(${a} + 100px)`,console.log("Rio: Gallery placeholder scale: "+p.style.paddingBottom),p.style.boxSizing="border-box",e.appendChild(p),()=>{p.style.position="absolute",p.style.top=0,p.style.zIndex=-2147483647}),u=(document.addEventListener("DOMContentLoaded",()=>{try{0===p.clientHeight&&(console.log("Rio: Gallery placeholder height is 0"),f());var e=`${0===p.clientHeight?window.innerHeight:p.clientHeight}px`;p.style.paddingBottom=null,p.style.overflow="hidden",p.style.height=e,console.log("Rio: Gallery placeholder height: "+p.style.height)}catch(e){console.log("Rio: failed to insert gallery placeholder (2)"),console.log(e)}}),new MutationObserver(()=>{try{u.disconnect(),console.log("Rio: rio-media-gallery inflated"),f()}catch(e){console.log("Rio: failed to insert gallery placeholder (3)"),console.log(e)}}));var d={childList:!0,subtree:!0};u.observe(i,d),window.addEventListener("load",()=>{try{e.removeChild(p)}catch(e){console.log("Rio: failed to remove gallery placeholder"),console.log(e)}})}}catch(e){console.log("Rio: failed to insert gallery placeholder"),console.log(e)}var s}
+    __productWizRio.renderQueue = [];
+
+__productWizRio.queueRender = (...params) => {
+  __productWizRio.renderQueue.push(params);
+
+  if (typeof __productWizRio.processRenderQueue === 'function') {
+    __productWizRio.processRenderQueue();
+  }
+};
+
+__productWizRioOptions.renderQueue = [];
+
+__productWizRioOptions.queueRender = (...params) => {
+  __productWizRioOptions.renderQueue.push(params);
+
+  if (typeof __productWizRioOptions.processRenderQueue === 'function') {
+    __productWizRioOptions.processRenderQueue();
+  }
+};
+
+const delayMs = t => new Promise(resolve => setTimeout(resolve, t));
+
+function debugLog(...x) {
+  console.log(...x);
+}
+
+function injectRioMediaGalleryDiv(newAddedNode, classNames) {
+  const breakpoint = Number.parseInt(__productWizRio.config.breakpoint, 10);
+  const newClassNames = `rio-media-gallery ${classNames || ''}`;
+
+  if (window.innerWidth < breakpoint) {
+    const gallery = document.createElement('div');
+    gallery.className = newClassNames;
+    gallery.style.width = '100%';
+    newAddedNode.style.position = 'relative';
+    newAddedNode.appendChild(gallery);
+    insertGalleryPlaceholder(newAddedNode, gallery);
+    return gallery;
+  }
+
+  newAddedNode.className += ` ${newClassNames}`;
+  return newAddedNode;
+}
+
+function insertRioOptionsTitleStyle(style) {
+  let str = '';
+
+  for (const key of Object.keys(style)) {
+    str += `${key}:${style[key]};`;
+  }
+
+  const styleElem = document.createElement('style');
+  styleElem.textContent = `.rio-product-option-title{${str}}`;
+  document.head.appendChild(styleElem);
+}
+
+function getComputedStyle(selectorStr, props) {
+  return new Promise(resolve => {
+    const func = () => {
+      if (typeof selectorStr !== 'string' || !Array.isArray(props)) {
+        return null;
+      }
+
+      const selectors = selectorStr.split('/');
+      let root = null;
+      let child = null;
+
+      for (const selector of selectors) {
+        const isClassName = selector.startsWith('.');
+        const isId = selector.startsWith('#');
+        const isIdOrClassName = isClassName || isId;
+        const name = isIdOrClassName ? selector.substring(1) : selector;
+        const element = document.createElement(isIdOrClassName ? 'div' : name);
+
+        if (isClassName) {
+          element.classList.add(name);
+        }
+
+        if (isId) {
+          element.id = name;
+        }
+
+        if (root === null) {
+          root = element;
+        } else {
+          child.appendChild(element);
+        }
+
+        child = element;
+      }
+
+      if (root === null) {
+        return null;
+      }
+
+      root.style.position = 'absolute';
+      root.style.zIndex = -100000;
+      const style = {};
+      document.body.appendChild(root);
+      const computedStyle = window.getComputedStyle(child);
+
+      for (const prop of props) {
+        style[prop] = computedStyle.getPropertyValue(prop);
+      }
+
+      document.body.removeChild(root);
+      return style;
+    };
+
+    const safeFunc = () => {
+      try {
+        return func();
+      } catch (err) {
+        debugLog(err);
+        return null;
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        resolve(safeFunc());
+      });
+    } else {
+      resolve(safeFunc());
+    }
+  });
+}
+
+function escapeSelector(selector) {
+  if (typeof selector !== 'string') {
+    return selector;
+  }
+
+  return selector.replace(/"/g, '\\"');
+}
+
+function descendantQuerySelector(child, selector) {
+  if (!child || typeof selector !== 'string') {
+    return null;
+  }
+
+  let node = child.parentNode;
+
+  while (node) {
+    if (typeof node.matches === 'function' && node.matches(selector)) {
+      return node;
+    }
+
+    node = node.parentNode;
+  }
+
+  return null;
+}
+
+function getTheme() {
+  return __productWizRio.theme;
+}
+
+function isPhantom() {
+  const {
+    phantom
+  } = __productWizRioOptions;
+  return !!phantom;
+}
+
+function getBeforeChild(root, beforeChildSelector) {
+  const rootFirstChild = root.firstChild;
+
+  if (!beforeChildSelector) {
+    return {
+      found: true,
+      child: rootFirstChild
+    };
+  }
+
+  const firstChild = typeof beforeChildSelector === 'function' ? beforeChildSelector(root) : root.querySelector(beforeChildSelector);
+
+  if (firstChild) {
+    return {
+      found: true,
+      child: firstChild
+    };
+  }
+
+  return {
+    found: false,
+    child: rootFirstChild
+  };
+}
+
+let injectRioOptionsDivBeforeChildNotFound = null;
+
+function injectRioOptionsDiv(root, config, style = {}, onInjected = () => {}, beforeChildSelector = null, deferredQueue = false) {
+  const rioOptionsClassName = isPhantom() ? 'rio-options-phantom' : 'rio-options';
+
+  if (!document.querySelector(`.${rioOptionsClassName}`)) {
+    debugLog('Inserting rio-options!');
+    const rioOptions = document.createElement('div');
+    rioOptions.className = rioOptionsClassName;
+    rioOptions.style.width = '100%';
+
+    for (const styleItemKey of Object.keys(style)) {
+      rioOptions.style[styleItemKey] = style[styleItemKey];
+    }
+
+    const {
+      child: beforeChild,
+      found
+    } = getBeforeChild(root, beforeChildSelector);
+
+    if (!found) {
+      debugLog(`beforeChildSelector ${beforeChildSelector} not initally found`);
+      injectRioOptionsDivBeforeChildNotFound = rioOptions;
+    }
+
+    root.insertBefore(rioOptions, beforeChild);
+    onInjected(rioOptions);
+
+    if (!deferredQueue) {
+      __productWizRioOptions.queueRender(rioOptions, config);
+    } else {
+      return [rioOptions, config];
+    }
+  }
+
+  if (injectRioOptionsDivBeforeChildNotFound) {
+    const {
+      child: beforeChild,
+      found
+    } = getBeforeChild(root, beforeChildSelector);
+
+    if (found) {
+      debugLog(`beforeChildSelector ${beforeChildSelector} found! Moving node position`);
+      root.insertBefore(injectRioOptionsDivBeforeChildNotFound, beforeChild);
+      injectRioOptionsDivBeforeChildNotFound = null;
+    }
+  }
+
+  return null;
+}
+
+function getCurrentVariantFromUrl() {
+  const url = new URL(window.location);
+  const variant = url.searchParams.get('variant');
+
+  if (variant) {
+    return variant;
+  }
+
+  return null;
+}
+
+const setInitialVariant = (root, selector = 'select[name="id"]') => {
+  const getCurrentVariantFromSelector = () => {
+    const elem = root.querySelector(selector);
+
+    if (elem && elem.value) {
+      return elem.value;
+    }
+
+    return null;
+  };
+
+  const setCurrentVariant = id => {
+    debugLog(`Setting initial variant to ${id}`);
+    __productWizRioOptions.initialSelectedVariantId = id;
+  };
+
+  const currentVariantFromUrl = getCurrentVariantFromUrl();
+
+  if (currentVariantFromUrl) {
+    setCurrentVariant(currentVariantFromUrl);
+    return;
+  }
+
+  const currentVariantFromSelector = getCurrentVariantFromSelector();
+
+  if (currentVariantFromSelector) {
+    setCurrentVariant(currentVariantFromSelector);
+    return;
+  }
+
+  if (document.readyState === 'loading') {
+    const forceUpdateIfNeeded = () => {
+      if (typeof __productWizRioOptions.forceUpdate === 'function') {
+        debugLog('Force updating options (current variant DCL)!');
+
+        __productWizRioOptions.forceUpdate();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentVariantFromSelectorDcl = getCurrentVariantFromSelector();
+
+      if (currentVariantFromSelectorDcl) {
+        setCurrentVariant(currentVariantFromSelectorDcl);
+        forceUpdateIfNeeded();
+      } else {
+        debugLog('Current variant not found on DOMContentLoaded!');
+      }
+    });
+    return;
+  }
+
+  debugLog('Current variant not found');
+};
+
+function startMutationObserver(options, callback) {
+  const observer = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      callback(mutation);
+    });
+  });
+  observer.observe(document, options);
+  return observer;
+}
+
+function clickInput(elem, eventQueue) {
+  let func;
+
+  if (elem.type === 'radio' || elem.type === 'checkbox') {
+    debugLog('Doing radio change');
+    elem.checked = true;
+
+    func = () => {
+      elem.dispatchEvent(new Event('change', {
+        bubbles: true
+      }));
+    };
+  } else {
+    debugLog('Doing button click');
+
+    func = () => {
+      elem.click();
+    };
+  }
+
+  if (eventQueue) {
+    eventQueue.push(func);
+  } else {
+    func();
+  }
+}
+
+let previousVariantId;
+
+function canPerformQuickOptionChange(variantParam, allVariants) {
+  const currentVariantId = `${variantParam.id}`;
+
+  if (!previousVariantId) {
+    if (__productWizRioOptions.initialSelectedVariantId) {
+      previousVariantId = `${__productWizRioOptions.initialSelectedVariantId}`;
+    } else {
+      previousVariantId = currentVariantId;
+      return false;
+    }
+  }
+
+  const previousVariant = allVariants.find(variant => `${variant.id}` === previousVariantId);
+  const currentVariant = allVariants.find(variant => `${variant.id}` === currentVariantId);
+  const previousOptions = previousVariant ? previousVariant.options : [];
+  const currentOptions = currentVariant ? currentVariant.options : [];
+
+  if (previousOptions.length !== currentOptions.length) {
+    return false;
+  }
+
+  if (previousOptions.length === 0) {
+    return false;
+  }
+
+  let changesCount = 0;
+
+  for (let i = 0; i < currentOptions.length; i += 1) {
+    if (previousOptions[i] !== currentOptions[i]) {
+      changesCount += 1;
+    }
+  }
+
+  previousVariantId = currentVariantId;
+  return changesCount <= 1;
+}
+
+function findOptionDifference({
+  currentOptions,
+  variant,
+  currentOption
+}) {
+  try {
+    if (!__productWizRioProduct || typeof __productWizRioProduct !== 'object' || !Array.isArray(__productWizRioProduct.variants)) {
+      return currentOptions;
+    }
+
+    const isQuickOptionChangePossible = canPerformQuickOptionChange(variant, __productWizRioProduct.variants);
+
+    if (isQuickOptionChangePossible) {
+      if (!currentOption) {
+        debugLog('Quick change possible, but currentOption does not exist. Returning full change');
+        return currentOptions;
+      }
+
+      return [currentOption];
+    }
+
+    return currentOptions;
+  } catch (error) {
+    debugLog(error);
+    return currentOptions;
+  }
+}
+    const __productWizRioRioV2 = true;
+window.__productWizRioViV2 = true;
+
+if (!__productWizRio.config) {
+__productWizRio.config = {
+  "breakpoint": "960px",
+  "mobile": {
+    "navigation": false,
+    "pagination": false,
+    "swipe": true,
+    "dark": true,
+    "magnify": false,
+    "thumbnails": {
+      "orientation": "bottom",
+      "multiRow": false,
+      "thumbnailWidth": 90,
+      "navigation": true
+    },
+    "lightBox": true,
+    "lightBoxZoom": 2
+  },
+  "desktop": {
+    "navigation": false,
+    "pagination": false,
+    "swipe": true,
+    "dark": true,
+    "magnify": false,
+    "thumbnails": {
+      "orientation": "bottom",
+      "multiRow": false,
+      "thumbnailWidth": 90,
+      "navigation": true
+    },
+    "lightBox": true,
+    "lightBoxZoom": 2
+  },
+  "lightBoxBackgroundColor": "rgb(0, 0, 0)",
+  "thumbnailSelectionColor": "rgb(0, 0, 0)",
+  "changeVariantOnVariantImageSelection": false
+};
+}
+
+const variantImages = () => {
+  const needsRioMediaGallery = addedNode => {
+    if (typeof addedNode.querySelector !== 'function') {
+      return true;
+    }
+
+    return !addedNode.querySelector('.rio-media-gallery');
+  };
+
+  const renderVariantImages = mutation => {
+    Array.from(mutation.addedNodes).forEach(addedNode => {
+      try {
+        if (typeof addedNode.matches !== 'function') {
+          return;
+        }
+
+        if (addedNode.matches('.product__media-container') && needsRioMediaGallery(addedNode) && !__productWizRio.rendered) {
+          debugLog('Insert rio-media-gallery');
+          const productMediaWrapper = addedNode;
+          const newProductMediaWrapper = productMediaWrapper.cloneNode(false);
+          newProductMediaWrapper.classList.remove('product__media-container');
+          newProductMediaWrapper.style.position = 'relative';
+          newProductMediaWrapper.style.paddingBottom = '1px';
+          const gallery = document.createElement('div');
+          gallery.className = 'rio-media-gallery';
+          newProductMediaWrapper.appendChild(gallery);
+
+          if (!__productWizRio.insertedGalleryPlaceholder) {
+            insertGalleryPlaceholder(newProductMediaWrapper, gallery);
+            __productWizRio.insertedGalleryPlaceholder = true;
+          }
+
+          productMediaWrapper.style.display = 'none';
+          productMediaWrapper.parentElement.insertBefore(newProductMediaWrapper, productMediaWrapper.nextSibling);
+
+          __productWizRio.queueRender(gallery);
+
+          const style = document.createElement('style');
+          style.textContent = `
+               @media (min-width: 960px) {
+                .rio-media-gallery {
+                  max-width: min(855px, calc(64vw - var(--space-outer) - var(--space-outer)));
+                }
+              }
+              .product__media-container {
+                display: none !important;
+              }
+            `;
+          document.head.appendChild(style);
+          __productWizRio.rendered = true;
+        }
+      } catch (err) {}
+    });
+  };
+
+  const observer = startMutationObserver({
+    childList: true,
+    subtree: true
+  }, mutation => {
+    renderVariantImages(mutation);
+  });
+  window.addEventListener('load', () => {
+    observer.disconnect();
+  });
+};
+
+const options = () => {
+  let addToCartFormElement = null;
+
+  __productWizRioOptions.onChange = currentOptions => {
+    if (!addToCartFormElement) {
+      debugLog('Could not find add to cart form element');
+    }
+
+    const productOptions = __productWizRioProduct.options;
+    const currentOptionsWithIndexes = currentOptions.map(currentOption => {
+      const optionIndex = productOptions.findIndex(x => x.name === currentOption.id);
+
+      if (optionIndex > -1) {
+        const option = productOptions[optionIndex];
+        const optionValueIndex = option.values.findIndex(x => currentOption.value === x);
+
+        if (optionValueIndex > -1) {
+          return { ...currentOption,
+            index: optionIndex,
+            valueIndex: optionValueIndex
+          };
+        }
+      }
+
+      debugLog('Could not find option index:');
+      debugLog(currentOption);
+      return null;
+    }).filter(x => x !== null);
+    const eventQueue = [];
+
+    for (const option of currentOptionsWithIndexes) {
+      const buttonStr = `input[name="${escapeSelector(option.id)}"][value="${escapeSelector(option.value)}"]`;
+      const button = addToCartFormElement.querySelector(buttonStr);
+
+      if (button) {
+        clickInput(button, eventQueue);
+      } else {
+        const selectorStr = `select[name="options[${escapeSelector(option.id)}]"]`;
+        const selector = addToCartFormElement.querySelector(selectorStr);
+
+        if (selector) {
+          selector.selectedIndex = option.valueIndex;
+          eventQueue.push(() => {
+            selector.dispatchEvent(new Event('change', {
+              bubbles: true
+            }));
+          });
+        } else {
+          debugLog(`Could not find query selector ${selectorStr}`);
+        }
+      }
+    }
+
+    eventQueue.forEach(item => {
+      item();
+    });
+  };
+
+  const hideElements = root => {
+    if (isPhantom()) {
+      return;
+    }
+
+    root.querySelectorAll('.product__option').forEach(elem => {
+      elem.parentElement.style.display = 'none';
+    });
+  };
+
+  const renderProductPage = mutation => {
+    Array.from(mutation.addedNodes).forEach(addedNode => {
+      const addToCartForm = descendantQuerySelector(addedNode, '.product__meta');
+
+      if (addToCartForm) {
+        injectRioOptionsDiv(addToCartForm, __productWizRioOptions, {
+          marginBottom: '10px'
+        }, async () => {
+          setInitialVariant(addToCartForm, 'select[name="id"]');
+          addToCartFormElement = addToCartForm;
+          const style = document.createElement('style');
+          style.textContent = `
+              .rio-product-option-title {
+                font-size: var(--font-size-body-100);
+              }
+            `;
+          document.head.appendChild(style);
+        }, root => {
+          const item = root.querySelector('.product__option');
+
+          if (item) {
+            return item.parentElement;
+          }
+
+          return undefined;
+        });
+        hideElements(addToCartForm);
+      }
+    });
+  };
+
+  const observer = startMutationObserver({
+    childList: true,
+    subtree: true
+  }, mutation => {
+    renderProductPage(mutation);
+  });
+  window.addEventListener('load', () => {
+    observer.disconnect();
+  });
+};
+    (() => {
+      const product = __productWizRioProduct;
+      const productMetafield = __productWizRioVariantImages;
+      const shopMetafield = __productWizRioShop;
+      const productGalleryMetafield = __productWizRioProductGallery;
+      __productWizRio.enabled = false;
+      if (product && Array.isArray(product.media) && product.media.length > 0) {
+        const hasVariantImages = productMetafield && productMetafield.enabled && !productMetafield.empty;
+        const variantImagesInit = (!shopMetafield || !shopMetafield.disabled) && hasVariantImages;
+        const productGalleryDisabledWithTag = Array.isArray(product.tags) && product.tags.includes('vw-disable-product-gallery');
+        const changeVariantOnVariantImageSelection = Array.isArray(product.tags) && product.tags.includes('vw-variant-vi-link');
+        const productGalleryInit = productGalleryMetafield && !productGalleryMetafield.disabled && !productGalleryDisabledWithTag;
+        if (variantImagesInit || productGalleryInit) {
+          __productWizRio.enabled = true;
+          __productWizRio.product = product;
+          if (changeVariantOnVariantImageSelection && 
+            __productWizRio.config && 
+            !__productWizRio.config.changeVariantOnVariantImageSelection) {
+              __productWizRio.config.changeVariantOnVariantImageSelection = true;
+          }
+          if (variantImagesInit) {
+            __productWizRio.productRio = productMetafield.mapping;
+            __productWizRio.imageFilenames = productMetafield.imageFilenames;
+            __productWizRio.mediaSettings = productMetafield.mediaSettings;
+          }
+        }
+      }
+      if (__productWizRio.enabled) {
+        variantImages();
+        
+      }
+    })();
+    
+    (() => {
+      const product = __productWizRioProduct;
+      const productMetafield = __productWizRioProductOptions;
+      const shopMetafield = __productWizRioProductOptionsShop;
+      __productWizRioOptions.enabled = false;
+      const productOptionsEnabled = !shopMetafield || !shopMetafield.disabled;
+      if (productOptionsEnabled) {
+        const hasVariants = product && !__productWizRioHasOnlyDefaultVariant;
+        const productOptionEnabled = productMetafield && productMetafield.enabled;
+        if (hasVariants && productOptionEnabled) {
+          __productWizRioOptions.enabled = true;
+          __productWizRioOptions.product = product;
+          __productWizRioOptions.options = productMetafield.options;
+          __productWizRioOptions.settings = productMetafield.settings;
+        }
+      }
+      let hook = false;
+      if (__productWizRioOptions.enabled) {
+        hook = true;
+        options();
+      } else {
+        if (__productWizRio?.config?.changeVariantOnVariantImageSelection) {
+          __productWizRioOptions.phantom = true;
+          __productWizRioOptions.queueRender = () => {};
+          hook = true;
+          options();
+        }
+      }
+      if (hook) {
+        __productWizRioOptions.change = async (variant) => {
+          if (__productWizRioOptions.enabled && __productWizRioOptions.cbs) {
+            for (const option of variant.options) {
+              const fn = __productWizRioOptions.cbs[option.id];
+              if (typeof fn === 'function') {
+                fn(option.value);
+              }
+              await delayMs(200);
+            }
+          } else if (typeof __productWizRioOptions.onChange === 'function') {
+            __productWizRioOptions.onChange(variant.options, variant);
+          }
+        };
+      }
+    })()
+    
+  })();
+</script>{% endraw %}
+<link rel="stylesheet" href="{{ 'productwiz-rio.min.css' | asset_url }}">
+<script async src="{{ 'productwiz-rio.min.js' | asset_url }}"></script>

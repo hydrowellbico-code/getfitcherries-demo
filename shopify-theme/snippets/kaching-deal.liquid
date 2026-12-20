@@ -1,0 +1,195 @@
+{%- comment -%}
+  Bundle deal picker with the look of the live store's Kaching Bundles widget (static rebuild, no app).
+  Deal options = the section's "Bundle deal option" blocks; extra items are chosen from the section's deal collection.
+  assets/kaching-deal.js handles the selection, the item pickers and adds every line of the deal to the cart.
+  product, section, deal_bars
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign unit_compare = current_variant.compare_at_price | default: current_variant.price
+  assign selected_id = deal_bars.first.id
+  for bar in deal_bars
+    if bar.settings.preselected
+      assign selected_id = bar.id
+    endif
+  endfor
+-%}
+{%- capture product_row -%}
+<div class="kaching-bundles__collection-product" data-kaching-slot="0">
+<div class="kaching-bundles__collection-product__main">
+<div class="kaching-bundles__collection-product__link">
+<img class="kaching-bundles__collection-product__image" alt="" src="{{ product.featured_image | image_url: height: 200 }}">
+</div> <div class="kaching-bundles__collection-product__content">
+<div class="kaching-bundles__collection-product__link">
+<span class="kaching-bundles__collection-product__title">{{ product.title }}</span>
+</div>
+{%- unless product.has_only_default_variant %}  <div class="kaching-bundles__bar-variant-names">
+{%- for option in product.options %}
+<span>{{ option }}</span>
+{%- endfor %}
+</div> <div class="kaching-bundles__bar-variant">
+<div class="kaching-bundles__bar-variant__content"> <div class="kaching-bundles__bar-variant-main">
+<div class="kaching-bundles__bar-variant-selects">
+{%- for option in product.options_with_values -%}
+  {%- assign option_name = option.name | downcase -%}
+  {%- if option_name == 'color' or option_name == 'colour' %}
+<div class="kaching-bundles__swatch-dropdown kaching-bundles-option" data-name="{{ option.name | escape }}" data-value="{{ option.selected_value | escape }}">
+<span role="combobox" tabindex="0" class="kaching-bundles__bar-variant-select" aria-label="{{ option.name | escape }}" aria-expanded="false" aria-haspopup="listbox">
+<div class="kaching-bundles__swatch" style="--kaching-swatch-size: 16px; --kaching-swatch-border-radius: 50%; --kaching-swatch-color: {{ option.selected_value | handleize }}; --kaching-swatch-border-color: rgba(0, 0, 0, 1);">
+</div> <span>{{ option.selected_value }}</span>
+</span> </div>
+  {%- else %}
+<select class="kaching-bundles__bar-variant-select kaching-bundles-option" aria-label="{{ option.name | escape }}" data-name="{{ option.name | escape }}" data-value="{{ option.selected_value | escape }}">
+{%- for value in option.values %}
+<option class="kaching-bundles-option-value" data-value="{{ value | escape }}" value="{{ value | escape }}"{% if value == option.selected_value %} selected{% endif %}>{{ value }}</option>
+{%- endfor %}
+</select>
+  {%- endif -%}
+{%- endfor %}
+</div> </div>
+</div>
+</div>
+{%- endunless %} </div>
+</div> </div>
+{%- endcapture -%}
+<kaching-bundle product-id="{{ product.id }}" data-initialized="true" data-kaching-static data-unit-label="{{ section.settings.deal_unit_label | escape }}"><kaching-bundles-block data-instant-styles="none" deal-block-id="{{ section.id }}"><div class="kaching-bundles"><div class="kaching-bundles__block kaching-bundles__block--loaded" data-deal-block-id="{{ section.id }}" style="--block-title-color: rgba(0, 0, 0, 1); --block-title-font-size: 14px; --block-title-font-weight: bold; --block-title-font-style: normal; --block-spacing: 1; --bar-border-radius: 8px; --badge-concave-depth: 8px; --bar-background-color: rgba(242, 242, 242, 1); --bar-selected-background-color: rgba(255, 255, 255, 1); --bar-border-color: rgba(244, 198, 207, 0.3); --bar-selected-border-color: rgba(244, 198, 207, 1); --block-block-title-color: rgba(8, 8, 8, 1); --bar-title-color: rgba(0, 0, 0, 1); --bar-title-font-size: 20px; --bar-title-font-weight: 500; --bar-title-font-style: normal; --bar-subtitle-color: rgba(85, 85, 85, 1); --bar-subtitle-font-size: 14px; --bar-subtitle-font-weight: normal; --bar-subtitle-font-style: normal; --bar-price-color: rgba(0, 0, 0, 1); --bar-full-price-color: rgba(85, 85, 85, 1); --bar-label-border-top-radius: 7px; --bar-label-background-color: rgba(217, 217, 217, 1); --bar-label-color: rgba(0, 0, 0, 1); --bar-label-font-size: 12px; --bar-label-font-weight: normal; --bar-label-font-style: normal; --bar-most-popular-background-color: rgba(0, 0, 0, 1); --bar-most-popular-color: rgba(255, 255, 255, 1); --bar-variant-select-border-radius: 4px; --bar-image-size: 48px; --bar-image-border-radius: 6px; --kaching-bundle-products-image-border-radius: 4px; --kaching-bundles-unit-label-font-size: 14px; --kaching-bundles-unit-label-font-weight: normal; --kaching-bundles-unit-label-font-style: normal; --bundle-bars-per-row: 3; --kaching-collection-breaks-require-selection-background-color: rgba(254, 228, 226, 1); --kaching-collection-breaks-require-selection-text-color: rgba(240, 68, 56, 1);">
+{%- if section.settings.deal_title != blank -%}<div class="kaching-bundles__block-title">{{ section.settings.deal_title }}</div>{%- endif -%}
+   <div class="kaching-bundles__bars" style="--badge-border-thickness: 22px; --badge-border-gap: 0px; --badge-border-gap-border: none;">
+{%- for bar in deal_bars -%}
+  {%- liquid
+    assign items = bar.settings.buy | plus: bar.settings.get
+    assign deal_total = current_variant.price | times: bar.settings.buy
+    assign per_item = deal_total | times: 1.0 | divided_by: items | round
+    assign is_selected = false
+    if bar.id == selected_id
+      assign is_selected = true
+    endif
+    capture total_money
+      echo deal_total | money
+    endcapture
+  -%}
+  <div class="kaching-bundles__bar{% if is_selected %} kaching-bundles__bar--selected{% endif %}" data-deal-bar-id="{{ bar.id }}" data-buy="{{ bar.settings.buy }}" data-get="{{ bar.settings.get }}" style="--kaching-collection-breaks-product-photo-size: 55px; --kaching-collection-breaks-button-color: rgba(116, 115, 115, 1); --kaching-collection-breaks-product-title-color: rgba(0, 0, 0, 1); --kaching-collection-breaks-image-border-radius: 4px;" {{ bar.shopify_attributes }}>
+<input type="radio" name="kaching-bundles-deal-{{ section.id }}" value="{{ bar.id }}" id="{{ bar.id }}_{{ section.id }}"{% if is_selected %} checked{% endif %}> <label for="{{ bar.id }}_{{ section.id }}" class="kaching-bundles__bar-container" style="--badge-border-thickness: 22px; --badge-border-gap: 0px; --badge-border-gap-border: none;">
+{%- if bar.settings.badge_text != blank and section.settings.deal_badge_image != blank %}
+<div class="kaching-bundles__bar-most-popular kaching-bundles__bar-most-popular--custom" style="--badge-size: {{ bar.settings.badge_size }}px;">
+<img class="kaching-bundles__bar-most-popular__custom-image" alt="{{ bar.settings.badge_text | replace: '[total]', total_money | escape }}" src="{{ section.settings.deal_badge_image | image_url }}">
+</div>
+{%- endif %} <div class="kaching-bundles__bar-wrapper">
+<div role="button" tabindex="0" class="kaching-bundles__bar-main">
+<div class="kaching-bundles__bar-radio">
+</div> <div class="kaching-bundles__bar-content">
+<div class="kaching-bundles__bar-content-left">
+<div class="kaching-bundles__bar-first-line">
+<span class="kaching-bundles__bar-title">{{ bar.settings.title }}</span> </div> <div class="kaching-bundles__bar-subtitle">{{ bar.settings.subtitle }}</div>
+</div> <div class="kaching-bundles__bar-pricing">
+<div class="kaching-bundles__bar-price" data-a11y-label="Price:">{{ per_item | money }} <span class="kaching-bundles__bar-price__unit-label">{{ section.settings.deal_unit_label }}</span>
+</div> {% if unit_compare > per_item %}<div class="kaching-bundles__bar-full-price" data-a11y-label="Original price:">{{ unit_compare | money }}</div>{% endif %}
+</div>
+</div>
+</div>   <div class="kaching-bundles__bar-collection-products" data-kaching-rows{% unless is_selected %} hidden{% endunless %}>
+{%- if is_selected -%}
+  {{ product_row }}
+  {%- for i in (2..items) -%}
+<div class="kaching-bundles__collection-product" data-kaching-slot="{{ forloop.index }}">
+<div class="kaching-bundles__collection-product__main">
+<div role="button" tabindex="0" class="kaching-bundles__collection-product__choose-product-image">
+  {%- if section.settings.deal_choose_image != blank %}
+<img class="kaching-bundles__collection-product__image" alt="" height="40" width="40" src="{{ section.settings.deal_choose_image | image_url }}">
+  {%- endif %}
+</div> <div role="button" tabindex="0" class="kaching-bundles__collection-product__choose-product-button">{{ 'products.bundle.choose' | t }}</div>
+</div> </div>
+  {%- endfor -%}
+{%- endif -%}
+</div>  </div>
+  {%- assign gifts = '' -%}
+  {%- for g in (1..2) -%}
+    {%- liquid
+      if g == 1
+        assign gift = bar.settings.gift_1
+        assign gift_text = bar.settings.gift_1_text
+      else
+        assign gift = bar.settings.gift_2
+        assign gift_text = bar.settings.gift_2_text
+      endif
+    -%}
+    {%- if gift != blank -%}
+      {%- assign gift_variant = gift.selected_or_first_available_variant -%}
+      {%- unless forloop.first or bar.settings.gift_1 == blank %} <div class="kaching-bundles__free-gift__divider">
+</div>{% endunless %}
+   <div class="kaching-bundles__free-gift" data-free-gift-variant="{{ gift_variant.id }}" style="--kaching-free-gift-background-color: rgba(179, 179, 179, 1); --kaching-free-gift-text-color: rgba(0, 0, 0, 1); --kaching-free-gift-selected-background-color: rgba(244, 198, 207, 1); --kaching-free-gift-selected-text-color: rgba(255, 255, 255, 1); --kaching-free-gift-font-size: 13px; --kaching-free-gift-font-weight: bold; --kaching-free-gift-font-style: normal; --kaching-free-gift-image-border-radius: 4px; --kaching-free-gift-image-height: 40px;">
+<div class="kaching-bundles__free-gift__main">
+<{% if is_selected %}a target="_blank" href="{{ gift.url }}?variant={{ gift_variant.id }}"{% else %}div{% endif %} class="kaching-bundles__free-gift__link">
+<img class="kaching-bundles__free-gift__image" src="{{ gift.featured_image | image_url: height: 200 }}" alt="{{ gift.title | escape }}" width="40" height="40">
+</{% if is_selected %}a{% else %}div{% endif %}> <div class="kaching-bundles__free-gift__content">
+<span class="kaching-bundles__free-gift__text">{{ gift_text }}</span> </div>
+</div> <div class="kaching-bundles__gift-price-wrap">
+<div class="kaching-bundles__gift-zero">{{ 0 | money }}</div>
+<div class="kaching-bundles__free-gift__full-price">{{ gift_variant.price | money }}</div>
+</div>
+</div>
+    {%- endif -%}
+  {%- endfor %} </label> </div>
+{%- endfor %}
+ </div>       </div>
+</div> </kaching-bundles-block>
+<template data-kaching-product-row>{{ product_row }}</template>
+<script type="application/json" data-kaching-data>
+  {
+    "productId": {{ product.id }},
+    "choosePlaceholder": {{ section.settings.deal_choose_image | image_url | json }},
+    "chooseLabel": {{ 'products.bundle.choose' | t | json }},
+    "current": {{ product | json }},
+    "collection": [
+      {%- assign deal_products = section.settings.deal_collection.products | where: 'available', true -%}
+      {%- for item in deal_products limit: 50 -%}
+        { "id": {{ item.id }}, "title": {{ item.title | json }}, "image": {{ item.featured_image | image_url: height: 200 | json }}, "price": {{ item.price }}, "options": {{ item.options | json }}, "variants": [
+          {%- for v in item.variants -%}{ "id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}
+        ] }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+</kaching-bundle>
+<script src="{{ 'kaching-deal.js' | asset_url }}" defer></script>
+<style>.kaching-bundles__bar-collection-products[data-kaching-rows][hidden]{display:none!important}</style>
+<style id="kaching-bundles-custom-css">
+        .globo-swatch-product-detail {
+
+display: none;
+
+}
+
+
+
+[data-ab-test-variant-id="d196cde0-ad55-4cb8-9ddd-300bacce0a43"] .kaching-bundles__block-title {
+
+  background-color: black !important;
+
+  padding: 15px 25px !important;
+
+  border-radius: 10px !important;
+
+  display: inline-block !important;
+
+  text-transform: uppercase !important;
+
+  font-size: 22px !important;
+
+}
+
+
+
+[data-ab-test-variant-id="d196cde0-ad55-4cb8-9ddd-300bacce0a43"] .kaching-bundles__block-title .gradient-text {
+
+  background: linear-gradient(135deg, #D946EF 0%, #8B5CF6 100%) !important;
+
+  -webkit-background-clip: text !important;
+
+  -webkit-text-fill-color: transparent !important;
+
+  background-clip: text !important;
+
+  display: inline-block !important;
+
+}
+      </style>

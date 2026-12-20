@@ -1,0 +1,36 @@
+{%- comment -%}
+  Judge.me preview badge (static, no app). Uses the badge HTML Judge.me stores in product.metafields.judgeme.badge when
+  present, otherwise builds the same markup from the standard product rating metafields (reviews.rating /
+  reviews.rating_count). Usage: {% render 'judgeme-badge', product: product %}
+{%- endcomment -%}
+{%- if product.metafields.judgeme.badge != blank -%}
+  {{ product.metafields.judgeme.badge }}
+{%- else -%}
+  {%- liquid
+    assign rating = product.metafields.reviews.rating.value.rating | default: 0
+    assign count = product.metafields.reviews.rating_count.value | default: 0
+    assign score = rating | times: 1.0 | round: 2
+    assign rounded = score | times: 2 | round | divided_by: 2.0
+    assign score_text = score | append: ''
+    unless score_text contains '.'
+      assign score_text = score_text | append: '.00'
+    endunless
+    assign score_parts = score_text | split: '.'
+    assign decimals = score_parts.last | append: '00' | slice: 0, 2
+    assign score_text = score_parts.first | append: '.' | append: decimals
+  -%}
+  <div class='jdgm-prev-badge' data-average-rating='{{ score_text }}' data-number-of-reviews='{{ count }}' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='{{ score_text }}' tabindex='0' aria-label='{{ score_text }} stars' role='button'> {% for i in (1..5) -%}
+    {%- liquid
+      assign full = i | times: 1.0
+      assign half = i | minus: 0.5
+      if count > 0 and rounded >= full
+        assign star = 'on'
+      elsif count > 0 and rounded >= half
+        assign star = 'half'
+      else
+        assign star = 'off'
+      endif
+    -%}
+    <span class='jdgm-star jdgm--{{ star }}'></span>
+  {%- endfor %} </span> <span class='jdgm-prev-badge__text'> {% if count > 0 %} <span>(<span class="cnt">{{ count }}</span>)</span>{% else %}(<span class="cnt">No</span>){% endif %} </span> </div>
+{%- endif -%}

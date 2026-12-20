@@ -1,0 +1,128 @@
+{%- liquid
+  assign button_bg = section.settings.color_button
+  assign button_text = section.settings.color_button_text
+-%}
+<div
+  class="
+    image-hero
+    image-hero--image-aspect-custom
+    image-hero--text-center
+    image-hero--text-mobile-center
+    section
+    section--full-width
+    section--vertical-padding-none
+      animation
+      animation--image-hero
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="image-hero"
+  style="
+    --custom-height: {{ section.settings.height }}vh;
+    --custom-height-mobile: {{ section.settings.height_mobile }}vh;
+    --text-horizontal-position: center;
+    --text-vertical-position: center;
+    --text-horizontal-position-mobile: center;
+    --text-vertical-position-mobile: center;
+    --color-text: {{ section.settings.color_text }};
+    --color-text-link: {{ section.settings.color_text }};
+    --overlay-background: #000000;
+    --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+--color-text-overlay-button: {{ button_text }}; --color-text-overlay-button-alpha:
+{{ button_text | color_modify: 'alpha', 0.6 }}; --color-background-overlay-button: {{ button_bg }};
+--color-background-overlay-button-hover: {{ button_bg | color_darken: 7 }};--color-background-overlay-button-alpha:
+{{ button_bg | color_modify: 'alpha', 0.6 }}; --color-background-overlay-outline-button-alpha:
+{{ button_bg | color_modify: 'alpha', 0.1 }};
+  "
+>
+  <div class="image-hero__inner">
+    <div class="image-hero__image-container">
+      {%- if section.settings.image_mobile != blank -%}
+        {% render 'image', image: section.settings.image_mobile, wrapper_class: 'image-hero__image image-hero__image--mobile', animate: true, style: '--focal-alignment: center;', sizes: '100vw', priority: true, alt: '' %}
+      {%- endif -%}
+      {%- if section.settings.image != blank -%}
+        {% render 'image', image: section.settings.image, wrapper_class: 'image-hero__image', animate: true, style: '--focal-alignment: center;', sizes: '100vw', priority: true, min_width: 700, alt: '' %}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="image-hero__overlay"></div>
+    <div class="image-hero__text-container-wrapper">
+      <div class="image-hero__text-container"><div class="image-hero__text-container-inner section-blocks animation--section-blocks">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              <h2 class="image-hero__text-container-heading ff-heading fs-heading-display-2 section-blocks__heading" {{ block.shopify_attributes }}>
+                    {{ block.settings.heading }}
+                  </h2>
+            {%- when 'text' -%}
+              <div class="image-hero__text-container-text rte ff-body fs-body-100 section-blocks__text" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                  </div>
+            {%- when 'image' -%}
+              {%- if block.settings.image != blank -%}
+<div
+  class="
+    image-block
+    image-block--justify-center
+    image-block--justify-mobile-center
+    image-block--break-to-mobile-at-480
+    image-hero__text-container-image  section-blocks__image
+  "
+  style="
+    --image-block-max-width: {{ block.settings.max_width }}px;
+    --image-block-max-width-mobile: {{ block.settings.max_width_mobile }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="image-block__inner">
+    {%- capture sizes %}(min-width: 480px) {{ block.settings.max_width }}px, {{ block.settings.max_width_mobile }}px{% endcapture -%}
+    {% render 'image', image: block.settings.image, sizes: sizes, alt: '' %}
+  </div>
+</div>
+              {% endif -%}
+            {%- when 'button' -%}
+              <div class="button-block__button button-block__button--justify-center button-block__button--justify-mobile-center section-blocks__button" {{ block.shopify_attributes }}><a
+        href="{{ block.settings.link }}"
+      class="
+        btn
+        btn--overlay"
+    >
+      <span>{{ block.settings.label }}</span>
+    </a>
+  </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image hero",
+  "tag": "section",
+  "class": "shopify-section--full-width",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
+    { "type": "range", "id": "height", "label": "Height (desktop)", "min": 30, "max": 100, "step": 5, "unit": "vh", "default": 70 },
+    { "type": "range", "id": "height_mobile", "label": "Height (mobile)", "min": 30, "max": 100, "step": 5, "unit": "vh", "default": 50 },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 25 },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#ffffff" },
+    { "type": "color", "id": "color_button", "label": "Button", "default": "#ffffff" },
+    { "type": "color", "id": "color_button_text", "label": "Button text", "default": "#000000" }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Image hero" }] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" }] },
+    { "type": "image", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "range", "id": "max_width", "label": "Maximum width", "min": 20, "max": 500, "step": 5, "unit": "px", "default": 100 },
+      { "type": "range", "id": "max_width_mobile", "label": "Maximum width on mobile", "min": 20, "max": 400, "step": 5, "unit": "px", "default": 80 }
+    ] },
+    { "type": "button", "name": "Button", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Shop now" }, { "type": "url", "id": "link", "label": "Link" }] }
+  ],
+  "presets": [{ "name": "Image hero", "blocks": [{ "type": "heading" }, { "type": "text" }] }]
+}
+{% endschema %}

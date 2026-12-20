@@ -1,0 +1,89 @@
+<style data-shopify>.p {
+    margin:0;
+    padding:0;
+  }
+
+  .section-{{ section.id }}-padding {
+    max-width: 120rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding: 0 5rem;
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .ss-text-wrapper {
+    display:flex;
+    justify-content:center;
+  }
+
+  .ss-content {
+    text-align:center;
+    width:100%;
+  }
+
+  .button-wrapper-text-block {
+
+  }</style><div style="background-color:{{ section.settings.color_background }};">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="ss-text-wrapper">
+      <div class="ss-content">
+        {%- for block in section.blocks %}
+                <style>
+                  .countdown-banner-richtext-{{ section.id }}-{{ block.id }} {
+                    font-size: {{ block.settings.font_size_mobile }}px;
+                  }
+                  @media screen and (min-width: 750px) {
+                    .countdown-banner-richtext-{{ section.id }}-{{ block.id }} {
+                      font-size: {{ block.settings.font_size }}px;
+                    }
+                  }
+                </style>
+                <div
+                  class="countdown-banner-richtext-{{ section.id }}-{{ block.id }}"
+                  style="
+                    color: {{ block.settings.color }};
+                    line-height:1.3;
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.text }}
+                </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Text block",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#f6f7f8" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Loved by <strong>120.000+</strong> others</p>" },
+        { "type": "color", "id": "color", "label": "Text color", "default": "#121212" },
+        { "type": "range", "id": "font_size", "label": "Font size (desktop)", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 18 },
+        { "type": "range", "id": "font_size_mobile", "label": "Font size (mobile)", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 15 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Text block", "blocks": [{ "type": "text" }] }]
+}
+{% endschema %}

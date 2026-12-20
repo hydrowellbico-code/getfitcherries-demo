@@ -1,0 +1,136 @@
+{%- comment -%}
+  Classic customer account pages (login, register, account, order, addresses, activate, reset password) with Stiletto
+  classes. The live store uses Shopify's new customer accounts (hosted pages), so these pages were not captured.
+{%- endcomment -%}
+<div class="page section customer customer--{{ template.name }}" data-section-id="{{ section.id }}">
+  <div class="page__inner" style="--content-width: 600px;">
+  {%- case template.name -%}
+    {%- when 'login' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.login.title' | t }}</h1></header>
+      <div class="login__main" data-login-main>
+        {%- form 'customer_login', class: 'customer__form' -%}
+          {{ form.errors | default_errors }}
+          <label for="CustomerEmail" class="fs-body-75">{{ 'customer.login.email' | t }}</label>
+          <input type="email" name="customer[email]" id="CustomerEmail" class="input" autocomplete="email" required>
+          {%- if form.password_needed -%}
+            <label for="CustomerPassword" class="fs-body-75">{{ 'customer.login.password' | t }}</label>
+            <input type="password" name="customer[password]" id="CustomerPassword" class="input" required>
+          {%- endif -%}
+          <button type="submit" class="btn btn--primary btn--full">{{ 'customer.login.submit' | t }}</button>
+          <p class="fs-body-75 ta-c"><a href="#recover" data-recover-toggle>{{ 'customer.login.forgot_password' | t }}</a> &middot; <a href="{{ routes.account_register_url }}">{{ 'customer.register.title' | t }}</a></p>
+        {%- endform -%}
+      </div>
+      <div id="recover" class="login__recover">
+        <h2 class="ff-heading fs-heading-4-base ta-c">{{ 'customer.recover_password.title' | t }}</h2>
+        {%- form 'recover_customer_password', class: 'customer__form' -%}
+          {{ form.errors | default_errors }}
+          {%- if form.posted_successfully? -%}<p class="fs-body-75">{{ 'customer.recover_password.success' | t }}</p>{%- endif -%}
+          <label for="RecoverEmail" class="fs-body-75">{{ 'customer.login.email' | t }}</label>
+          <input type="email" name="email" id="RecoverEmail" class="input" required>
+          <button type="submit" class="btn btn--secondary btn--full">{{ 'customer.recover_password.submit' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- when 'register' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.register.title' | t }}</h1></header>
+      {%- form 'create_customer', class: 'customer__form' -%}
+        {{ form.errors | default_errors }}
+        <label for="FirstName" class="fs-body-75">{{ 'customer.register.first_name' | t }}</label>
+        <input type="text" name="customer[first_name]" id="FirstName" class="input" autocomplete="given-name">
+        <label for="LastName" class="fs-body-75">{{ 'customer.register.last_name' | t }}</label>
+        <input type="text" name="customer[last_name]" id="LastName" class="input" autocomplete="family-name">
+        <label for="RegisterEmail" class="fs-body-75">{{ 'customer.login.email' | t }}</label>
+        <input type="email" name="customer[email]" id="RegisterEmail" class="input" autocomplete="email" required>
+        <label for="RegisterPassword" class="fs-body-75">{{ 'customer.login.password' | t }}</label>
+        <input type="password" name="customer[password]" id="RegisterPassword" class="input" required>
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.register.submit' | t }}</button>
+      {%- endform -%}
+    {%- when 'account' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.account.title' | t }}</h1>
+        <p class="ta-c fs-body-75"><a href="{{ routes.account_logout_url }}">{{ 'customer.account.log_out' | t }}</a> &middot; <a href="{{ routes.account_addresses_url }}">{{ 'customer.account.addresses' | t }} ({{ customer.addresses_count }})</a></p></header>
+      <h2 class="ff-heading fs-heading-5-base">{{ 'customer.account.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="customer__table fs-body-75">
+            <thead><tr><th>{{ 'customer.orders.order' | t }}</th><th>{{ 'customer.orders.date' | t }}</th><th>{{ 'customer.orders.fulfillment' | t }}</th><th>{{ 'customer.orders.total' | t }}</th></tr></thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | time_tag: format: 'date' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate, item_label: 'orders' %}{%- endif -%}
+        {%- else -%}
+          <p class="fs-body-100">{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- when 'order' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.order.title' | t: name: order.name }}</h1>
+        <p class="ta-c fs-body-75">{{ order.created_at | time_tag: format: 'date_at_time' }} &middot; <a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a></p></header>
+      <table class="customer__table fs-body-75">
+        <thead><tr><th>{{ 'customer.order.product' | t }}</th><th>{{ 'customer.order.quantity' | t }}</th><th>{{ 'customer.order.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for line_item in order.line_items -%}
+            <tr><td>{{ line_item.title | link_to: line_item.product.url }}</td><td>{{ line_item.quantity }}</td><td>{{ line_item.final_line_price | money }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">{{ 'customer.order.subtotal' | t }}</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+          {%- for shipping_method in order.shipping_methods -%}<tr><td colspan="2">{{ shipping_method.title }}</td><td>{{ shipping_method.price | money }}</td></tr>{%- endfor -%}
+          <tr><td colspan="2"><strong>{{ 'customer.order.total' | t }}</strong></td><td><strong>{{ order.total_price | money_with_currency }}</strong></td></tr>
+        </tfoot>
+      </table>
+      <div class="customer__addresses fs-body-75">
+        <h2 class="ff-heading fs-heading-5-base">{{ 'customer.order.shipping_address' | t }}</h2>
+        {{ order.shipping_address | format_address }}
+      </div>
+    {%- when 'addresses' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.addresses.title' | t }}</h1>
+        <p class="ta-c fs-body-75"><a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a></p></header>
+      {%- for address in customer.addresses -%}
+        <div class="customer__address fs-body-75">
+          {{ address | format_address }}
+          {%- form 'customer_address', address -%}
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="btn btn--text-link fs-body-50">{{ 'customer.addresses.delete' | t }}</button>
+          {%- endform -%}
+        </div>
+      {%- endfor -%}
+      <h2 class="ff-heading fs-heading-5-base">{{ 'customer.addresses.add_new' | t }}</h2>
+      {%- form 'customer_address', customer.new_address, class: 'customer__form' -%}
+        {{ form.errors | default_errors }}
+        <input type="text" name="address[first_name]" class="input" placeholder="{{ 'customer.register.first_name' | t }}" autocomplete="given-name">
+        <input type="text" name="address[last_name]" class="input" placeholder="{{ 'customer.register.last_name' | t }}" autocomplete="family-name">
+        <input type="text" name="address[address1]" class="input" placeholder="{{ 'customer.addresses.address1' | t }}" autocomplete="address-line1">
+        <input type="text" name="address[city]" class="input" placeholder="{{ 'customer.addresses.city' | t }}" autocomplete="address-level2">
+        <input type="text" name="address[zip]" class="input" placeholder="{{ 'customer.addresses.zip' | t }}" autocomplete="postal-code">
+        <select name="address[country]" class="input">{{ all_country_option_tags }}</select>
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.addresses.add' | t }}</button>
+      {%- endform -%}
+    {%- when 'activate_account' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.activate_account.title' | t }}</h1></header>
+      {%- form 'activate_customer_password', class: 'customer__form' -%}
+        {{ form.errors | default_errors }}
+        <input type="password" name="customer[password]" class="input" placeholder="{{ 'customer.login.password' | t }}" required>
+        <input type="password" name="customer[password_confirmation]" class="input" placeholder="{{ 'customer.activate_account.password_confirm' | t }}" required>
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.activate_account.submit' | t }}</button>
+      {%- endform -%}
+    {%- when 'reset_password' -%}
+      <header class="page__header"><h1 class="page__heading ff-heading fs-heading-2-base ta-c">{{ 'customer.reset_password.title' | t }}</h1></header>
+      {%- form 'reset_customer_password', class: 'customer__form' -%}
+        {{ form.errors | default_errors }}
+        <input type="password" name="customer[password]" class="input" placeholder="{{ 'customer.login.password' | t }}" required>
+        <input type="password" name="customer[password_confirmation]" class="input" placeholder="{{ 'customer.activate_account.password_confirm' | t }}" required>
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.reset_password.submit' | t }}</button>
+      {%- endform -%}
+  {%- endcase -%}
+  </div>
+</div>
+<style>
+  #shopify-section-{{ section.id }} .customer__form { display: grid; gap: 12px; margin: 0 auto 32px; max-width: 480px; }
+  #shopify-section-{{ section.id }} .customer__table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+  #shopify-section-{{ section.id }} .customer__table th, #shopify-section-{{ section.id }} .customer__table td { padding: 10px 8px; border-bottom: 1px solid var(--color-border); text-align: left; }
+</style>
+
+{% schema %}
+{ "name": "Customer account", "settings": [] }
+{% endschema %}

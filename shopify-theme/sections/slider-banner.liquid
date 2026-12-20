@@ -1,0 +1,238 @@
+{{ 'slider-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'slider-banner.js' | asset_url }}" defer></script>
+{%- if section.blocks.size > 0 -%}
+<div
+    class="slider-banner"
+    id="slider-banner-{{ section.id }}"
+    data-slider-banner
+    data-count="{{ section.blocks.size }}"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.speed }}"
+    style="
+      --slider-banner-ratio-d: {{ section.settings.ratio_desktop }};
+      --slider-banner-ratio-m: {{ section.settings.ratio_mobile }};
+      --slider-banner-max-h: {{ section.settings.max_height }}px;
+      --slider-banner-dot: {{ section.settings.color_dot }};
+      --slider-banner-dot-active: {{ section.settings.color_dot_active }};
+    "
+  >
+    <div class="slider-banner__viewport" data-slider-banner-viewport>
+      <div class="slider-banner__track">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign flex = 'flex-start'
+            if b.align == 'center'
+              assign flex = 'center'
+            elsif b.align == 'right'
+              assign flex = 'flex-end'
+            endif
+            assign flex_m = 'flex-start'
+            if b.align_mobile == 'center'
+              assign flex_m = 'center'
+            elsif b.align_mobile == 'right'
+              assign flex_m = 'flex-end'
+            endif
+          -%}
+          <div
+            class="slider-banner__slide slider-banner__slide--{{ block.type }}"
+            data-slider-banner-slide
+            data-index="{{ forloop.index0 }}"
+            data-block-id="{{ block.id }}"
+            data-duration="{{ b.duration }}"
+            style="
+              --slider-banner-overlay: {{ b.overlay_opacity | divided_by: 100.0 }};
+              --slider-banner-text: {{ b.color_text }};
+              --slider-banner-cta-bg: {{ b.color_cta_background }};
+              --slider-banner-cta-text: {{ b.color_cta_text }};
+              --slider-banner-pos-x: {{ b.position_x }}%;
+              --slider-banner-pos-y: {{ b.position_y }}%;
+              --slider-banner-pos-x-m: {{ b.position_x_mobile }}%;
+              --slider-banner-pos-y-m: {{ b.position_y_mobile }}%;
+              --slider-banner-content-w: {{ b.content_width }}px;
+              --slider-banner-content-w-m: {{ b.content_width_mobile }}px;
+              --slider-banner-align: {{ b.align }};
+              --slider-banner-align-m: {{ b.align_mobile }};
+              --slider-banner-flex: {{ flex }};
+              --slider-banner-flex-m: {{ flex_m }};
+            "
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.type == 'video_slide' -%}
+              {%- liquid
+                assign video_d = b.video
+                assign video_m = b.video_mobile | default: b.video
+                assign src_d = ''
+                assign src_m = ''
+                for source in video_d.sources
+                  if source.format == 'mp4' and source.height <= 1080
+                    assign src_d = source.url
+                  endif
+                endfor
+                for source in video_m.sources
+                  if source.format == 'mp4' and source.height <= 1080
+                    assign src_m = source.url
+                  endif
+                endfor
+                assign poster = b.poster | default: video_d.preview_image
+              -%}
+              <video
+    class="slider-banner__media slider-banner__video"
+    data-slider-banner-video
+    data-src-desktop="{{ src_d }}"
+    data-src-mobile="{{ src_m }}"
+    {% if poster %}
+      poster="{{ poster | image_url: width: 1600 }}"
+    {% endif %}
+    muted
+    playsinline
+    preload="none"
+    disablepictureinpicture
+    aria-hidden="true"
+    tabindex="-1"
+  ></video>
+            {%- else -%}
+              {%- assign image_m = b.image_mobile | default: b.image -%}
+              <picture class="slider-banner__media">
+    {%- if image_m != blank %}
+    <source
+      media="(max-width: 768px)"
+      srcset="
+        {{ image_m | image_url: width: 400 }} 400w,
+        {{ image_m | image_url: width: 800 }} 800w,
+        {{ image_m | image_url: width: 1200 }} 1200w
+      "
+      sizes="100vw"
+    >
+    {%- endif %}
+    {%- if b.image != blank %}
+    <img
+      class="slider-banner__image"
+      src="{{ b.image | image_url: width: 1600 }}"
+      srcset="
+        {{ b.image | image_url: width: 800 }} 800w,
+        {{ b.image | image_url: width: 1200 }} 1200w,
+        {{ b.image | image_url: width: 1600 }} 1600w,
+        {{ b.image | image_url: width: 2000 }} 2000w
+      "
+      sizes="100vw"
+      width="{{ b.image.width }}"
+      height="{{ b.image.height }}"
+      alt="{{ b.image.alt | escape }}"
+      {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+
+    >
+    {%- endif %}
+  </picture>
+            {%- endif -%}
+            <div class="slider-banner__overlay" aria-hidden="true"></div><div class="slider-banner__content-area">
+                <div class="slider-banner__content"><div class="slider-banner__text-group">
+                  {%- if b.heading != blank -%}
+                    <div class="slider-banner__heading" role="heading" aria-level="2">
+                      {%- assign lines = b.heading | newline_to_br | split: '<br />' -%}
+                      {%- for line in lines %}
+                          <div class="slider-banner__line">{{ line | strip }}</div>
+                      {%- endfor %}
+                        </div>
+                  {%- endif -%}
+                  {%- if b.subheading != blank -%}
+                    <div class="slider-banner__subheading">
+                      {%- assign lines = b.subheading | newline_to_br | split: '<br />' -%}
+                      {%- for line in lines -%}<div class="slider-banner__line">{{ line | strip }}</div>{%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+                {%- if b.cta_label != blank -%}
+                  <a class="slider-banner__cta" href="{{ b.cta_link }}">{{ b.cta_label }}</a>
+                {%- endif -%}
+                </div>
+              </div></div>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <div class="slider-banner__dots">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="slider-banner__dot{% if forloop.first %} is-active{% endif %}"
+            data-slider-banner-dot="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif %}
+
+{% schema %}
+{
+  "name": "Slider banner",
+  "tag": "section",
+  "class": "slider-banner-section",
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "Transition speed", "min": 200, "max": 1500, "step": 50, "unit": "ms", "default": 500 },
+    { "type": "range", "id": "ratio_desktop", "label": "Desktop height (% of width)", "min": 20, "max": 100, "step": 1, "default": 42 },
+    { "type": "range", "id": "ratio_mobile", "label": "Mobile height (% of width)", "min": 50, "max": 200, "step": 2, "default": 114 },
+    { "type": "range", "id": "max_height", "label": "Desktop max height", "min": 300, "max": 1000, "step": 10, "unit": "px", "default": 600 },
+    { "type": "color", "id": "color_dot", "label": "Dots", "default": "#ffffff" },
+    { "type": "color", "id": "color_dot_active", "label": "Active dot", "default": "#f57790" }
+  ],
+  "blocks": [
+    {
+      "type": "video_slide",
+      "name": "Video slide",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video (desktop)" },
+        { "type": "video", "id": "video_mobile", "label": "Video (mobile)" },
+        { "type": "image_picker", "id": "poster", "label": "Poster (defaults to the video preview)" },
+        { "type": "range", "id": "duration", "label": "Slide duration", "min": 2, "max": 20, "step": 1, "unit": "s", "default": 5 },
+        { "type": "textarea", "id": "heading", "label": "Heading (one line per row, <em> allowed)", "default": "Slide heading" },
+        { "type": "textarea", "id": "subheading", "label": "Subheading" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the Collection" },
+        { "type": "url", "id": "cta_link", "label": "Button link", "default": "/collections/all" },
+        { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 30 },
+        { "type": "color", "id": "color_text", "label": "Text", "default": "#ffffff" },
+        { "type": "color", "id": "color_cta_background", "label": "Button background", "default": "#ffffff" },
+        { "type": "color", "id": "color_cta_text", "label": "Button text", "default": "#000000" },
+        { "type": "range", "id": "position_x", "label": "Content position X (desktop)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
+        { "type": "range", "id": "position_y", "label": "Content position Y (desktop)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 64 },
+        { "type": "range", "id": "position_x_mobile", "label": "Content position X (mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "position_y_mobile", "label": "Content position Y (mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 88 },
+        { "type": "range", "id": "content_width", "label": "Content width (desktop)", "min": 200, "max": 900, "step": 10, "unit": "px", "default": 510 },
+        { "type": "range", "id": "content_width_mobile", "label": "Content width (mobile)", "min": 150, "max": 400, "step": 5, "unit": "px", "default": 265 },
+        { "type": "select", "id": "align", "label": "Text alignment (desktop)", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" },
+        { "type": "select", "id": "align_mobile", "label": "Text alignment (mobile)", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" }
+      ]
+    },
+    {
+      "type": "image_slide",
+      "name": "Image slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)" },
+        { "type": "range", "id": "duration", "label": "Slide duration", "min": 2, "max": 20, "step": 1, "unit": "s", "default": 5 },
+        { "type": "textarea", "id": "heading", "label": "Heading (one line per row, <em> allowed)", "default": "Slide heading" },
+        { "type": "textarea", "id": "subheading", "label": "Subheading" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the Collection" },
+        { "type": "url", "id": "cta_link", "label": "Button link", "default": "/collections/all" },
+        { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 30 },
+        { "type": "color", "id": "color_text", "label": "Text", "default": "#ffffff" },
+        { "type": "color", "id": "color_cta_background", "label": "Button background", "default": "#ffffff" },
+        { "type": "color", "id": "color_cta_text", "label": "Button text", "default": "#000000" },
+        { "type": "range", "id": "position_x", "label": "Content position X (desktop)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 },
+        { "type": "range", "id": "position_y", "label": "Content position Y (desktop)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 64 },
+        { "type": "range", "id": "position_x_mobile", "label": "Content position X (mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "position_y_mobile", "label": "Content position Y (mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 88 },
+        { "type": "range", "id": "content_width", "label": "Content width (desktop)", "min": 200, "max": 900, "step": 10, "unit": "px", "default": 510 },
+        { "type": "range", "id": "content_width_mobile", "label": "Content width (mobile)", "min": 150, "max": 400, "step": 5, "unit": "px", "default": 265 },
+        { "type": "select", "id": "align", "label": "Text alignment (desktop)", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" },
+        { "type": "select", "id": "align_mobile", "label": "Text alignment (mobile)", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "center" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Slider banner", "blocks": [{ "type": "image_slide" }, { "type": "image_slide" }] }]
+}
+{% endschema %}

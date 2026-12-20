@@ -1,0 +1,72 @@
+{%- liquid
+  assign banner_image = section.settings.image | default: collection.image
+  assign mobile_image = section.settings.image_mobile | default: banner_image
+-%}
+<header
+  class="
+    section
+    section--full-width
+    collection-banner
+    collection-banner--image-aspect-{{ section.settings.aspect_ratio }}
+    collection-banner--text-{{ section.settings.text_position }}
+    collection-banner--text-mobile-{{ section.settings.text_position_mobile }}
+{% if banner_image %}collection--has-image{% endif %}
+      section--vertical-padding-none
+      animation
+      animation--collection-banner
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="collection-banner"
+  data-handle="{{ collection.handle }}"
+  style="
+    --custom-height: 100vh;
+    --custom-height-mobile: 100vh;
+    --text-horizontal-position: flex-end;
+    --text-vertical-position: flex-end;
+    --text-horizontal-position-mobile: flex-end;
+    --text-vertical-position-mobile: flex-end;
+    --color-text: {{ section.settings.color_text }};
+      --color-text-link: {{ section.settings.color_text }};
+    --overlay-background: #000000;
+    --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  "
+>
+  <div class="collection-banner__inner">
+    {%- if banner_image -%}
+      <div class="collection-banner__image-container">
+        {% render 'image', image: banner_image, wrapper_class: 'collection-banner__image', animate: true, style: '--focal-alignment: center;', sizes: '100vw', priority: true, alt: '' %}
+      </div>
+    {%- endif %}
+      <div class="collection-banner__overlay"></div><div class="collection-banner__text-container-wrapper">
+      <div class="collection-banner__text-container">
+        <div class="collection-banner__text-container-inner section-blocks animation--section-blocks">
+          <h1 class="collection-banner__text-container-heading ff-heading fs-heading-2-base fs-heading-1-base-ns section-blocks__heading">
+            {{ collection.title }}
+          </h1>
+          {%- if section.settings.show_description and collection.description != blank -%}
+            <div class="collection-banner__text-container-description fs-body-100 section-blocks__text rte">{{ collection.description }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "class": "collection-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (defaults to the collection image)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "select", "id": "aspect_ratio", "label": "Image height", "options": [{ "value": "original", "label": "Original" }, { "value": "custom", "label": "Custom" }], "default": "original" },
+    { "type": "select", "id": "text_position", "label": "Text position", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "right" },
+    { "type": "select", "id": "text_position_mobile", "label": "Text position (mobile)", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "right" },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#ffffff" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0 }
+  ],
+  "enabled_on": { "templates": ["collection"] },
+  "presets": [{ "name": "Collection banner" }]
+}
+{% endschema %}

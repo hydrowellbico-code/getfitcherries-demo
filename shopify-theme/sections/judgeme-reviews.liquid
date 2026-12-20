@@ -1,0 +1,92 @@
+{%- comment -%} Judge.me review widget (static rebuild, no app) as a theme section: product page, reviews page, swimwear. {%- endcomment -%}
+{%- assign gfc_jdgm_key = product.handle | remove_first: 'gfc-' -%}
+{%- if template.name == 'product' and product and section.blocks.size == 0 and section.settings.layout == 'apps' -%}
+<div
+  class="
+    apps
+    section
+    section--divider-none
+    section--vertical-padding-{{ section.settings.padding }}
+      animation
+      animation--apps
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="apps"
+>
+  <div class="section-introduction animation--section-introduction"></div><div class="animation--item">
+      <div class="shopify-block shopify-app-block" data-gfc-reviews="{{ gfc_jdgm_key }}">
+        <div style='clear:both'></div>
+        <script>(function () {
+          var d = (window.__GFC_PDP || {})[{{ gfc_jdgm_key | json }}];
+          var slot = document.currentScript.parentNode;
+          if (d && d.reviews) slot.insertAdjacentHTML('beforeend', d.reviews);
+        })();</script>
+      </div>
+    </div></div>
+{%- elsif section.settings.layout == 'apps' -%}
+<div
+  class="
+    apps
+    section
+    section--divider-none
+    section--vertical-padding-{{ section.settings.padding }}
+      animation
+      animation--apps
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="apps"
+>
+  <div class="section-introduction animation--section-introduction"></div><div class="animation--item">
+      <div class="shopify-block shopify-app-block">
+        {% render 'judgeme-review-widget', section: section, product: product, title: section.settings.title, per_page: section.settings.per_page %}
+      </div>
+    </div></div>
+{%- else -%}
+<div class="section">
+    <div class="collection_reviews_outer">
+        <!-- Start of Judge.me code -->
+        {%- if section.blocks.size == 0 and product == blank -%}
+        {% render 'judgeme-review-widget-empty', section: section %}
+        {%- else -%}
+        {% render 'judgeme-review-widget', section: section, product: product, title: section.settings.title, per_page: section.settings.per_page %}
+        {%- endif -%}
+        <!-- End of Judge.me code -->
+    </div>
+</div>
+{%- if template.name == 'product' and product and section.blocks.size == 0 %}<div hidden data-gfc-recs-slot></div>{% endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Wrapper", "options": [{ "value": "apps", "label": "Apps section" }, { "value": "plain", "label": "Plain section" }], "default": "apps" },
+    { "type": "select", "id": "padding", "label": "Vertical padding", "options": [{ "value": "top-bottom", "label": "Top and bottom" }, { "value": "bottom-only", "label": "Bottom only" }, { "value": "top-only", "label": "Top only" }, { "value": "none", "label": "None" }], "default": "bottom-only" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Customer Reviews" },
+    { "type": "text", "id": "average", "label": "Average rating shown (empty = computed from the reviews)" },
+    { "type": "number", "id": "count", "label": "Number of reviews shown (empty = number of review blocks)" },
+    { "type": "range", "id": "per_page", "label": "Reviews per page", "min": 3, "max": 20, "step": 1, "default": 5 },
+    { "type": "checkbox", "id": "show_product", "label": "Show the product of each review", "default": false },
+    { "type": "paragraph", "content": "Without review blocks, the product's Judge.me widget metafield (judgeme.widget) is shown." }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "body", "label": "Review", "default": "<p>Review text</p>" },
+        { "type": "text", "id": "author", "label": "Reviewer", "default": "Anonymous" },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true },
+        { "type": "text", "id": "date", "label": "Date (MM/DD/YYYY)" },
+        { "type": "image_picker", "id": "image", "label": "Picture" },
+        { "type": "text", "id": "badge", "label": "Transparency badge", "default": "Review collected via store invitation" },
+        { "type": "text", "id": "product_title", "label": "Product title" },
+        { "type": "text", "id": "product_url", "label": "Product link (relative URL)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

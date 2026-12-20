@@ -1,0 +1,68 @@
+  <div
+    class="
+      list-collections
+      list-collections--mobile-per-view-{{ section.settings.columns_mobile }}
+      list-collections--per-view-{{ section.settings.columns }}
+      list-collections--item-label-style-overlay
+      page
+        animation
+        animation--list-collections
+    "
+    data-section-id="{{ section.id }}"
+    data-section-type="list-collections"
+    data-collection-columns="{{ section.settings.columns }}"
+    data-mobile-collection-columns="{{ section.settings.columns_mobile }}"
+  >
+    <div class="list-collections__inner page__inner">
+      <header class="list-collections__header page__header">
+        <h1 class="list-collections__heading ff-heading fs-heading-1-base ta-c">{{ section.settings.heading }}</h1>
+      </header>
+      <div class="list-collections__grid">
+        {%- for collection in collections -%}
+          {%- assign collection_image = collection.image | default: collection.products.first.featured_image -%}
+<div
+  class="
+    collection-item
+    collection-item--label-overlay
+    collection-item--label-background-gradient
+    animation--item
+  "
+  style="
+    --overlay-text-color: #fff;
+    --label-background: #000000;
+    --label-gradient-start: rgba(0, 0, 0, 0.4);
+    --label-gradient-mid: rgba(0, 0, 0, 0.2);
+    --label-gradient-end: rgba(0, 0, 0, 0);
+  "
+><a
+    href="{{ collection.url }}" aria-label="{{ collection.title | escape }}"
+    class="collection-item__image-wrapper hover"
+  >
+    {%- if collection_image -%}
+      {%- capture item_sizes -%}(min-width: 720px) calc(calc(100vw - calc(2 * clamp(18px, 3.3vw, 3.3vw))) / 3),
+  calc(calc(100vw - calc(2 * clamp(18px, 3.3vw, 3.3vw))) / 2){%- endcapture -%}
+      {% render 'image', image: collection_image, wrapper_class: 'collection-item__image', aspect_ratio: 'square', min_width: 150, alt: '', sizes: item_sizes %}
+    {%- else -%}
+      <div class="image collection-item__image aspect-ratio--square">{{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+    {%- endif %}
+  <div class="collection-item__label">
+    <h4 class="collection-item__title fs-body-100 ff-heading"><span>{{ collection.title }}
+</span>
+        <span class="collection-item__icon">{% render 'icon', icon: 'arrow-short' %}</span></h4>
+  </div>
+</a></div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Collections" },
+    { "type": "range", "id": "columns", "label": "Columns", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns (mobile)", "min": 1, "max": 3, "step": 1, "default": 2 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+{%- assign collection_items = section.settings.collection.products -%}
+{%- assign current_product_id = product.id -%}
+<div
+  class="
+    featured-collection-grid
+    featured-collection-grid--rows-
+    featured-collection-grid--per-view-{{ section.settings.per_view }}
+    section
+    section--includes-product-items
+    section--divider-none
+    section--vertical-padding-top-bottom
+      animation
+      animation--featured-collection-grid
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="featured-collection-grid"
+  data-layout-type="grid"
+  data-products-per-view="{{ section.settings.per_view }}"
+  data-mobile-products-per-view="{{ section.settings.mobile_per_view }}"
+>
+  <div class="featured-collection-grid__inner">
+    <div class="section-introduction animation--section-introduction">
+      {%- if section.settings.heading != blank -%}<h2 class="featured-collection-grid__heading ff-heading fs-heading-3-base section-introduction__heading">
+          {{ section.settings.heading }}
+        </h2>{%- endif %}
+      {%- if section.settings.button_label != blank %}
+  <div class="button-block__button button-block__button--justify- button-block__button--justify-mobile- featured-collection-grid__button section-introduction__button" ><a
+        href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}"
+      class="
+        btn
+        btn--callout"
+    >
+      <span>{{ section.settings.button_label }}</span>
+    </a>
+  </div>
+      {%- endif %}
+</div>
+    <div
+      class="
+        featured-collection-grid__content
+        carousel
+        carousel--mobile-per-view-{{ section.settings.mobile_per_view }}
+        carousel--per-view-{{ section.settings.per_view }}
+        swiper
+      "
+    >
+      <div class="featured-collection-grid__products carousel__wrapper swiper-wrapper">
+        {%- for product in collection_items limit: section.settings.products_to_show -%}
+          {%- unless product.id == current_product_id and section.settings.exclude_current -%}
+            <div class="featured-collection-grid__product carousel_slide swiper-slide">
+              {% render 'product-item', product: product %}
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured collection grid",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured collection" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View All" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 20, "step": 1, "default": 5 },
+    { "type": "range", "id": "per_view", "label": "Products per row", "min": 2, "max": 5, "step": 1, "default": 5 },
+    { "type": "range", "id": "mobile_per_view", "label": "Products per row (mobile)", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "checkbox", "id": "exclude_current", "label": "Hide the current product", "default": false }
+  ],
+  "presets": [{ "name": "Featured collection grid" }]
+}
+{% endschema %}

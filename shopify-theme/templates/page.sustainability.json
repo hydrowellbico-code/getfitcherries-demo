@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "rich-text-1": {
+      "type": "rich-text",
+      "settings": {
+        "color_background": "#f6f7f8",
+        "content_width": 650,
+        "alignment": "center",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading_0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Thoughtfully made",
+            "size": "2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sustainability is at the core of everything we do. From eco-friendly materials and ethical manufacturing to recyclable packaging, we are dedicated to reducing our environmental impact and promoting a greener future. Join us in our journey towards sustainable fashion.</p>"
+          }
+        },
+        "spacer_2": {
+          "type": "spacer",
+          "settings": {
+            "height": 20
+          }
+        }
+      },
+      "block_order": [
+        "heading_0",
+        "text_1",
+        "spacer_2"
+      ]
+    },
+    "image-with-text-1": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/bozhin-karaivanov-zFHebUoG3lg-unsplash.jpg",
+        "image_position": "right",
+        "divider": "solid",
+        "padding": "top-only"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "High Standards for Raw Materials"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We ensure our raw materials meet the highest standards, free from toxic substances and harmful chemicals. Our commitment to quality guarantees that our products are safe, eco-friendly, and comfortable for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    },
+    "image-with-text-2": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/cherie-birkner-J6MJPuJiDPo-unsplash.jpg",
+        "image_position": "left",
+        "divider": "none",
+        "padding": "top-bottom"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Reducing CO2 for a Greener Future"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sustainability is at the heart of everything we do. We are dedicated to reducing our carbon footprint and promoting sustainable fashion. By choosing eco-friendly materials, implementing ethical manufacturing practices, and prioritizing waste reduction, we strive to create a positive impact on the environment. Join us in our journey towards a greener future, where style and sustainability go hand in hand</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    },
+    "image-with-text-3": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/jacek-dudzinski-xG_ZDXn0YG8-unsplash.jpg",
+        "image_position": "right",
+        "divider": "none",
+        "padding": "bottom-only"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sustainable Packaging Materials"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We prioritize the environment by using eco-friendly packaging. Our biodegradable polybags and recyclable cardboard mailer boxes are designed to reduce waste and lessen our environmental impact. We are committed to sustainable practices that protect our planet, one package at a time.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ]
+    },
+    "quote": {
+      "type": "quote",
+      "settings": {
+        "heading": "Thousands of 5-Star Reviews",
+        "star_color": "#7692ca",
+        "autoplay": true,
+        "autoplay_delay": 7
+      },
+      "blocks": {
+        "quote_0": {
+          "type": "quote",
+          "settings": {
+            "quote": "<p>\"The Earth is what we all have in common.\"</p>",
+            "author": "Wendell Berry"
+          }
+        },
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "<p>\"Sustainability is no longer about doing less harm. It’s about doing more good.\"</p>",
+            "author": "Jochen Zeitz"
+          }
+        }
+      },
+      "block_order": [
+        "quote_0",
+        "quote_1"
+      ]
+    }
+  },
+  "order": [
+    "rich-text-1",
+    "image-with-text-1",
+    "image-with-text-2",
+    "image-with-text-3",
+    "quote"
+  ]
+}

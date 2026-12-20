@@ -1,0 +1,51 @@
+{{ 'template-blog.css' | asset_url | stylesheet_tag }}
+{%- paginate blog.articles by section.settings.per_page -%}
+  <div
+    class="
+      blog
+      section
+        animation
+        animation--blog
+    "
+    data-page="{{ paginate.current_page }}"
+    data-section-id="{{ section.id }}"
+    data-section-type="blog"
+  >
+    <div class="blog__inner">
+      <header class="blog__header page__header animation--blog-header">
+        <h1 class="blog__heading ff-heading fs-heading-2-base fs-heading-1-base-ns ta-c">
+          {{ blog.title }}
+        </h1></header>
+      <ul class="blog__article-list">
+        {%- for article in blog.articles -%}
+          <li class="blog__article-item animation--item">
+            <a class="article-item" href="{{ article.url }}">
+              {%- if article.image -%}
+                {% render 'image', image: article.image, wrapper_class: 'article-item__image', aspect_ratio: 'landscape', sizes: '(min-width: 720px) 33vw, 100vw', alt: article.title %}
+              {%- endif -%}
+              <div class="article-item__content">
+                <div class="article-item__content-inner">
+                  <p class="article-item__date fs-body-50 t-subdued">{{ article.published_at | time_tag: format: 'date' }}</p>
+                  <h2 class="article-item__title ff-heading fs-heading-5-base">{{ article.title }}</h2>
+                  <div class="article-item__excerpt fs-body-75">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</div>
+                </div>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="blog__pagination animation animation--blog-pagination">
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate, item_label: 'articles' %}{%- endif %}
+      </div>
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Articles per page", "min": 3, "max": 24, "step": 3, "default": 12 }
+  ]
+}
+{% endschema %}

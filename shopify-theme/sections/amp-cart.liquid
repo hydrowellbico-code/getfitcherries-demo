@@ -1,0 +1,217 @@
+{%- comment -%}
+  Cart drawer with the look of the live store's "AMP Upsells & rewards" cart (static rebuild, no app):
+  header + count, rewards progress (tiers = blocks), line items with quantity selector / remove, "Buy more & save!"
+  upsell, footer (shipping, savings, subtotal, checkout, payment icons, guarantee). assets/amp-cart.js opens it on the
+  header cart icon and after every /cart/add, and re-renders it through the Section Rendering API.
+{%- endcomment -%}
+{%- liquid
+  assign total = cart.total_price
+  assign tiers = section.blocks | where: 'type', 'tier'
+  assign tier_count = tiers.size
+  assign segment = 100.0
+  if tier_count > 0
+    assign segment = 100.0 | divided_by: tier_count
+  endif
+  assign progress = 0.0
+  assign previous = 0
+  assign next_tier = nil
+  assign last_unlocked = nil
+  for tier in tiers
+    assign threshold = tier.settings.threshold | times: 1
+    if total >= threshold
+      assign progress = progress | plus: segment
+      assign last_unlocked = tier
+    elsif next_tier == nil
+      assign next_tier = tier
+      assign span = threshold | minus: previous
+      if span > 0
+        assign done = total | minus: previous | times: 1.0 | divided_by: span
+        if done < 0
+          assign done = 0
+        endif
+        assign part = done | times: segment
+        assign progress = progress | plus: part
+      endif
+    endif
+    assign previous = threshold
+  endfor
+  assign savings = 0
+  for item in cart.items
+    if item.variant.compare_at_price > item.original_price
+      assign line_saving = item.variant.compare_at_price | minus: item.original_price | times: item.quantity
+      assign savings = savings | plus: line_saving
+    endif
+  endfor
+  assign savings = savings | plus: cart.total_discount
+  assign color_accent = section.settings.color_accent | color_to_rgb
+-%}
+<div
+  id="amp-theme-extension"
+  data-amp-cart
+  data-section-id="{{ section.id }}"
+  data-item-count="{{ cart.item_count }}"
+><style>
+          .cart-notification {
+            display: none !important;
+          }
+        </style><div class="amp-cart" data-amp-cart-root><div class="amp-cart-drawer"><div class="amp-cart-drawer__overlay" data-amp-cart-close></div><div class="amp-cart-drawer__inner" role="dialog" aria-modal="true" aria-labelledby="amp-cart-title" tabindex="-1"><div class="amp-cart-drawer--scrollable"><header class="amp-cart__header amp-cart__header--slim" style="background: {{ section.settings.color_background | color_to_rgb }};"><div class="amp-cart__header-content"><span id="amp-cart-title" class="amp-cart__header-title" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.heading }}</span><span class="amp-cart__header-cart-count" style="color: {{ section.settings.color_text_subdued | color_to_rgb }};">{{ cart.item_count }}</span></div><button type="button" class="amp-cart__header-close-button" aria-label="Close cart" data-amp-cart-close>{% render 'amp-cart-svg', icon: 'close' %}</button></header>
+{%- if tier_count > 0 -%}
+<div class="amp-cart__rewards" style="background: {{ section.settings.color_band | color_to_rgb }};">
+  {%- if next_tier -%}
+    {%- assign remaining_cents = next_tier.settings.threshold | minus: total -%}
+    {%- capture remaining -%}{% render 'amp-money', cents: remaining_cents, cart: cart %}{%- endcapture -%}
+    <div class="amp-cart__rewards-current-reward" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.locked_text | replace: '[amount]', remaining | replace: '[reward]', next_tier.settings.title }}</div>
+  {%- endif -%}
+  <div class="amp-cart__rewards-progress-bar"><div class="amp-cart__rewards-progress-bar-indicator" style="background: {{ color_accent }}; width: {{ progress | round: 4 }}%;"></div><div class="amp-cart__rewards-progress-bar-tiers">
+    {%- for tier in tiers -%}
+      {%- assign threshold = tier.settings.threshold | times: 1 -%}
+      <div class="amp-cart__rewards-progress-bar-tier" {{ tier.shopify_attributes }}><div class="amp-cart__rewards-progress-bar-line"></div><div class="amp-cart__rewards-progress-bar-tier-marker">
+        {%- if total >= threshold -%}
+          <div class="amp-cart__rewards-progress-bar-tier-icon amp-cart__rewards-progress-bar-tier-icon--fulfilled" style="border-color: {{ color_accent }};">{% render 'amp-cart-svg', icon: 'tier-fulfilled' %}</div><div class="amp-cart__rewards-progress-bar-tier-check" style="background: {{ color_accent }};">{% render 'amp-cart-svg', icon: 'tier-check' %}</div>
+        {%- else -%}
+          <div class="amp-cart__rewards-progress-bar-tier-icon amp-cart__rewards-progress-bar-tier-icon--unfulfilled" style="border-color: rgba(0, 0, 0, 0.1);">{% render 'amp-cart-svg', icon: 'tier-unfulfilled' %}</div>
+        {%- endif -%}
+        <div class="amp-cart__rewards-progress-bar-tier-labels"><div class="amp-cart__rewards-progress-bar-tier-trigger-label" style="color: {{ section.settings.color_text | color_to_rgb }};">{% render 'amp-money', cents: threshold, cart: cart %}</div><div class="amp-cart__rewards-progress-bar-tier-milestone-label" style="color: rgb(0, 0, 15);">{{ tier.settings.title }}</div></div></div></div>
+    {%- endfor -%}
+  </div></div>
+  {%- if last_unlocked -%}
+    <div class="amp-cart__rewards-applied-reward" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.unlocked_text | replace: '[reward]', last_unlocked.settings.title }}</div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+{%- if cart.item_count > 0 -%}
+<div class="amp-cart__cart-lines" style="background: {{ section.settings.color_background | color_to_rgb }};">
+  {%- for item in cart.items -%}
+    {%- liquid
+      assign original_line = item.original_line_price
+      if item.variant.compare_at_price > item.original_price
+        assign original_line = item.variant.compare_at_price | times: item.quantity
+      endif
+    -%}
+    <div class="amp-cart__cart-line" data-amp-line="{{ item.key }}" data-quantity="{{ item.quantity }}"><div class="amp-cart__cart-line-container">
+      {%- if item.image -%}<img src="{{ item.image | image_url }}" class="amp-cart__cart-line-image" alt="product">{%- endif -%}
+      <div class="amp-cart__cart-line-details"><div class="amp-cart__cart-line-details-top"><div><span class="amp-cart__cart-line-title" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ item.product.title }}</span>
+        {%- unless item.product.has_only_default_variant -%}
+          <div class="amp-cart__cart-line-variant-details">
+            {%- for option in item.options_with_values -%}
+              <div class="amp-cart__cart-line-variant-details-item"><div class="amp-cart__cart-line-variant-details-item-key" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ option.name }}<span>:</span></div><div class="amp-cart__cart-line-variant-details-item-value" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ option.value }}</div></div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+        {%- for property in item.properties -%}
+          {%- assign first_char = property.first | slice: 0 -%}
+          {%- if property.last != blank and first_char != '_' -%}
+            <div class="amp-cart__cart-line-variant-details"><div class="amp-cart__cart-line-variant-details-item"><div class="amp-cart__cart-line-variant-details-item-key" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ property.first }}<span>:</span></div><div class="amp-cart__cart-line-variant-details-item-value" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ property.last }}</div></div></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div><div class="amp-cart__cart-line-remove" role="button" tabindex="0" aria-label="Remove" data-amp-remove>{% render 'amp-cart-svg', icon: 'line-remove' %}</div></div><div class="amp-cart__cart-line-details-bottom"><div class="amp-cart__line-quantity-selector"><button class="amp-button amp-cart__line-quantity-selector-less false" aria-label="Decrease Quantity" data-amp-minus>{% render 'amp-cart-svg', icon: 'minus' %}</button><input type="text" inputmode="numeric" class="amp-cart__line-quantity-selector-input" value="{{ item.quantity }}" style="color: {{ section.settings.color_text | color_to_rgb }};" data-amp-qty><button class="amp-button amp-cart__line-quantity-selector-more false" aria-label="Increase Quantity" data-amp-plus>{% render 'amp-cart-svg', icon: 'plus' %}</button></div><div class="amp-cart__cart-line-price" style="">
+        {%- if original_line > item.final_line_price -%}
+          <div class="amp-cart__cart-line-price--original" style="color: {{ section.settings.color_text | color_to_rgb }};">{% render 'amp-money', cents: original_line, cart: cart %}</div>
+        {%- endif -%}
+        <div class="amp-cart__cart-line-price--discounted" style="color: {{ section.settings.color_text | color_to_rgb }};">{% render 'amp-money', cents: item.final_line_price, cart: cart %}</div></div></div></div></div></div>
+  {%- endfor -%}
+</div>
+{%- if section.settings.show_upsells -%}
+  {%- capture upsell_items -%}
+    {%- assign upsell_count = 0 -%}
+    {%- for product in section.settings.upsell_products -%}
+      {%- liquid
+        assign in_cart = false
+        for item in cart.items
+          if item.product_id == product.id
+            assign in_cart = true
+          endif
+        endfor
+        assign variant = product.selected_or_first_available_variant
+      -%}
+      {%- if in_cart == false and product.available -%}
+        {%- assign upsell_count = upsell_count | plus: 1 -%}
+        <div class="amp-cart__upsell-item-container" style="background: {{ section.settings.color_band | color_to_rgb }};"><div class="amp-cart__upsell-item"><img src="{{ product.featured_image | image_url }}" class="amp-cart__upsell-item-image" alt="product"><div class="amp-cart__upsell-item-details"><div class="amp-cart__upsell-item-title" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ product.title }}</div><div class="amp-cart__upsell-item-star-ratings"></div><div class="amp-cart__upsell-item-prices">
+          {%- if variant.compare_at_price > variant.price -%}
+            <div class="amp-cart__upsell-item-compare-at-price" style="color: {{ section.settings.color_text | color_to_rgb }};">{% render 'amp-money', cents: variant.compare_at_price, cart: cart %}</div>
+          {%- endif -%}
+          <div class="amp-cart__upsell-item-price" style="color: {{ section.settings.color_text | color_to_rgb }};">{% render 'amp-money', cents: variant.price, cart: cart %}</div>
+          {%- if variant.compare_at_price > variant.price -%}
+            {%- assign off = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round -%}
+            <span class="amp-cart__upsell-item-discount" style="color: {{ section.settings.color_text | color_to_rgb }}; background: {{ section.settings.color_band | color_to_rgb }};">{{ off }}% OFF</span>
+          {%- endif -%}
+        </div></div><button class="amp-button amp-cart__upsell-item-button  false" style="background: {{ section.settings.color_button | color_to_rgb }}; color: {{ section.settings.color_button_text | color_to_rgb }};" data-amp-upsell-add="{{ variant.id }}">{{ section.settings.upsell_button }}</button></div></div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if upsell_count > 0 -%}
+    <div class="amp-cart__upsell amp-cart__upsell--slider" style="background: {{ section.settings.color_background | color_to_rgb }};"><div class="amp-cart__upsell-header" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.upsell_heading }}</div><div class="amp-cart__upsell-items-container">{{ upsell_items }}</div></div>
+  {%- endif -%}
+{%- endif -%}
+<div class="amp-cart__footer" style="background: {{ section.settings.color_band | color_to_rgb }};"><div class="amp-cart__footer-row"><span class="amp-cart__footer-row--shipping-label" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.shipping_label }}</span><div class="amp-cart__footer-row--shipping-value">{{ section.settings.shipping_value }}</div></div>
+  {%- if savings > 0 -%}
+    <div class="amp-cart__footer-row-discounts-container amp-cart__footer-row-discounts-container--no-breakdown"><div class="amp-cart__footer-row-discounts"><div class="amp-cart__footer-row-discounts-header"><div class="amp-cart__footer-row-discounts-header-title" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.discounts_label }}</div>{% render 'amp-cart-svg', icon: 'discount-remove' %}</div></div><div class="amp-cart__footer-row--discount-total" style="color: {{ section.settings.color_text | color_to_rgb }};">-{% render 'amp-money', cents: savings, cart: cart %}</div></div>
+  {%- endif -%}
+  <div class="amp-cart__footer-row"><div class="amp-cart__footer-row--subtotal-label-container"><span class="amp-cart__footer-row--subtotal-label" style="color: {{ section.settings.color_text | color_to_rgb }};">{{ section.settings.subtotal_label }}</span></div><div class="amp-cart__footer-row--subtotal" style="color: {{ section.settings.color_text | color_to_rgb }};">{% render 'amp-money', cents: total, cart: cart %}</div></div><button class="amp-button amp-cart__footer-checkout-button false" style="background: {{ section.settings.color_button | color_to_rgb }}; color: {{ section.settings.color_button_text | color_to_rgb }};" data-amp-checkout>{{ section.settings.checkout_label }}</button><div class="amp-custom-container">
+    {%- if section.settings.payment_icons != blank -%}<img src="{{ section.settings.payment_icons | image_url }}" alt="icons" style="width:100%; margin-top: 20px">{%- endif -%}
+    <div class="cart_footer-guarantee">{% render 'amp-cart-svg', icon: 'guarantee' %} {{ section.settings.guarantee }}</div></div></div>
+{%- else -%}
+<div class="amp-cart__cart-lines" style="background: {{ section.settings.color_background | color_to_rgb }};"><div class="quick-cart__empty-state">
+            <h3 class="quick-cart__empty-state-heading ff-heading fs-heading fs-heading-4-base">
+              {{ section.settings.empty_heading }}
+            </h3>
+  <div class="button-block__button button-block__button--justify-center button-block__button--justify-mobile-center quick-cart__empty-state-promo-button" ><a
+        href="{{ section.settings.empty_link | default: routes.collections_url }}"
+      class="
+        btn
+        btn--secondary"
+    >
+      <span>{{ section.settings.empty_button }}</span>
+    </a>
+  </div>
+</div></div>
+{%- endif -%}
+</div></div></div></div></div>
+<script src="{{ 'amp-cart.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cart" },
+    { "type": "header", "content": "Rewards" },
+    { "type": "text", "id": "locked_text", "label": "Next reward text ([amount], [reward])", "default": "Spend [amount] more and receive [reward] off" },
+    { "type": "text", "id": "unlocked_text", "label": "Unlocked reward text ([reward])", "default": "[reward] applied!" },
+    { "type": "header", "content": "Upsell" },
+    { "type": "checkbox", "id": "show_upsells", "label": "Show upsell", "default": true },
+    { "type": "text", "id": "upsell_heading", "label": "Upsell heading", "default": "Buy more & save!" },
+    { "type": "product_list", "id": "upsell_products", "label": "Upsell products", "limit": 6 },
+    { "type": "text", "id": "upsell_button", "label": "Upsell button", "default": "ADD" },
+    { "type": "header", "content": "Footer" },
+    { "type": "text", "id": "shipping_label", "label": "Shipping label", "default": "Shipping" },
+    { "type": "text", "id": "shipping_value", "label": "Shipping value", "default": "Calculated at checkout" },
+    { "type": "text", "id": "discounts_label", "label": "Savings label", "default": "Applied discount codes" },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal" },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout" },
+    { "type": "image_picker", "id": "payment_icons", "label": "Payment icons image" },
+    { "type": "text", "id": "guarantee", "label": "Guarantee text", "default": "Easy Size Exchanges" },
+    { "type": "header", "content": "Empty cart" },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "Your cart is empty" },
+    { "type": "text", "id": "empty_button", "label": "Button label", "default": "Continue shopping" },
+    { "type": "url", "id": "empty_link", "label": "Button link", "default": "/collections" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "color_band", "label": "Rewards / footer background", "default": "#efefef" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#000000" },
+    { "type": "color", "id": "color_text_subdued", "label": "Cart count", "default": "#565656" },
+    { "type": "color", "id": "color_accent", "label": "Progress bar", "default": "#f4c6cf" },
+    { "type": "color", "id": "color_button", "label": "Buttons", "default": "#000000" },
+    { "type": "color", "id": "color_button_text", "label": "Button text", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Reward tier",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Reward", "default": "Free Shipping" },
+        { "type": "number", "id": "threshold", "label": "Cart total to reach (in cents)", "default": 2762 }
+      ]
+    }
+  ]
+}
+{% endschema %}

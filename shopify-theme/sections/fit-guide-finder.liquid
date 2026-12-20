@@ -1,0 +1,1206 @@
+<link href="{{ 'fit-guide.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+<script src="{{ 'fit-guide.js' | asset_url }}" defer></script><section
+
+  id="fit-guide-finder"
+
+  class="fit-guide fit-guide-section fit-guide-finder"
+
+  data-fit-guide-section="finder"
+
+><div class="fit-guide-container fit-guide-finder__inner"><h2 class="fit-guide-title fit-guide-finder__title">{{ section.settings.f_fit_guide_finder_title_1 }}</h2><p class="fit-guide-body fit-guide-finder__intro" data-fit-guide-lead>{{ section.settings.f_fit_guide_finder_intro_2 }}</p><fit-guide-finder data-fit-guide-step="1">
+
+        <div class="fit-guide-finder__card"><div class="fit-guide-finder__progress">
+
+            <div class="fit-guide-finder__headerrow"><button class="fit-guide-finder__backmob" type="button" data-fit-guide-back>
+
+                <svg
+
+                  class="fit-guide-finder__arrow"
+
+                  viewBox="0 0 12 11"
+
+                  fill="none"
+
+                  aria-hidden="true"
+
+                  focusable="false"
+
+                  xmlns="http://www.w3.org/2000/svg"
+
+                >
+
+                  <path
+
+                    d="M12 5.2H1M1 5.2L6 0.3M1 5.2L6 10.1"
+
+                    stroke="currentColor"
+
+                    stroke-width="1.4"
+
+                    stroke-linecap="round"
+
+                    stroke-linejoin="round"
+
+                  />
+
+                </svg>
+
+                <span class="fit-guide-visually-hidden">{{ section.settings.f_fit_guide_visually_hidden_3 }}</span>
+
+              </button>
+
+
+
+              <div class="fit-guide-finder__dots" aria-hidden="true">
+
+                <span class="fit-guide-finder__dot" data-fit-guide-dot="1">
+
+                  <span class="fit-guide-finder__dotcheck">&#10003;</span>
+
+                </span>
+
+                <span class="fit-guide-finder__dotline" data-fit-guide-dotline="1"></span>
+
+                <span class="fit-guide-finder__dot" data-fit-guide-dot="2">
+
+                  <span class="fit-guide-finder__dotcheck">&#10003;</span>
+
+                </span>
+
+                <span class="fit-guide-finder__dotline" data-fit-guide-dotline="2"></span>
+
+                <span class="fit-guide-finder__dot" data-fit-guide-dot="3">
+
+                  <span class="fit-guide-finder__dotcheck">&#10003;</span>
+
+                </span>
+
+              </div><span class="fit-guide-finder__headerspacer" aria-hidden="true"></span>
+
+            </div><p class="fit-guide-finder__steplabel" data-fit-guide-steplabel="1">{{ section.settings.f_fit_guide_finder_steplabel_4 }}</p>
+
+              <p class="fit-guide-finder__steplabel" data-fit-guide-steplabel="2" hidden>{{ section.settings.f_fit_guide_finder_steplabel_5 }}</p>
+
+              <p class="fit-guide-finder__steplabel" data-fit-guide-steplabel="3" hidden>{{ section.settings.f_fit_guide_finder_steplabel_6 }}</p><ol class="fit-guide-finder__segments">
+
+              <li class="fit-guide-finder__segment" data-fit-guide-seg="1" aria-current="step">
+
+                <span class="fit-guide-finder__segnum" aria-hidden="true">
+
+                  <span class="fit-guide-finder__segcheck">&#10003;</span>
+
+                  <span class="fit-guide-finder__segdigit">1</span>
+
+                </span>
+
+                <span>{{ section.settings.f_fit_guide_finder_segdigit_7 }}</span>
+
+              </li>
+
+              <li class="fit-guide-finder__segment" data-fit-guide-seg="2">
+
+                <span class="fit-guide-finder__segnum" aria-hidden="true">
+
+                  <span class="fit-guide-finder__segcheck">&#10003;</span>
+
+                  <span class="fit-guide-finder__segdigit">2</span>
+
+                </span>
+
+                <span>{{ section.settings.f_fit_guide_finder_segdigit_8 }}</span>
+
+              </li>
+
+              <li class="fit-guide-finder__segment" data-fit-guide-seg="3">
+
+                <span class="fit-guide-finder__segnum" aria-hidden="true">
+
+                  <span class="fit-guide-finder__segcheck">&#10003;</span>
+
+                  <span class="fit-guide-finder__segdigit">3</span>
+
+                </span>
+
+                <span>{{ section.settings.f_fit_guide_finder_segdigit_9 }}</span>
+
+              </li>
+
+            </ol>
+
+          </div><div
+
+  class="fit-guide-finder__panel"
+
+  data-fit-guide-panel="1"
+
+  data-fit-guide-field="underbust"
+
+  
+
+>
+
+  <div class="fit-guide-finder__split"><h3 class="fit-guide-title fit-guide-finder__steptitle" data-fit-guide-focus>{{ section.settings.f_fit_guide_finder_steptitle_10 }}</h3><p class="fit-guide-finder__panelintro">{{ section.settings.f_fit_guide_finder_panelintro_11 }}</p><div class="fit-guide-finder__media"><video
+
+          class="fit-guide-finder__video"
+
+          src="{% if section.settings.video_1 != blank %}{% for s in section.settings.video_1.sources %}{% if s.format == 'mp4' %}{{ s.url }}{% break %}{% endif %}{% endfor %}{% else %}{{ section.settings.video_1_url }}{% endif %}"
+
+          autoplay
+
+          muted
+
+          loop
+
+          playsinline
+
+          preload="metadata"
+
+          aria-hidden="true"
+
+          tabindex="-1"
+
+          data-fit-guide-video
+
+        ></video></div>
+
+
+
+    <div class="fit-guide-finder__col">
+
+      <div class="fit-guide-finder__colmain"><ol class="fit-guide-finder__steps"><li class="fit-guide-finder__step" >
+
+                <span class="fit-guide-finder__stepnum" aria-hidden="true">1</span>
+
+                <span class="fit-guide-finder__steptext"><span class="fit-guide-finder__stepname">{{ section.settings.f_fit_guide_finder_stepname_12 }}</span><span class="fit-guide-finder__stepbody">{{ section.settings.f_fit_guide_finder_stepbody_13 }}</span></span>
+
+              </li><li class="fit-guide-finder__step" >
+
+                <span class="fit-guide-finder__stepnum" aria-hidden="true">2</span>
+
+                <span class="fit-guide-finder__steptext"><span class="fit-guide-finder__stepname">{{ section.settings.f_fit_guide_finder_stepname_14 }}</span><span class="fit-guide-finder__stepbody">{{ section.settings.f_fit_guide_finder_stepbody_15 }}</span></span>
+
+              </li><li class="fit-guide-finder__step" >
+
+                <span class="fit-guide-finder__stepnum" aria-hidden="true">3</span>
+
+                <span class="fit-guide-finder__steptext"><span class="fit-guide-finder__stepname">{{ section.settings.f_fit_guide_finder_stepname_16 }}</span><span class="fit-guide-finder__stepbody">{{ section.settings.f_fit_guide_finder_stepbody_17 }}</span></span>
+
+              </li></ol><div class="fit-guide-finder__fields"><div class="fit-guide-finder__unitrow">
+
+            <span
+
+              class="fit-guide-finder__fieldlabel"
+
+              id="fit-guide-finder-{{ section.id }}-s1-fieldlabel"
+
+            >{{ section.settings.f_fit_guide_finder_fieldlabel_18 }}</span><span class="fit-guide-finder__unitwrap">
+
+                <span class="fit-guide-finder__unitlabel" id="fit-guide-finder-{{ section.id }}-s1-unitlabel">{{ section.settings.f_fit_guide_finder_unitlabel_19 }}</span>
+
+                <span
+
+                  class="fit-guide-finder__unit"
+
+                  role="radiogroup"
+
+                  aria-labelledby="fit-guide-finder-{{ section.id }}-s1-unitlabel"
+
+                >
+
+                  <input
+
+                    class="fit-guide-finder__unitinput"
+
+                    type="radio"
+
+                    name="fit-guide-finder-{{ section.id }}-unit"
+
+                    id="fit-guide-finder-{{ section.id }}-s1-unit-cm"
+
+                    value="cm"
+
+                    checked
+
+                    data-fit-guide-unit
+
+                  >
+
+                  <label class="fit-guide-finder__unitopt" for="fit-guide-finder-{{ section.id }}-s1-unit-cm">{{ section.settings.f_fit_guide_finder_unitopt_20 }}</label>
+
+
+
+                  <input
+
+                    class="fit-guide-finder__unitinput"
+
+                    type="radio"
+
+                    name="fit-guide-finder-{{ section.id }}-unit"
+
+                    id="fit-guide-finder-{{ section.id }}-s1-unit-inch"
+
+                    value="inch"
+
+                    
+
+                    data-fit-guide-unit
+
+                  >
+
+                  <label class="fit-guide-finder__unitopt" for="fit-guide-finder-{{ section.id }}-s1-unit-inch">{{ section.settings.f_fit_guide_finder_unitopt_21 }}</label>
+
+                </span>
+
+              </span></div>
+
+
+
+          <div class="fit-guide-finder__selectgroup"><div class="fit-guide-finder__select">
+
+              <button
+
+                class="fit-guide-finder__trigger"
+
+                type="button"
+
+                id="fit-guide-finder-{{ section.id }}-s1-trigger"
+
+                role="combobox"
+
+                aria-controls="fit-guide-finder-{{ section.id }}-s1-listbox"
+
+                aria-expanded="false"
+
+                aria-haspopup="listbox"
+
+                aria-labelledby="fit-guide-finder-{{ section.id }}-s1-fieldlabel"
+
+                aria-describedby="fit-guide-finder-{{ section.id }}-s1-error"
+
+                data-fit-guide-trigger
+
+                data-fit-guide-placeholder="{{ section.settings.f_data_fit_guide_placeholder_22 | escape }}"
+
+                data-fit-guide-chosen="false"
+
+              >
+
+                <span class="fit-guide-finder__value" data-fit-guide-value>{{ section.settings.f_fit_guide_finder_value_23 }}</span>
+
+                <span class="fit-guide-finder__caret" aria-hidden="true"><svg
+
+                    viewBox="0 0 12 7"
+
+                    preserveAspectRatio="none"
+
+                    fill="none"
+
+                    xmlns="http://www.w3.org/2000/svg"
+
+                    focusable="false"
+
+                  >
+
+                    <path d="M0.8 1.75H11.2L6 7Z" fill="currentColor" />
+
+                  </svg>
+
+                </span>
+
+              </button>
+
+
+
+              <ul
+
+                class="fit-guide-finder__menu"
+
+                id="fit-guide-finder-{{ section.id }}-s1-listbox"
+
+                role="listbox"
+
+                aria-labelledby="fit-guide-finder-{{ section.id }}-s1-fieldlabel"
+
+                hidden
+
+                data-fit-guide-menu
+
+              ></ul>
+
+            </div><p
+
+              class="fit-guide-finder__error"
+
+              id="fit-guide-finder-{{ section.id }}-s1-error"
+
+              role="alert"
+
+              hidden
+
+              data-fit-guide-error
+
+            >
+
+              <span class="fit-guide-finder__erroricon" aria-hidden="true">!</span>
+
+              <span class="fit-guide-finder__errortext">{{ section.settings.f_fit_guide_finder_errortext_24 }}</span>
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div><div class="fit-guide-finder__footer"><button
+
+          class="fit-guide-btn fit-guide-finder__cta"
+
+          type="button"
+
+          data-fit-guide-continue
+
+        >{{ section.settings.f_fit_guide_finder_cta_25 }}</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div
+
+  class="fit-guide-finder__panel"
+
+  data-fit-guide-panel="2"
+
+  data-fit-guide-field="bust"
+
+  hidden
+
+>
+
+  <div class="fit-guide-finder__split"><h3 class="fit-guide-title fit-guide-finder__steptitle" data-fit-guide-focus>{{ section.settings.f_fit_guide_finder_steptitle_26 }}</h3><p class="fit-guide-finder__panelintro">{{ section.settings.f_fit_guide_finder_panelintro_27 }}</p><div class="fit-guide-finder__media"><video
+
+          class="fit-guide-finder__video"
+
+          src="{% if section.settings.video_2 != blank %}{% for s in section.settings.video_2.sources %}{% if s.format == 'mp4' %}{{ s.url }}{% break %}{% endif %}{% endfor %}{% else %}{{ section.settings.video_2_url }}{% endif %}"
+
+          
+
+          muted
+
+          loop
+
+          playsinline
+
+          preload="metadata"
+
+          aria-hidden="true"
+
+          tabindex="-1"
+
+          data-fit-guide-video
+
+        ></video></div>
+
+
+
+    <div class="fit-guide-finder__col">
+
+      <div class="fit-guide-finder__colmain"><ol class="fit-guide-finder__steps"><li class="fit-guide-finder__step" >
+
+                <span class="fit-guide-finder__stepnum" aria-hidden="true">1</span>
+
+                <span class="fit-guide-finder__steptext"><span class="fit-guide-finder__stepname">{{ section.settings.f_fit_guide_finder_stepname_28 }}</span><span class="fit-guide-finder__stepbody">{{ section.settings.f_fit_guide_finder_stepbody_29 }}</span></span>
+
+              </li><li class="fit-guide-finder__step" >
+
+                <span class="fit-guide-finder__stepnum" aria-hidden="true">2</span>
+
+                <span class="fit-guide-finder__steptext"><span class="fit-guide-finder__stepname">{{ section.settings.f_fit_guide_finder_stepname_30 }}</span><span class="fit-guide-finder__stepbody">{{ section.settings.f_fit_guide_finder_stepbody_31 }}</span></span>
+
+              </li><li class="fit-guide-finder__step" >
+
+                <span class="fit-guide-finder__stepnum" aria-hidden="true">3</span>
+
+                <span class="fit-guide-finder__steptext"><span class="fit-guide-finder__stepname">{{ section.settings.f_fit_guide_finder_stepname_32 }}</span><span class="fit-guide-finder__stepbody">{{ section.settings.f_fit_guide_finder_stepbody_33 }}</span></span>
+
+              </li></ol><div class="fit-guide-finder__fields"><div class="fit-guide-finder__unitrow">
+
+            <span
+
+              class="fit-guide-finder__fieldlabel fit-guide-finder__fieldlabel--hidden"
+
+              id="fit-guide-finder-{{ section.id }}-s2-fieldlabel"
+
+            >{{ section.settings.f_ide_finder_fieldlabel_hidden_34 }}</span></div>
+
+
+
+          <div class="fit-guide-finder__selectgroup"><div class="fit-guide-finder__select">
+
+              <button
+
+                class="fit-guide-finder__trigger"
+
+                type="button"
+
+                id="fit-guide-finder-{{ section.id }}-s2-trigger"
+
+                role="combobox"
+
+                aria-controls="fit-guide-finder-{{ section.id }}-s2-listbox"
+
+                aria-expanded="false"
+
+                aria-haspopup="listbox"
+
+                aria-labelledby="fit-guide-finder-{{ section.id }}-s2-fieldlabel"
+
+                aria-describedby="fit-guide-finder-{{ section.id }}-s2-error"
+
+                data-fit-guide-trigger
+
+                data-fit-guide-placeholder="{{ section.settings.f_data_fit_guide_placeholder_35 | escape }}"
+
+                data-fit-guide-chosen="false"
+
+              >
+
+                <span class="fit-guide-finder__value" data-fit-guide-value>{{ section.settings.f_fit_guide_finder_value_36 }}</span>
+
+                <span class="fit-guide-finder__caret" aria-hidden="true"><svg
+
+                    viewBox="0 0 12 7"
+
+                    preserveAspectRatio="none"
+
+                    fill="none"
+
+                    xmlns="http://www.w3.org/2000/svg"
+
+                    focusable="false"
+
+                  >
+
+                    <path d="M0.8 1.75H11.2L6 7Z" fill="currentColor" />
+
+                  </svg>
+
+                </span>
+
+              </button>
+
+
+
+              <ul
+
+                class="fit-guide-finder__menu"
+
+                id="fit-guide-finder-{{ section.id }}-s2-listbox"
+
+                role="listbox"
+
+                aria-labelledby="fit-guide-finder-{{ section.id }}-s2-fieldlabel"
+
+                hidden
+
+                data-fit-guide-menu
+
+              ></ul>
+
+            </div><p
+
+              class="fit-guide-finder__error"
+
+              id="fit-guide-finder-{{ section.id }}-s2-error"
+
+              role="alert"
+
+              hidden
+
+              data-fit-guide-error
+
+            >
+
+              <span class="fit-guide-finder__erroricon" aria-hidden="true">!</span>
+
+              <span class="fit-guide-finder__errortext">{{ section.settings.f_fit_guide_finder_errortext_37 }}</span>
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div><div class="fit-guide-finder__footer"><button
+
+            class="fit-guide-finder__back"
+
+            type="button"
+
+            data-fit-guide-back
+
+          >
+
+            <svg
+
+              class="fit-guide-finder__arrow"
+
+              viewBox="0 0 12 11"
+
+              fill="none"
+
+              aria-hidden="true"
+
+              focusable="false"
+
+              xmlns="http://www.w3.org/2000/svg"
+
+            >
+
+              <path
+
+                d="M12 5.2H1M1 5.2L6 0.3M1 5.2L6 10.1"
+
+                stroke="currentColor"
+
+                stroke-width="1.4"
+
+                stroke-linecap="round"
+
+                stroke-linejoin="round"
+
+              />
+
+            </svg>{{ section.settings.f_fit_guide_finder_back_38 }}</button><button
+
+          class="fit-guide-btn fit-guide-finder__cta"
+
+          type="button"
+
+          data-fit-guide-continue
+
+        >{{ section.settings.f_fit_guide_finder_cta_39 }}</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="fit-guide-finder__panel" data-fit-guide-panel="3" hidden>
+
+            <div class="fit-guide-finder__outcome" data-fit-guide-outcome="found" hidden>
+
+              <div class="fit-guide-finder__resultsplit">
+
+                <div class="fit-guide-finder__resultmain"><h3 class="fit-guide-finder__resultlead" data-fit-guide-focus>{{ section.settings.f_fit_guide_finder_resultlead_40 }}</h3>
+
+
+
+                  <p class="fit-guide-finder__size" data-fit-guide-size></p>
+
+
+
+                  <p class="fit-guide-finder__measures">
+
+                    <span>{{ section.settings.f_fit_guide_finder_measures_41 }} <span data-fit-guide-measure="underbust"></span>
+
+                    </span>
+
+                    <span class="fit-guide-finder__measuresep" aria-hidden="true">&#183;</span>
+
+                    <span>{{ section.settings.f_fit_guide_finder_measuresep_42 }} <span data-fit-guide-measure="bust"></span>
+
+                    </span>
+
+                  </p>
+
+                </div>
+
+
+
+                <div class="fit-guide-finder__resultside"><a class="fit-guide-btn fit-guide-finder__shop" data-fit-guide-shop>{{ section.settings.f_fit_guide_finder_shop_43 }}</a><button class="fit-guide-finder__startover" type="button" data-fit-guide-restart>{{ section.settings.f_fit_guide_finder_startover_44 }}</button><p class="fit-guide-finder__reassure">
+
+                      <span class="fit-guide-finder__reassuretick" aria-hidden="true">&#10003;</span>
+
+                      <span>{{ section.settings.f_it_guide_finder_reassuretick_45 }}</span>
+
+                    </p></div>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="fit-guide-finder__outcome" data-fit-guide-outcome="none" hidden>
+
+              <div class="fit-guide-finder__resultsplit">
+
+                <div class="fit-guide-finder__resultmain">
+
+                  <p class="fit-guide-finder__failed" data-fit-guide-focus>{{ section.settings.f_fit_guide_finder_failed_46 }} 
+
+                      <a class="fit-guide-finder__support" href="mailto:support@getfitcherries.com">{{ section.settings.f_fit_guide_finder_support_47 }}</a></p>
+
+                </div>
+
+
+
+                <div class="fit-guide-finder__resultside">
+
+                  <button
+
+                    class="fit-guide-btn fit-guide-finder__restart"
+
+                    type="button"
+
+                    data-fit-guide-restart
+
+                  >{{ section.settings.f_fit_guide_finder_restart_48 }}</button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </fit-guide-finder>
+
+    </div><script type="application/json" data-fit-guide-data>
+
+  {"plpTemplate":"\/collections\/bras?70618611795=[size]","sizePlaceholder":"[size]","systems":{"cm":{"unit":"cm","underbust":[{"label":"63–67 cm"},{"label":"68–72 cm"},{"label":"73–77 cm"},{"label":"78–82 cm"},{"label":"83–87 cm"},{"label":"89–91 cm"},{"label":"92–95 cm"}],"bust":["73–77 cm","78–82 cm","83–87 cm","88–93 cm","94–98 cm","99–103 cm","104–107 cm","108–111 cm"],"grid":[["60B","60C",null,null,null,null,null,null],["65A","65B","65C",null,null,null,null,null],["70AA","70A","70B","70C",null,null,null,null],[null,"75AA","75A","75B","75C",null,null,null],[null,null,"80AA","80A","80B","80C",null,null],[null,null,null,"85AA","85A","85B","85C",null],[null,null,null,null,"90AA","90A","90B","90C"]]},"inch":{"unit":"inch","underbust":[{"label":"25–26\""},{"label":"27–28\""},{"label":"29–30\""},{"label":"31–32\""},{"label":"33–34\""},{"label":"35–36\""},{"label":"37–38\""}],"bust":["29–30\"","31–32\"","33–34\"","35–36\"","37–38\"","39–40\"","41–42\"","43–44\""],"grid":[["28B","28C",null,null,null,null,null,null],["30A","30B","30C",null,null,null,null,null],["32AA","32A","32B","32C",null,null,null,null],[null,"34AA","34A","34B","34C",null,null,null],[null,null,"36AA","36A","36B","36C",null,null],[null,null,null,"38AA","38A","38B","38C",null],[null,null,null,null,"40AA","40A","40B","40C"]]}}}
+
+</script>
+
+</section><section class="fit-guide fit-guide-section fit-guide-chart" data-fit-guide-section="chart">
+
+    <fit-guide-chart
+
+      class="fit-guide-chart__root"
+
+      style="--fit-guide-chart-rows: 7;"
+
+      data-default-system="cm"
+
+      data-label-bust="Bust"
+
+      data-label-underbust="Under Bust"
+
+      data-label-table-cm="Bra Size Chart (cm)"
+
+      data-label-table-inch="Bra Size Chart (inches)"
+
+    >
+
+      <div class="fit-guide-container fit-guide-chart__inner">
+
+        <div class="fit-guide-chart__head">
+
+          <div class="fit-guide-chart__copy"><h2 class="fit-guide-title fit-guide-chart__title" id="fit-guide-chart-title-{{ section.id }}">{{ section.settings.f_fit_guide_chart_title_49 }}</h2><p class="fit-guide-body fit-guide-chart__body">{{ section.settings.f_fit_guide_chart_body_50 }}</p></div><div
+
+            class="fit-guide-chart__unitwrap"
+
+            role="group"
+
+            aria-labelledby="fit-guide-chart-unitlabel-{{ section.id }}"
+
+          >
+
+            <span class="fit-guide-chart__unitlabel" id="fit-guide-chart-unitlabel-{{ section.id }}">{{ section.settings.f_fit_guide_chart_unitlabel_51 }}</span>
+
+
+
+            <div class="fit-guide-chart__unit">
+
+              <input
+
+                class="fit-guide-chart__unitinput"
+
+                type="radio"
+
+                name="fit-guide-chart-unit-{{ section.id }}"
+
+                id="fit-guide-chart-cm-{{ section.id }}"
+
+                value="cm"
+
+                checked
+
+              >
+
+              <label class="fit-guide-chart__unitopt" for="fit-guide-chart-cm-{{ section.id }}">{{ section.settings.f_fit_guide_chart_unitopt_52 }}</label>
+
+
+
+              <input
+
+                class="fit-guide-chart__unitinput"
+
+                type="radio"
+
+                name="fit-guide-chart-unit-{{ section.id }}"
+
+                id="fit-guide-chart-inch-{{ section.id }}"
+
+                value="inch"
+
+                
+
+              >
+
+              <label class="fit-guide-chart__unitopt" for="fit-guide-chart-inch-{{ section.id }}">{{ section.settings.f_fit_guide_chart_unitopt_53 }}</label>
+
+            </div>
+
+          </div>
+
+        </div><p class="fit-guide-chart__hint">
+
+          <span class="fit-guide-chart__hintunit" data-fit-guide-system="cm" >{{ section.settings.f_fit_guide_chart_hintunit_54 }}
+
+          </span>
+
+          <span class="fit-guide-chart__hintunit" data-fit-guide-system="inch" hidden>{{ section.settings.f_fit_guide_chart_hintunit_55 }}
+
+          </span>
+
+          <span class="fit-guide-chart__swipe">{{ section.settings.f_fit_guide_chart_swipe_56 }}</span>
+
+        </p><div class="fit-guide-chart__frame">
+
+          <div
+
+            class="fit-guide-scroller fit-guide-chart__scroll"
+
+            tabindex="0"
+
+            role="region"
+
+            aria-labelledby="fit-guide-chart-title-{{ section.id }}"
+
+          ><p class="fit-guide-chart__fallback">{{ section.settings.f_fit_guide_chart_fallback_57 }}</p>
+
+          </div>
+
+          <div class="fit-guide-chart__fade" aria-hidden="true"></div>
+
+        </div><p class="fit-guide-chart__caption" data-fit-guide-system="cm" >{{ section.settings.f_fit_guide_chart_caption_58 }}</p><p class="fit-guide-chart__caption" data-fit-guide-system="inch" hidden>{{ section.settings.f_fit_guide_chart_caption_59 }}</p></div>
+
+    </fit-guide-chart>
+
+  </section>
+
+{% schema %}
+{
+  "name": "Fit guide size finder",
+  "tag": "div",
+  "class": "fit-guide-unclipped",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Interactive 3-step size finder (assets/fit-guide.js). Every text of the finder can be edited below."
+    },
+    {
+      "type": "header",
+      "content": "Videos"
+    },
+    {
+      "type": "video",
+      "id": "video_1",
+      "label": "Step 1 video"
+    },
+    {
+      "type": "text",
+      "id": "video_1_url",
+      "label": "Step 1 video URL (used without a video file)",
+      "default": "https://cdn.shopify.com/videos/c/o/v/343a5fc24fd1483e96ccf672266019d8.mp4"
+    },
+    {
+      "type": "video",
+      "id": "video_2",
+      "label": "Step 2 video"
+    },
+    {
+      "type": "text",
+      "id": "video_2_url",
+      "label": "Step 2 video URL (used without a video file)",
+      "default": "https://cdn.shopify.com/videos/c/o/v/aa086745179a40f88e52f868975aec12.mp4"
+    },
+    {
+      "type": "header",
+      "content": "Texts"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_title_1",
+      "label": "Finder title: Let’s find your size",
+      "default": "Let’s find your size"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_intro_2",
+      "label": "Finder intro: Wear a lightly lined bra and grab a s...",
+      "default": "Wear a lightly lined bra and grab a soft measuring tape. No tape? No problem - a string and a ruler work too."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_visually_hidden_3",
+      "label": "Visually hidden: Back",
+      "default": "Back"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_steplabel_4",
+      "label": "Finder steplabel: STEP 1 OF 3",
+      "default": "STEP 1 OF 3"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_steplabel_5",
+      "label": "Finder steplabel: STEP 2 OF 3",
+      "default": "STEP 2 OF 3"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_steplabel_6",
+      "label": "Finder steplabel: STEP 3 OF 3",
+      "default": "STEP 3 OF 3"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_segdigit_7",
+      "label": "Finder segdigit: Underbust",
+      "default": "Underbust"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_segdigit_8",
+      "label": "Finder segdigit: Bust",
+      "default": "Bust"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_segdigit_9",
+      "label": "Finder segdigit: Result",
+      "default": "Result"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_steptitle_10",
+      "label": "Finder steptitle: Measure your underbust",
+      "default": "Measure your underbust"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_panelintro_11",
+      "label": "Finder panelintro: Measure directly under your bust.",
+      "default": "Measure directly under your bust."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepname_12",
+      "label": "Finder stepname: Place the tape",
+      "default": "Place the tape"
+    },
+    {
+      "type": "textarea",
+      "id": "f_fit_guide_finder_stepbody_13",
+      "label": "Finder stepbody: Wrap the measuring tape around your r...",
+      "default": "Wrap the measuring tape around your ribcage, just below your bust. Make sure it sits straight and level around your back."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepname_14",
+      "label": "Finder stepname: Keep it snug",
+      "default": "Keep it snug"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepbody_15",
+      "label": "Finder stepbody: Breathe out and pull the tape comfort...",
+      "default": "Breathe out and pull the tape comfortably snug. It should feel firm, but not tight."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepname_16",
+      "label": "Finder stepname: Write it down",
+      "default": "Write it down"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepbody_17",
+      "label": "Finder stepbody: Note the number where the tape meets....",
+      "default": "Note the number where the tape meets. This is your underbust measurement."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_fieldlabel_18",
+      "label": "Finder fieldlabel: YOUR UNDERBUST",
+      "default": "YOUR UNDERBUST"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_unitlabel_19",
+      "label": "Finder unitlabel: Measurement unit",
+      "default": "Measurement unit"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_unitopt_20",
+      "label": "Finder unitopt: cm",
+      "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_unitopt_21",
+      "label": "Finder unitopt: inches",
+      "default": "inches"
+    },
+    {
+      "type": "text",
+      "id": "f_data_fit_guide_placeholder_22",
+      "label": "Data fit guide placeholder: Select your underbust size",
+      "default": "Select your underbust size"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_value_23",
+      "label": "Finder value: Select your underbust size",
+      "default": "Select your underbust size"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_errortext_24",
+      "label": "Finder errortext: Please select your size to continue",
+      "default": "Please select your size to continue"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_cta_25",
+      "label": "Finder cta: Continue",
+      "default": "Continue"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_steptitle_26",
+      "label": "Finder steptitle: Measure your bust",
+      "default": "Measure your bust"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_panelintro_27",
+      "label": "Finder panelintro: Measure around the fullest part of yo...",
+      "default": "Measure around the fullest part of your bust."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepname_28",
+      "label": "Finder stepname: Place the tape",
+      "default": "Place the tape"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepbody_29",
+      "label": "Finder stepbody: Wrap the measuring tape around the fu...",
+      "default": "Wrap the measuring tape around the fullest part of your bust. Make sure it sits straight and level around your back."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepname_30",
+      "label": "Finder stepname: Keep it comfortable",
+      "default": "Keep it comfortable"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepbody_31",
+      "label": "Finder stepbody: Hold the tape comfortably snug. It sh...",
+      "default": "Hold the tape comfortably snug. It should sit close to your body, but not squeeze."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepname_32",
+      "label": "Finder stepname: Write it down",
+      "default": "Write it down"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_stepbody_33",
+      "label": "Finder stepbody: Note the number where the tape meets....",
+      "default": "Note the number where the tape meets. This is your bust measurement."
+    },
+    {
+      "type": "text",
+      "id": "f_ide_finder_fieldlabel_hidden_34",
+      "label": "Finder fieldlabel hidden: Bust",
+      "default": "Bust"
+    },
+    {
+      "type": "text",
+      "id": "f_data_fit_guide_placeholder_35",
+      "label": "Data fit guide placeholder: Select your bust size",
+      "default": "Select your bust size"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_value_36",
+      "label": "Finder value: Select your bust size",
+      "default": "Select your bust size"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_errortext_37",
+      "label": "Finder errortext: Please select your size to continue",
+      "default": "Please select your size to continue"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_back_38",
+      "label": "Finder back:  Back",
+      "default": " Back"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_cta_39",
+      "label": "Finder cta: Get my recommendation",
+      "default": "Get my recommendation"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_resultlead_40",
+      "label": "Finder resultlead: Your Cherries size is",
+      "default": "Your Cherries size is"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_measures_41",
+      "label": "Finder measures: Underbust",
+      "default": "Underbust"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_measuresep_42",
+      "label": "Finder measuresep: Bust",
+      "default": "Bust"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_shop_43",
+      "label": "Finder shop: Shop bras in your size",
+      "default": "Shop bras in your size"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_startover_44",
+      "label": "Finder startover: Start over",
+      "default": "Start over"
+    },
+    {
+      "type": "text",
+      "id": "f_it_guide_finder_reassuretick_45",
+      "label": "Finder reassuretick: Not quite right? Exchange any size fo...",
+      "default": "Not quite right? Exchange any size for free."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_failed_46",
+      "label": "Finder failed: We currently do not offer this size. ...",
+      "default": "We currently do not offer this size. Please double check your measurements or reach out to our fit experts at"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_support_47",
+      "label": "Finder support: support@getfitcherries.com",
+      "default": "support@getfitcherries.com"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_finder_restart_48",
+      "label": "Finder restart: Start over",
+      "default": "Start over"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_title_49",
+      "label": "Chart title: Bra Size Chart",
+      "default": "Bra Size Chart"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_body_50",
+      "label": "Chart body: Use the chart below to find your reco...",
+      "default": "Use the chart below to find your recommended bra size based on your measurements."
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_unitlabel_51",
+      "label": "Chart unitlabel: Measurement unit",
+      "default": "Measurement unit"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_unitopt_52",
+      "label": "Chart unitopt: cm",
+      "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_unitopt_53",
+      "label": "Chart unitopt: inches",
+      "default": "inches"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_hintunit_54",
+      "label": "Chart hintunit: Bust measurement (cm)",
+      "default": "Bust measurement (cm)"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_hintunit_55",
+      "label": "Chart hintunit: Bust measurement (inches)",
+      "default": "Bust measurement (inches)"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_swipe_56",
+      "label": "Chart swipe: swipe for more →",
+      "default": "swipe for more →"
+    },
+    {
+      "type": "text",
+      "id": "f_fit_guide_chart_fallback_57",
+      "label": "Chart fallback: Use the chart below to find your reco...",
+      "default": "Use the chart below to find your recommended bra size based on your measurements."
+    },
+    {
+      "type": "textarea",
+      "id": "f_fit_guide_chart_caption_58",
+      "label": "Chart caption: Find your band size (row) and bust si...",
+      "default": "Find your band size (row) and bust size (column) — your Cherries size is where they meet. Showing centimeters; use the toggle for inches. Cherries offers bands 60–90, cups AA–C."
+    },
+    {
+      "type": "textarea",
+      "id": "f_fit_guide_chart_caption_59",
+      "label": "Chart caption: Find your band size (row) and bust si...",
+      "default": "Find your band size (row) and bust size (column) — your Cherries size is where they meet. Showing inches with US band sizing; use the toggle for centimeters (EU sizing). Cherries offers bands 28–40 (US) / 60–90 (EU), cups AA–C."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fit guide size finder"
+    }
+  ]
+}
+{% endschema %}

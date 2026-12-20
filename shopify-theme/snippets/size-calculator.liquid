@@ -1,0 +1,111 @@
+{%- comment -%} Size calculator (custom-size.js). calculator_id, shop_link, heading {%- endcomment -%}
+<section id="{{ calculator_id }}" class="shopify-section calculate-pepper-size">
+   <a class="scroll-to-section" id="size-calculator"> </a>
+   <div class="calculate-size-wrapper large-page-width">
+      <div class="section_container">
+         <div class="main-heading-wrapper moret-book lh-12">
+            {{ heading }}
+         </div>
+         <div class="calculator-wrapper">
+            <sizing-calculator data-variant="inch">
+               <div class="sizing-calculator-container">
+                  <div class="calculate-inputs-wrapper">
+                     <div class="calculator-heading-toggle-btns-wrapper">
+                        <div class="calculator-heading abc-whyte-book text-14 width-50">
+                           Enter your measurements to calculate your size
+                        </div>
+                        <div class="toggle-btns-wrapper">
+                           <input type="checkbox" id="toggleSwitchBtns" class="toggle-switch-checkbox hidden">
+                           <label for="toggleSwitchBtns" class="toggle-switch-label"></label>
+                           <p class="abc-whyte-book toggle-btn toggle-inch text-12 fw-700 active">
+                              IN
+                           </p>
+                           <p class="abc-whyte-book toggle-btn toggle-cm text-12 fw-700 ">
+                              CM
+                           </p>
+                        </div>
+                     </div>
+                     <div class="calculator-fields-wrapper">
+                        <div class="calculator-input-fields-wrapper inch-variant active">
+                           <div class="field_wrapper">
+                              <div class="step-wrapper abc-whyte-bold width-20 text-14">Step 1</div>
+                              <input class="ribcage-input" type="number" name="band-size-inch" min="0" max="120" placeholder="Under Bust Size (Ex 30)">
+                           </div>
+                           <div class="field_wrapper">
+                              <div class="step-wrapper abc-whyte-bold width-20 text-14">Step 2</div>
+                              <input class="bust-input" type="number" min="0" max="120" name="bust-size-inch" placeholder="Bust Size (Ex 34.5)">
+                           </div>
+                        </div>
+                        <div class="calculator-input-fields-wrapper cm-variant ">
+                           <div class="field_wrapper">
+                              <div class="step-wrapper abc-whyte-bold width-20 text-14">Step 1</div>
+                              <input class="ribcage-input" type="number" min="0" max="120" name="band-size-cm" placeholder="Under Bust Size (Ex 63)">
+                           </div>
+                           <div class="field_wrapper">
+                              <div class="step-wrapper abc-whyte-bold width-20 text-14">Step 2</div>
+                              <input class="bust-input" type="number" min="0" max="120" name="bust-size-cm" placeholder="Bust Size (Ex 73)">
+                           </div>
+                        </div>
+                        <div class="get-results-wrapper">
+                           <div class="step-wrapper stealth small-hide medium-hide abc-whyte-bold width-20 text-14">
+                              Step 3
+                           </div>
+                           <div class="results-btn-wrapper">
+                              <button class="calculator-get-results button btn btn--primary btn--large">
+                              GET MY SIZE
+                              </button>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="calculator-results mobile-hidden">
+                     <div class="result-title text-16 text-center">
+                        <p>Your Cherries size is:</p>
+                     </div>
+                     <div class="results-container">
+                        <div class="pepper-size-results-wrapper text-center abc-whyte-bold text-24 stealth">XXX</div>
+                     </div>
+                     <div class="pepper-results-shop-btn abc-whyte-book text-14 stealth">
+                        <a class="shop_my_size " data-href="{{ shop_link | default: '/collections/bras' }}" href="{{ shop_link | default: '/collections/bras' }}">
+                        Shop Bras
+                        </a>
+                     </div>
+                  </div>
+                  <div class="error-wrapper stealth">
+                     <p>We currently do not offer this size. Please double check your measurements or reach out to our fit experts at <a href="mailto:support@getfitcherries.com"><strong>support@getfitcherries.com</strong></a><br></p>
+                  </div>
+               </div>
+            </sizing-calculator>
+         </div>
+      </div>
+   </div>
+</section>
+<style>
+#{{ calculator_id }} .calculate-size-wrapper{
+    background-color: #f4f2ef;
+}
+#{{ calculator_id }} .calculate-size-wrapper{
+    padding-top: 60px;
+}
+
+#{{ calculator_id }} .calculate-size-wrapper{
+    padding-bottom: 72px;
+}
+
+#{{ calculator_id }} .calculate-size-wrapper .main-heading-wrapper{
+   font-size: 56px;
+}
+
+@media screen and (max-width: 989px){
+   #{{ calculator_id }} .calculate-size-wrapper{
+    padding-top: 36px;
+   }
+      #{{ calculator_id }} .calculate-size-wrapper{
+    padding-bottom: 36px;
+   }
+   #{{ calculator_id }} .calculate-size-wrapper .main-heading-wrapper{
+       font-size: 36px;
+   }
+}
+</style>
+  <script type="module" src="{{ 'custom-size.js' | asset_url }}"></script>

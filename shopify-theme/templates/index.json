@@ -1,0 +1,367 @@
+{
+  "sections": {
+    "slider_banner_69fCct": {
+      "type": "slider-banner",
+      "settings": {
+        "autoplay": true,
+        "speed": 500,
+        "ratio_desktop": 42,
+        "ratio_mobile": 114,
+        "max_height": 600,
+        "color_dot": "#ffffff",
+        "color_dot_active": "#f57790"
+      },
+      "blocks": {
+        "video_slide_aP4Rie": {
+          "type": "video_slide",
+          "settings": {
+            "duration": 5,
+            "subheading": "Designed for AA-C only - Real Fit. Real Comfort. Real Lift.",
+            "cta_label": "Shop the Collection",
+            "cta_link": "/collections/all-products",
+            "overlay_opacity": 30,
+            "color_text": "#ffffff",
+            "color_cta_background": "#ffffff",
+            "color_cta_text": "#000000",
+            "position_x": 0,
+            "position_y": 64,
+            "position_x_mobile": 50,
+            "position_y_mobile": 88,
+            "content_width": 510,
+            "content_width_mobile": 265,
+            "align": "left",
+            "align_mobile": "center",
+            "heading": "For <em>Small</em> Chests Only"
+          }
+        },
+        "image_slide_cTf4df": {
+          "type": "image_slide",
+          "settings": {
+            "duration": 5,
+            "subheading": "Buy 2, Get 2 Free (Discount is automatic. Add 4 bras to get 2 free)",
+            "cta_label": "Shop the Collection",
+            "cta_link": "/collections/all-products",
+            "overlay_opacity": 30,
+            "color_text": "#ffffff",
+            "color_cta_background": "#ffffff",
+            "color_cta_text": "#000000",
+            "position_x": 0,
+            "position_y": 64,
+            "position_x_mobile": 50,
+            "position_y_mobile": 88,
+            "content_width": 510,
+            "content_width_mobile": 265,
+            "align": "left",
+            "align_mobile": "center",
+            "image": "shopify://shop_images/desktop_hero_img.png",
+            "image_mobile": "shopify://shop_images/mobile_hero_img.png",
+            "heading": "Black Friday Sale"
+          }
+        }
+      },
+      "block_order": [
+        "video_slide_aP4Rie",
+        "image_slide_cTf4df"
+      ]
+    },
+    "ntp_story_menu_Jrxgiw": {
+      "type": "ntp-story-menu",
+      "settings": {
+        "color_background": "#ffffff",
+        "color_text": "#111111",
+        "color_text_active": "#1a1a1a",
+        "color_active_border": "#f4c6cf",
+        "font_size": 16,
+        "font_size_mobile": 14,
+        "padding_top": 80,
+        "padding_bottom": 40,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 0
+      },
+      "blocks": {
+        "item_0": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/bestsellers",
+            "image": "shopify://shop_images/bestsellers_1.webp",
+            "label": "Bestsellers"
+          }
+        },
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/bhs",
+            "image": "shopify://shop_images/bras.webp",
+            "label": "Bras"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/bundles",
+            "image": "shopify://shop_images/bundles.webp",
+            "label": "Bundles"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/underwear",
+            "image": "shopify://shop_images/underwear.webp",
+            "label": "Underwear"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/swimwear",
+            "image": "shopify://shop_images/swimwear_1.webp",
+            "label": "Swimwear"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/new-arrivals",
+            "image": "shopify://shop_images/new_arrivals.webp",
+            "label": "New Arrivals"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/shaping-crop-top",
+            "image": "shopify://shop_images/croptop.webp",
+            "label": "Crop Top"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "link": "/collections/lounge",
+            "image": "shopify://shop_images/loungewear_1.webp",
+            "label": "Loungewear"
+          }
+        }
+      },
+      "block_order": [
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7"
+      ]
+    },
+    "bestsellers_carousel_3YGjxh": {
+      "type": "bestsellers-carousel",
+      "settings": {
+        "title": "Bestsellers",
+        "collection": "bestsellers",
+        "products_to_show": 8,
+        "hide_swatches": true,
+        "arrow_prev": "shopify://shop_images/Frame_1000003115.png",
+        "arrow_next": "shopify://shop_images/Frame_1000003112_a81d4557-94d6-49e4-a91d-1a779973275f.png"
+      }
+    },
+    "ntp_why_cherries_xn4qxL": {
+      "type": "ntp-why-cherries",
+      "settings": {
+        "title": "Why Cherries fits different?",
+        "color_background": "#ffffff",
+        "color_title": "#111111",
+        "title_size": 34,
+        "title_size_mobile": 28,
+        "color_heading": "#111111",
+        "heading_size": 20,
+        "heading_size_mobile": 14,
+        "color_description": "#111111",
+        "description_size": 18,
+        "description_size_mobile": 14,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 32
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/image_29_desktop.webp",
+            "icon": "shopify://shop_images/image_21_1.webp",
+            "title": "Designed exclusively for AA-C cups.",
+            "description": "Because lingerie that actually fits smaller busts shouldn't be this hard to find."
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/image_30_desktop.webp",
+            "icon": "shopify://shop_images/image_22_1.webp",
+            "title": "Lifting effect that's made to flatter",
+            "description": "Push-up effect with natural-looking lift and shape, without padding tricks or overflow."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/image_1_desktop.webp",
+            "icon": "shopify://shop_images/image_23_1.webp",
+            "title": "Made to fit",
+            "description": "Lingerie that moves with you: soft, stretchy, and snug from morning to night."
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2"
+      ]
+    },
+    "ntp_top_categories_6AGAPq": {
+      "type": "ntp-top-categories",
+      "settings": {
+        "title": "Top Categories",
+        "color_background": "#ffffff",
+        "color_cta_background": "#ffffff",
+        "color_cta_text": "#000000",
+        "padding_top": 40,
+        "padding_bottom": 80,
+        "padding_top_mobile": 8,
+        "padding_bottom_mobile": 40
+      },
+      "blocks": {
+        "category_0": {
+          "type": "category",
+          "settings": {
+            "link": "/collections/bhs",
+            "image": "shopify://shop_images/bras_1.webp",
+            "label": "Shop for Bras"
+          }
+        },
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "link": "/collections/underwear",
+            "image": "shopify://shop_images/underwear_1.webp",
+            "label": "Shop for Underwear"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "link": "/collections/bundles",
+            "image": "shopify://shop_images/shop_for_bundles.webp",
+            "label": "Shop for Bundles"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "link": "/collections/swimwear",
+            "image": "shopify://shop_images/rectangle_5_1.webp",
+            "label": "Shop for  swimwear"
+          }
+        }
+      },
+      "block_order": [
+        "category_0",
+        "category_1",
+        "category_2",
+        "category_3"
+      ]
+    },
+    "ntp_review_video_slider_FFHiTT": {
+      "type": "ntp-review-video-slider",
+      "settings": {
+        "heading": "What Our Customers Say",
+        "rating": "4.78",
+        "reviews_page": "customer-reviews",
+        "show_reviews": true
+      },
+      "blocks": {
+        "video_0": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_0",
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "collapsible_row_list_zwjLdN": {
+      "type": "collapsible-row-list",
+      "settings": {
+        "heading": "Curious to confident",
+        "heading_alignment": "center",
+        "title_style": "body",
+        "content_width": "700",
+        "padding": "top-bottom",
+        "divider": "none",
+        "animate": true
+      },
+      "blocks": {
+        "row_0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How padded are the bras?",
+            "content": "<p>Cherries bras are lightly padded. We make sure to highlight your natural shape.</p>"
+          }
+        },
+        "row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I know what size to get?",
+            "content": "<p>Although many customers use their normal size. You can find your Cherries <a href=\"/pages/fit-guide\" target=\"_blank\" title=\"Fit-guide\">here</a></p>"
+          }
+        },
+        "row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I exchange my bra if they don't fit?",
+            "content": "<p>We do offer the possibility to exchange your bras if they do not fit. But we recommend to select your size carefully. To avoid returns as much as possible. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2"
+      ],
+      "custom_css": [
+        ".collapsible-row-list {background-color: white;}"
+      ]
+    }
+  },
+  "order": [
+    "slider_banner_69fCct",
+    "ntp_story_menu_Jrxgiw",
+    "bestsellers_carousel_3YGjxh",
+    "ntp_why_cherries_xn4qxL",
+    "ntp_top_categories_6AGAPq",
+    "ntp_review_video_slider_FFHiTT",
+    "collapsible_row_list_zwjLdN"
+  ]
+}

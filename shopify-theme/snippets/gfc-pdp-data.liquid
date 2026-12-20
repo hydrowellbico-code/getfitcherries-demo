@@ -1,0 +1,35 @@
+{%- comment -%} Product page data of the rebuilt app layers (Globo swatches, Judge.me widget) {%- endcomment -%}
+<script type="application/json" id="gfc-pdp-data">{"handle":{{ product.handle | remove_first: 'gfc-' | json }},"product":{"id":{{ product.id }},"options":{{ product.options | json }},"variants":[{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},"image":{% if v.featured_image %}{{ v.featured_image | image_url | prepend: 'https:' | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}}</script>
+<script src="{{ 'gfc-globo-swatches.js' | asset_url }}" defer></script>
+<script src="{{ 'pdp-reviews.js' | asset_url }}" defer></script>
+{%- assign gfc_gbb_key = product.handle | remove_first: 'gfc-' -%}
+{%- if gfc_gbb_key == 'bestseller-bundle-eu' %}
+<script>window.__GFC_GBB_CSS = [{{ 'gbb-inset-bundle.min.css' | asset_url | json }}, {{ 'gbb-easy-bundle-min.css' | asset_url | json }}]; window.__GFC_HANDLE_PREFIX = {% if product.handle contains 'gfc-' %}"gfc-"{% else %}""{% endif %};</script>
+<script src="{{ 'gfc-gbb.js' | asset_url }}" defer></script>
+{%- endif %}
+<script>(function () {
+  {%- comment -%} sections answered with the live store's captured answer (Judge.me widget + recommended products): Stiletto's
+    recommended-products JS then asks /recommendations/products, answered from the same capture {%- endcomment -%}
+  var d = (window.__GFC_PDP || {})[{{ product.handle | remove_first: 'gfc-' | json }}];
+  var slot = document.querySelector('[data-gfc-recs-slot]');
+  var sec = slot && slot.closest('.shopify-section');
+  if (!(d && d.recs && sec)) return;
+  sec.innerHTML = d.recs;
+  var answer = '<section id="' + sec.id + '" class="shopify-section">' + d.recs + '</section>';
+  var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__gfcRecs = String(url).indexOf('/recommendations/products') !== -1;
+    return open.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    if (!this.__gfcRecs) return send.apply(this, arguments);
+    var xhr = this;
+    ['status', 'readyState', 'response', 'responseText'].forEach(function (k, i) {
+      Object.defineProperty(xhr, k, { configurable: true, value: [200, 4, answer, answer][i] });
+    });
+    setTimeout(function () {
+      if (typeof xhr.onload === 'function') xhr.onload();
+      try { xhr.dispatchEvent(new Event('load')); } catch (e) {}
+    }, 0);
+  };
+})();</script>

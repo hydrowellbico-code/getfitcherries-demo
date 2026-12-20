@@ -1,0 +1,175 @@
+{%- comment -%}
+  Size chart tables. A table with a country code replaces the table right before it for visitors of that country
+  (e.g. the centimetre chart in French / Italian / Australian sizes).
+{%- endcomment -%}
+<div
+    class="
+      section
+      section--divider-none
+      section--vertical-padding-{{ section.settings.padding }}
+    "
+  >
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign lines = b.rows | newline_to_br | split: '<br />'
+    -%}
+    {%- capture table_html -%}
+    {%- if b.title != blank %}<h3 class="size-chart-fit-guide title">{{ b.title }}</h3>{% endif %}
+    <table{% if b.html_id != blank %} id="{{ b.html_id }}"{% endif %} class="size-chart-custom-table{% if b.style == 'measurement' %} greyhead{% endif %} size-chart-fit-guide">
+      <tbody>
+      {%- if b.style == 'measurement' -%}
+        <tr><td class="header blank"></td><td colspan="{{ b.top_label_span }}" class="header">{{ b.top_label }}</td></tr>
+        {%- for line in lines -%}
+          {%- assign row = line | strip_newlines | split: '|' -%}
+          {%- if forloop.first -%}
+            <tr><td class="header">{{ b.corner_label }}</td>{% for c in row %}<td>{{ c | strip }}</td>{% endfor %}</tr>
+          {%- elsif row.size > 0 -%}
+            <tr>{% for c in row %}<td>{{ c | strip }}</td>{% endfor %}</tr>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for line in lines -%}
+          {%- assign row = line | strip_newlines | split: '|' -%}
+          {%- if row.size > 0 -%}
+            <tr{% if forloop.first %} class="header"{% endif %}>{% for c in row %}<td>{{ c | strip }}</td>{% endfor %}</tr>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      </tbody>
+    </table>
+    {%- endcapture -%}
+    {%- if b.country == blank -%}
+      {%- if b.space_before %}<br>{% endif %}
+      <div class="size-chart-tables__table" data-size-chart-table {{ block.shopify_attributes }}>{{ table_html }}</div>
+    {%- else -%}
+      <template data-size-chart-country="{{ b.country | upcase }}" {{ block.shopify_attributes }}>{{ table_html }}</template>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    var country = (window.Shopify && Shopify.country) ? Shopify.country.toUpperCase() : 'US';
+    root.querySelectorAll('template[data-size-chart-country]').forEach(function (tpl) {
+      if (tpl.getAttribute('data-size-chart-country') !== country) return;
+      var prev = tpl.previousElementSibling;
+      while (prev && !prev.hasAttribute('data-size-chart-table')) prev = prev.previousElementSibling;
+      if (prev) prev.innerHTML = tpl.innerHTML;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Size chart tables",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Vertical padding",
+      "options": [
+        {
+          "value": "top-bottom",
+          "label": "Top and bottom"
+        },
+        {
+          "value": "top-only",
+          "label": "Top only"
+        },
+        {
+          "value": "bottom-only",
+          "label": "Bottom only"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "top-bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "table",
+      "name": "Table",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bra size chart"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Layout",
+          "options": [
+            {
+              "value": "measurement",
+              "label": "Measurements (bust columns x underbust rows)"
+            },
+            {
+              "value": "conversion",
+              "label": "Plain table (first line = header row)"
+            }
+          ],
+          "default": "measurement"
+        },
+        {
+          "type": "text",
+          "id": "top_label",
+          "label": "Label above the columns",
+          "default": "Bust"
+        },
+        {
+          "type": "number",
+          "id": "top_label_span",
+          "label": "Columns covered by that label",
+          "default": 9
+        },
+        {
+          "type": "text",
+          "id": "corner_label",
+          "label": "Label of the first column",
+          "default": "Under Bust"
+        },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Rows (one per line, cells separated by |, a space = empty cell)",
+          "default": "73-77cm|78-82cm\n63-67cm|60B"
+        },
+        {
+          "type": "checkbox",
+          "id": "space_before",
+          "label": "Space above the table",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "html_id",
+          "label": "HTML id (optional)"
+        },
+        {
+          "type": "text",
+          "id": "country",
+          "label": "Country code (optional)",
+          "info": "Only for visitors of this country (e.g. FR): replaces the table placed right before it"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size chart tables",
+      "blocks": [
+        {
+          "type": "table"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

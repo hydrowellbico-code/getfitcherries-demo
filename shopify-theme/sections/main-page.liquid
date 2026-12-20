@@ -1,0 +1,38 @@
+<div
+  class="
+    page
+    section
+      animation
+      animation--page
+  "
+  data-section-id="{{ section.id }}"
+  data-section-type="page"
+  style="
+      --content-width: {{ section.settings.content_width }}px;
+  "
+>
+  <div class="page__inner">
+    {%- if section.settings.show_title %}
+    <header class="page__header">
+      <h1 class="page__heading ff-heading fs-heading-2-base fs-heading-1-base-ns ta-c">
+        {{ page.title }}
+      </h1>
+    </header>
+    {%- endif %}
+    <div class="page__rte ff-body rte rte--page">
+      {{ page.content }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "page-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
+    { "type": "range", "id": "content_width", "label": "Content width", "min": 500, "max": 1400, "step": 50, "unit": "px", "default": 700 }
+  ]
+}
+{% endschema %}

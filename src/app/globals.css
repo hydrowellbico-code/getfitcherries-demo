@@ -1,0 +1,55 @@
+/* Clone-only fixes on top of the original theme CSS (which is loaded as-is from _head.html). */
+
+/*
+ * theme.css `body>.page{…}`: on the clone the body content sits in RawHtml's `display: contents` wrapper, so the
+ * child combinator no longer matches and .page lost min-height 100vh + flex column. Live /cart (empty) at 1440×900:
+ * .page 900 px tall, footer pushed down by its `margin-top: auto` (50.7 px); without this rule .page was 849 px.
+ */
+body > div[style="display:contents"] > .page {
+  background-color: var(--color-background);
+  margin: 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * Accelerated checkout buttons of /cart (static rebuild, src/lib/render/cart-wallets.ts). Live /cart at 1440 with one
+ * item: block 290 × 178 right under Checkout, buttons 290 × 54 at 8 px intervals (y 411 / 473 / 535), ~3 px corners;
+ * faces sampled from a 2× capture: Shop Pay rgb(82,50,227), PayPal rgb(246,189,56), Google Pay rgb(1,1,1), centred
+ * logos 89 × 22 / 80 × 23 / 53 × 22.
+ */
+shopify-accelerated-checkout-cart .gfc-wallet + .gfc-wallet {
+  margin-top: 8px;
+}
+shopify-accelerated-checkout-cart .gfc-wallet {
+  display: block;
+  height: 54px;
+  text-align: center;
+  cursor: pointer;
+}
+/* the face is painted by a pseudo-element, like the live runtime paints inside the element (host box unstyled) */
+shopify-accelerated-checkout-cart .gfc-wallet::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.gfc-wallet--shop-pay::before {
+  background-color: rgb(82, 50, 227);
+  background-image: url("/img/checkout/shop-pay-logo@2x.png");
+  background-size: 89px 22px;
+}
+.gfc-wallet--paypal::before {
+  background-color: rgb(246, 189, 56);
+  background-image: url("/img/checkout/paypal-logo@2x.png");
+  background-size: 80px 23px;
+}
+.gfc-wallet--google-pay::before {
+  background-color: rgb(1, 1, 1);
+  background-image: url("/img/checkout/google-pay-logo@2x.png");
+  background-size: 53px 22px;
+}
