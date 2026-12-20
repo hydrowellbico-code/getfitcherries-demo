@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /** Portfolio notice shown above the store header (normal flow, the sticky header keeps working). */
-const PORTFOLIO_BANNER = `<div id="portfolio-banner" style="position:relative;z-index:2147483000;background:#111;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;padding:7px 12px;">Reproduction réalisée pour mon portfolio — ce n'est pas le site officiel de la marque. Aucun achat possible. <a href="https://github.com/hydrowellbico-code/getfitcherries-demo" style="color:#f4c6cf;text-decoration:underline;margin-left:8px;">Voir le code</a> <a href="https://hydrowellbico-code.github.io/" style="color:#f4c6cf;text-decoration:underline;margin-left:8px;">← Portfolio</a></div>`;
+const PORTFOLIO_BANNER = `<div id="portfolio-banner" style="position:relative;z-index:2147483000;background:#111;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;padding:7px 12px;">Portfolio rebuild: not the official brand website. No purchases possible. <a href="https://github.com/hydrowellbico-code/getfitcherries-demo" style="color:#f4c6cf;text-decoration:underline;margin-left:8px;">View code</a> <a href="https://hydrowellbico-code.github.io/" style="color:#f4c6cf;text-decoration:underline;margin-left:8px;">← Portfolio</a></div>`;
 
 /**
  * Root layout: <html> + <body class="template-…">. Pages render the whole body content (chrome + <main>)

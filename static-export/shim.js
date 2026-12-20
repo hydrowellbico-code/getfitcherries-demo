@@ -22,7 +22,7 @@
   window._originalFetch = undefined;
 
   function paymentDisabled() {
-    window.alert("Démo portfolio : paiement désactivé.");
+    window.alert("Portfolio demo: checkout disabled.");
   }
   window.paymentDisabled = paymentDisabled;
 
