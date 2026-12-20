@@ -1,0 +1,19 @@
+<svg viewBox="0 0 14.94 14.94" xmlns="http://www.w3.org/2000/svg" data-name="Layer 2" id="Layer_2">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: #d31145;
+      }
+    </style>
+  </defs>
+  <g data-name="Layer 1" id="Layer_1-2">
+    <g>
+      <rect height="14.94" width="14.94" class="cls-2"></rect>
+      <polygon points="3.28 2.41 11.64 2.41 11.64 4.33 8.62 4.33 8.62 12.54 6.4 12.54 6.4 4.33 3.28 4.33 3.28 2.41" class="cls-1"></polygon>
+    </g>
+  </g>
+</svg>

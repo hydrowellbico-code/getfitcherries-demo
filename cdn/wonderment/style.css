@@ -1,0 +1,53 @@
+/* copyright of Wonderment. All Rights reserverd */
+    
+    
+:root {
+  /* Global settings */
+  --wndr-status-color-delivered: #eb5c74;
+	--wndr-status-contrast-color-delivered: #fff;
+	--wndr-status-color-transit: #f4b8c4;
+	--wndr-status-contrast-color-transit: #2b2420;
+	--wndr-status-color-returned: #d9c7b8;
+	--wndr-status-contrast-color-returned: #2b2420;
+	--wndr-status-color-failure: #c97b6b;
+	--wndr-status-contrast-color-failure: #fff;
+	--wndr-status-color-default: #e8e8e8;
+	--wndr-status-contrast-color-default: #2b2420;
+	--wndr-container-background-color: #ffffff;
+	--wndr-block-header-color: var(--wndr-carrier-info-banner-color, #000);
+	--wndr-block-header-background-color: var(--wndr-carrier-info-banner-background-color, #dfe3e8);
+	--wndr-block-border-radius: 1rem;
+	--wndr-block-width: 440px;
+		--wndr-block-max-width: 440px;
+	--wndr-block-max-height: 580px;
+
+
+  /* trackingBlock */
+  --wndr-chip-padding: 5px;
+	--wndr-chip-font-size: 16px;
+	--wndr-chip-border-radius: 1rem;
+				--wndr-search-label-font-size: 1.375rem;
+					--wndr-shipment-selection-active-background-color: white;
+	--wndr-shipment-selection-active-text-color: black;
+	--wndr-shipment-selection-drop-down-border: 1px solid lightgrey;
+	--wndr-shipment-selection-tracking-code-display: none;
+	--wndr-shipment-selection-background-color: white;
+	--wndr-shipment-selection-text-color: black;
+	--wndr-position-shipment-status-container: 1;
+	--wndr-position-image-container: 3;
+	--wndr-position-shipment-selector: 2;
+	--wndr-position-shipment-tracking-block: 4;
+	--wndr-position-line-items-container: 5;
+	--wndr-position-shipment-status-container-small-screen: 2;
+	--wndr-position-shipment-selector-small-screen: 1;
+	--wndr-position-image-container-small-screen: 3;
+	--wndr-position-shipment-tracking-block-small-screen: 4;
+	--wndr-position-line-items-container-small-screen: 5;
+	--wndr-hero-image-fit: cover;
+
+}
+    /* add custom css here */
+
+
+  
+  

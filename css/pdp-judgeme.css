@@ -1,0 +1,14 @@
+/* Judge.me widget v3 runtime style (colours/labels), as injected on the live product page (reference/states/pc-judgeme-styles.json) */
+.jdgm-rev__icon::after { content: ""; }
+.jdgm-rev__icon::after, .jdgm-rev__buyer-badge { display: inline-block; color: rgb(255, 255, 255); background-color: rgb(193, 34, 54); }
+.jdgm-rev__buyer-badge::before { content: "Verified"; }
+.jdgm-rev-widg__title { visibility: unset; }
+.jdgm-rev-widg__summary-text { visibility: unset; }
+.jdgm-prev-badge__text { visibility: unset; }
+.jdgm-quest__body::before { content: "Question:"; }
+.jdgm-ans__body::before { content: "Answer:"; }
+.jdgm-star { color: rgb(233, 149, 165); }
+.jdgm-ask-question-btn, .jdgm-write-rev-link, .jdgm-all-reviews-rating-wrapper, .jdgm-carousel-wrapper a, .jdgm-rev__prod-link, .jdgm-all-reviews-text a, .jdgm-carousel-item__product, .jdgm-carousel-number-of-reviews, .jdgm-revs-tab__url { color: rgb(17, 17, 17); }
+a.jdgm-write-rev-link { color: rgb(86, 40, 40); background-color: rgb(244, 198, 207); }
+.jdgm-preview-badge .jdgm-star { color: rgb(233, 149, 165); }
+.jdgm-histogram .jdgm-star { color: rgb(233, 149, 165); }

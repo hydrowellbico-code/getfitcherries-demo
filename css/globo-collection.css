@@ -1,0 +1,860 @@
+/* Globo Color Swatch (collection pages): <style> blocks its runtime injects into <head> on the live site, captured
+   verbatim (reference/dims/globo-live-styles.json), in their original order. Loaded by public/js/shell-globo-collection.js. */
+
+/* #globo-customize-swatch-css */
+
+.swatches-globo .swatch--gl ul.g-variant-color li label,
+.swatches-globo .swatch--gl ul.g-variant-color li.swatches-more .swatch-anchor,
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span {
+   width: 20px !important;
+   height: 20px !important;
+}
+.swatches-globo ul.g-variant-color span.gcw-badge-text {
+    max-width: 20px;
+}
+.swatches-globo .swatch--gl ul.g-variant-color li label.globo-style-fit-text,
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-style-fit-text {
+   width: 20px !important;
+   height: 10px !important;
+}
+
+.swatches-globo .swatch--gl li .globo-style--button,
+.globo-product-groups-collection .gsw-item-product-group .gsw-prg-item .globo-style--button {
+    border-color: #000;
+    color: #000;
+    background-color: #fff;
+    
+}
+.swatches-globo .swatch--gl li .globo-style--button:hover,
+.globo-product-groups-collection .gsw-item-product-group .gsw-prg-item .globo-style--button:hover {
+    border-color: #000;
+    color: #fff;
+    background-color: #000;
+}
+.swatches-globo .ul-swatches-list li.swatches-options input:checked + .globo-style--button,
+.globo-product-groups-collection .gsw-item-product-group .is-gsw-active .globo-style--button {
+    border-color: #000;
+    color: #fff;
+    background-color: #000;
+}
+.swatches-globo .swatch--gl li .globo-border-color-swatch:not(.globo-border-style-none),
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-border-color-swatch:not(.globo-border-style-none) {
+    border-color: #dddddd;
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+.swatches-globo .swatch--gl li .globo-border-color-swatch:not(.globo-border-style-none):hover,
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-border-color-swatch:not(.globo-border-style-none):hover {
+    border-color: #1c1c1c;
+}
+.swatches-globo .swatch--gl li .swatch-anchor.globo-border-effects-shadow:hover,
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-border-effects-shadow:hover {
+    box-shadow: 0 0 0 0.08rem #1c1c1c, 0 8px 20px rgba(34, 34, 34,.1), inset 0 0 0 3px rgb(255,255,255);
+}
+.swatches-globo .ul-swatches-list li.swatches-options input:checked + label.globo-border-color-swatch:not(.globo-border-style-none),
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .is-gsw-active span.globo-border-color-swatch:not(.globo-border-style-none) {
+    border-color: #1c1c1c;
+}
+.swatches-globo .ul-swatches-list li.swatches-options input:checked + label.globo-border-effects-shadow,
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .is-gsw-active span.globo-border-effects-shadow {
+    box-shadow: 0 0 0 0.08rem #1c1c1c, 0 8px 20px rgba(34, 34, 34,.1), inset 0 0 0 3px rgb(255,255,255);
+}
+
+.swatches-globo .swatch--gl .ul-swatches-list,
+.swatches-globo .swatch--gl .ul-swatches-list.glider .glider-track,
+.globo-product-groups-collection .gsw-list-products-group {
+    gap: 8px !important;
+}
+
+.swatches-globo .swatch--gl .ul-swatches-list.g-variant-color,
+.swatches-globo .swatch--gl .ul-swatches-list.g-variant-color.glider .glider-track,
+.globo-product-groups-collection .gsw-item-pg-style-product-img .gsw-list-products-group,
+.globo-product-groups-collection .gsw-list-products-group.glider-product-group.glider .glider-track {
+    gap: 8px !important;
+}
+
+.swatches-globo .swatch--gl li label.globo-border-style-single,
+.globo-product-groups-collection .globo-border-style-single {
+    border-width: 1px;
+}
+
+.swatches-globo .swatch--gl .globo-style-square,
+.swatches-globo .swatch--gl .globo-style-fit-text,
+.globo-product-groups-collection .globo-style-square,
+.globo-product-groups-collection .globo-style-fit-text {
+    border-radius: 24% !important;
+}
+
+.swatches-globo .swatch--gl li label.globo-border-style-double:before,
+.globo-product-groups-collection .globo-border-style-double:before {
+    border-width: 3px !important;
+}
+
+.swatches-globo .swatch--gl li label.globo-style-square.globo-border-style-double:before,
+.swatches-globo .swatch--gl li label.globo-style-fit-text.globo-border-style-double:before,
+.globo-product-groups-collection .globo-style-square.globo-border-style-double:before,
+.globo-product-groups-collection .globo-style-fit-text.globo-border-style-double:before {
+    border-radius: 24% !important;
+}
+
+.swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li label,
+.swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .dropdown-button-gsw,
+.globo-product-groups-collection .dropdown-selector-productgroup ul.globo-dropdown-option-productgroup li .gsw-prg-item--link,
+.globo-product-groups-collection .dropdown-selector-productgroup .dropdown-button-gsw-productgroup {
+   
+   
+   color: #000000 !important;
+}
+
+.swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options .globo-arrow-select,
+.swatches-globo .dropdown-selector.dropdown-selector-default .globo-arrow-select,
+.globo-product-groups-collection .dropdown-selector-productgroup .dropdown-button-gsw-productgroup .globo-arrow-select {
+   border-color: #000000 !important;
+}
+
+.swatches-globo .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option,
+.swatches-globo .dropdown-selector.dropdown-selector-default .dropdown-button-gsw,
+.globo-product-groups-collection .dropdown-selector-productgroup ul.globo-dropdown-option-productgroup,
+.globo-product-groups-collection .dropdown-selector-productgroup .dropdown-button-gsw-productgroup {
+   border-color: #dddddd !important;
+}
+
+.swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options,
+.swatches-globo .dropdown-selector.dropdown-selector-default .dropdown-button-gsw,
+.globo-product-groups-collection .dropdown-selector-productgroup ul.globo-dropdown-option-productgroup li,
+.globo-product-groups-collection .dropdown-selector-productgroup .dropdown-button-gsw-productgroup {
+   background-color: #ffffff !important;
+}
+
+.swatches-globo--list .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options:hover label {
+    background-color: #dddddd !important;
+    border-color:#dddddd !important;
+    color: #000000 !important;
+}
+
+.swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options input:checked + label:after {
+    color: #fff !important;
+}
+
+.swatches-globo--list .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options input:checked + label {
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+    color: #fff !important;
+}
+
+.globo-swatch-product-detail .swatch--gl ul.g-variant-color-detail li label,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span {
+   width: 42px !important;
+   height: 42px !important;
+}
+.globo-swatch-product-detail ul.g-variant-color-detail span.gcw-badge-text {
+    max-width: 42px;
+}
+.globo-swatch-product-detail .swatch--gl ul.g-variant-color-detail li label.globo-detail-style-fit-text,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-detail-style-fit-text {
+   width: 42px !important;
+   height: 21px !important;
+}
+
+.globo-swatch-product-detail .swatch--gl li .globo-style--button,
+.globo-product-groups-detail .gsw-item-product-group .gsw-prg-item .globo-style--button {
+    border-color: #000;
+    color: #000;
+    background-color: #fff;
+    
+}
+.globo-swatch-product-detail .swatch--gl li .globo-style--button:hover,
+.globo-product-groups-detail .gsw-item-product-group .gsw-prg-item .globo-style--button:hover {
+    border-color: #000;
+    color: #fff;
+    background-color: #000;
+}
+.globo-swatch-product-detail ul.value li.select-option input:checked+.globo-style--button,
+.globo-product-groups-detail .gsw-item-product-group .is-gsw-active .globo-style--button {
+    border-color: #000;
+    color: #fff;
+    background-color: #000;
+}
+.globo-swatch-product-detail .swatch--gl li .globo-border-color-swatch:not(.globo-detail-border-style-none),
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-border-color-swatch:not(.globo-detail-border-style-none) {
+    border-color: #dddddd;
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+.globo-swatch-product-detail .swatch--gl li .globo-border-color-swatch:not(.globo-detail-border-style-none):hover,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link span.globo-border-color-swatch:not(.globo-detail-border-style-none):hover {
+    border-color: #1c1c1c;
+}
+.globo-swatch-product-detail .swatch--gl li:hover .globo-detail-border-effects-shadow,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .gsw-prg-item--link:hover span.globo-detail-border-effects-shadow {
+    box-shadow: 0 0 0 0.08rem #1c1c1c, 0 8px 20px rgba(34, 34, 34,.1), inset 0 0 0 3px rgb(255,255,255);
+}
+.globo-swatch-product-detail ul.value li.select-option input:checked+label.globo-border-color-swatch:not(.globo-detail-border-style-none),
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .is-gsw-active span.globo-border-color-swatch:not(.globo-detail-border-style-none) {
+    border-color: #1c1c1c;
+}
+.globo-swatch-product-detail ul.value li.select-option input:checked+label.globo-detail-border-effects-shadow,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .is-gsw-active span.globo-detail-border-effects-shadow {
+    box-shadow: 0 0 0 0.08rem #1c1c1c, 0 8px 20px rgba(34, 34, 34,.1), inset 0 0 0 3px rgb(255,255,255);
+}
+
+.globo-swatch-product-detail .swatch--gl ul.value,
+.globo-swatch-product-detail .swatch--gl ul.value.glider-variant-product-detail .glider-track,
+.globo-product-groups-detail .gsw-list-products-group {
+    gap: 8px !important;
+}
+
+.globo-swatch-product-detail .swatch--gl ul.value.g-variant-color-detail,
+.globo-swatch-product-detail .swatch--gl ul.value.g-variant-color-detail.glider-variant-product-detail .glider-track,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group,
+.globo-product-groups-detail .gsw-list-products-group.glider-product-group-detail.glider .glider-track {
+    gap: 10px !important;
+}
+
+.globo-swatch-product-detail .swatch--gl .globo-detail-style-square,
+.globo-swatch-product-detail .swatch--gl .globo-detail-style-fit-text,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .globo-detail-style-square,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .globo-detail-style-fit-text {
+    border-radius: 24% !important;
+}
+
+.globo-swatch-product-detail .swatch--gl li label.globo-detail-border-style-single,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .globo-detail-border-style-single {
+    border-width: 1px;
+}
+
+.globo-swatch-product-detail .swatch--gl li label.globo-detail-border-style-double:before,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .globo-detail-border-style-double:before {
+    border-width: 3px;
+}
+
+.globo-swatch-product-detail .swatch--gl li label.globo-detail-style-square.globo-detail-border-style-double:before,
+.globo-swatch-product-detail .swatch--gl li label.globo-detail-style-fit-text.globo-detail-border-style-double:before,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .globo-detail-style-square.globo-detail-border-style-double:before,
+.globo-product-groups-detail .gsw-item-pg-style-product-img .gsw-list-products-group .gsw-prg-item .globo-detail-style-fit-text.globo-detail-border-style-double:before {
+    border-radius: 24% !important;
+}
+
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li label,
+.globo-product-groups-detail .dropdown-selector-productgroup ul.globo-dropdown-option-productgroup li .gsw-prg-item--link,
+.globo-product-groups-detail .dropdown-selector-productgroup .dropdown-button-gsw-productgroup,
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .dropdown-button-gsw {
+   
+   
+   color: #000000 !important;
+}
+
+.globo-swatch-product-detail .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options .globo-arrow-select,
+.globo-product-groups-detail .dropdown-selector-productgroup .dropdown-button-gsw-productgroup .globo-arrow-select,
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .globo-arrow-select {
+   border-color: #000000 !important;
+}
+
+.globo-swatch-product-detail .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option,
+.globo-product-groups-detail .dropdown-selector-productgroup ul.globo-dropdown-option-productgroup,
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .dropdown-button-gsw,
+.globo-product-groups-detail .dropdown-selector-productgroup .dropdown-button-gsw-productgroup {
+   border-color: #cccccc !important;
+}
+
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options,
+.globo-product-groups-detail .dropdown-selector-productgroup ul.globo-dropdown-option-productgroup li,
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .dropdown-button-gsw,
+.globo-product-groups-detail .dropdown-selector-productgroup .dropdown-button-gsw-productgroup {
+   background-color: #ffffff !important;
+}
+
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options:hover label {
+    background-color: #dddddd !important;
+    border-color: #dddddd !important;
+    color: #000000 !important;
+}
+
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options input:checked + label:after {
+    color: #ffffff !important;
+}
+
+.globo-swatch-product-detail .swatch--gl .dropdown-selector.dropdown-selector-default .ul-globo-dropdown-option li.swatches-options input:checked + label {
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+
+/* #globo-color-swatch-styles-new-collection */
+
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > label.swatch-anchor,
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > .gcw--content-variant-swatches-with-price,
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > .gcw--content-color-custom-swatches-with-price,
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > .gcw-content-style-swatch-in-pill,
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > .gcw--content-button-with-price,
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > .gcw-content-style-small-swatch-in-dropdown-two .swatch-anchor,
+        .swatches-globo--list .swatches-globo .swatch--gl li:has(> input[type="radio"]:focus-visible) > .gcw-content-style-small-swatch-in-dropdown .swatch-anchor {
+            outline: 0.09375rem solid #000000;
+            outline-offset: 0.15rem;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl .ul-swatches-list-text-only-button {
+            gap: 12px !important;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl li .globo-style-text-only--button {
+            font-weight: normal;
+            font-size: 14px;
+            color: #9b9b9b;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl li .globo-style-text-only--button:hover {
+            color: #1c1c1c !important;
+            font-weight: normal !important;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl li input:checked+.globo-style-text-only--button {
+            color: #1c1c1c !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+            
+        }
+        .swatches-globo--list .swatches-globo ul.value.gcw-style-swatch-in-pill  {
+            gap: 8px !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li .swatch-anchor {
+            width: 18px !important;
+            height: 18px !important;
+            flex: 0 0 18px !important;
+            border-color: #DDDDDD !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li .swatch-anchor.globo-swatch-pill-style-fit-text {
+            width: 18px !important;
+            height: 9px !important;
+            flex: 0 0 18px !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill .globo-swatch-pill-style-square,
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill .globo-swatch-pill-style-fit-text {
+            border-radius: 50% !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li .globo-swatch-pill-style-square.globo-swatch-pill-border-style-double:before,
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li .globo-swatch-pill-style-fit-text.globo-swatch-pill-border-style-double:before {
+            border-radius: 50% !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li .globo-swatch-pill-border-style-double:before {
+            border-width: 2px;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li .globo-swatch-pill-border-style-single {
+            border-width: 1px;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill .gcw-content-style-swatch-in-pill {
+            border-color: #DDDDDD; 
+            background-color: #fff;
+        }
+        .swatches-globo .swatch--gl .gcw-content-style-swatch-in-pill .gcw-title--swatch-in-pill {
+            color: #1c1c1c;
+            font-size: 14px;
+        }
+        .swatches-globo .swatch--gl .gcw-style-swatch-in-pill li.swatches-options:hover .gcw-content-style-swatch-in-pill {
+            border-color: #000000; 
+            background-color: #ffffff;
+        }
+        .swatches-globo .swatch--gl ul.value.gcw-style-swatch-in-pill li input:checked+.gcw-content-style-swatch-in-pill {
+            border-color: #1c1c1c;
+            background-color: #ffffff;
+        }
+        .swatches-globo .swatch--gl li.swatches-options:hover .gcw-content-style-swatch-in-pill .gcw-title--swatch-in-pill {
+            color: #1c1c1c;
+        }
+        .swatches-globo .ul-swatches-list li.swatches-options input:checked + .gcw-content-style-swatch-in-pill .gcw-title--swatch-in-pill {
+            color: #1c1c1c;
+        }
+        .swatches-globo--list .swatches-globo .ul-swatches-list.gcw-style-pill-button {
+            gap: 8px !important;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl li .globo-style--pill-button {
+            font-weight: normal !important;
+            border-width: 1px !important;
+            background-color: #fff; 
+            color: #000;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl li .globo-style--pill-button:hover {
+            border-color: #000 !important; 
+            background-color: #fff !important; 
+            color: #000 !important;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl li input:checked+.globo-style--pill-button {
+            border-color: #000 !important; 
+            background-color: #fff !important; 
+            color: #000 !important;
+        }
+        .swatches-globo--list .swatches-globo .ul-swatches-list.gcw-button-with-price{gap: 10px !important;}
+        .swatches-globo .swatch--gl .gcw--content-button-with-price {
+            max-width: 90px;
+            min-width: 90px;
+            border-radius: 4px;
+            border-width: 1px;
+            border-color: #CFCFCF;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options .gcw--content-button-with-price .gcw-txt--variant-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6A6A6A;
+            background-color: #F5F5F5;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options .gcw--content-button-with-price .gcw-txt--variant-price {
+            font-size: 12px;
+            font-weight: 400;
+            color: #6A6A6A;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options .gcw--content-button-with-price .gcw-txt--variant-price-info,
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options .gcw--content-button-with-price .gcw-txt--variant-price-row {
+            background-color: #fff;
+            border-bottom-left-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options:hover .gcw--content-button-with-price {
+            border-color: #292929;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options:hover .gcw--content-button-with-price .gcw-txt--variant-name {
+            color: #fff;
+            background-color: #505050;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options:hover .gcw--content-button-with-price .gcw-txt--variant-price {
+            color: #6A6A6A;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options:hover .gcw--content-button-with-price .gcw-txt--variant-price-info,
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options:hover .gcw--content-button-with-price .gcw-txt--variant-price-row {
+            background-color: #fff;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options input:checked+.gcw--content-button-with-price {
+            border-color: #292929;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options input:checked+.gcw--content-button-with-price .gcw-txt--variant-name {
+            color: #fff;
+            background-color: #505050;
+            text-decoration-color: #fff;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options input:checked+.gcw--content-button-with-price .gcw-txt--variant-price {
+            color: #6A6A6A;
+            text-decoration-color: #6A6A6A;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options input:checked+.gcw--content-button-with-price .gcw-txt--variant-price-info,
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options input:checked+.gcw--content-button-with-price .gcw-txt--variant-price-row {
+            background-color: #fff;
+        }
+        .swatches-globo .swatch--gl .gcw--content-button-with-price .gcw-txt--variant-compare-price {
+            display: block;
+            text-decoration: line-through;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #8A8A8A;
+        }
+        .swatches-globo .swatch--gl .gcw-button-with-price li.swatches-options .gcw--content-button-with-price .gcw-txt--variant-compare-price ~ .gcw-txt--variant-price {
+            color: #D82C0D;
+        }
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown li .swatch-anchor,
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch .dropdown-button-gsw .dropdown-button-gsw__swatches .swatch-anchor {
+            width: 35px !important;
+            height: 35px !important;
+            flex: 0 0 35px !important;
+            border-color: #DDDDDD !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown li .swatch-anchor.globo-swatch-dropdown-style-fit-text,
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch .dropdown-button-gsw .dropdown-button-gsw__swatches .swatch-anchor.globo-swatch-dropdown-style-fit-text {
+            width: 35px !important;
+            height: 17.5px !important;
+            flex: 0 0 35px !important;
+        }
+        .globo-swatch-dropdown-style-square,
+        .globo-swatch-dropdown-style-fit-text {
+            border-radius: 0% !important;
+        }
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-style-square.globo-swatch-dropdown-border-style-double:before,
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-style-fit-text.globo-swatch-dropdown-border-style-double:before {
+            border-radius: 0% !important;
+        }
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-border-style-double:before {
+            border-width: 2px !important;
+        }
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-border-style-single {
+            border-width: 1px !important;
+        }
+        .swatches-globo .swatch--gl li .gcw-title--small-swatch-in-dropdown,
+        .swatches-globo .swatch--gl .dropdown-button-gsw__swatches .gcw-title--small-swatch-in-dropdown {
+            font-size: 14px !important;
+            font-weight: normal !important;
+            color: #000 !important;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl .dropdown-selector--swatch .globo-arrow-select {
+            border-color: #000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch .dropdown-button-gsw,
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown {
+            border-color: #DDDDDD !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch .dropdown-button-gsw,
+        .swatches-globo .swatch--gl li.swatches-options .gcw-content-style-small-swatch-in-dropdown {
+            background-color: #fff !important;
+        } 
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown li.swatches-options:hover .gcw-content-style-small-swatch-in-dropdown {
+            border-color: #ddd !important;
+            background-color: #ddd !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown li.swatches-options:hover .gcw-content-style-small-swatch-in-dropdown .gcw-title--small-swatch-in-dropdown {
+            color: #000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch li.swatches-options input:checked + .gcw-content-style-small-swatch-in-dropdown {
+            border-color: #000 !important;
+            background-color: #000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch li.swatches-options input:checked + .gcw-content-style-small-swatch-in-dropdown .gcw-title--small-swatch-in-dropdown,
+        .swatches-globo .swatch--gl .dropdown-selector--swatch li.swatches-options input:checked + .gcw-content-style-small-swatch-in-dropdown:after {
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown-two li .swatch-anchor,
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch-small .dropdown-button-gsw .dropdown-button-gsw__swatches .swatch-anchor {
+            width: 18px !important;
+            height: 18px !important;
+            flex: 0 0 18px !important;
+            border-color: #DDDDDD !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown-two li .swatch-anchor.globo-swatch-dropdown-two-style-fit-text,
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch-small .dropdown-button-gsw .dropdown-button-gsw__swatches .swatch-anchor.globo-swatch-dropdown-two-style-fit-text {
+            width: 18px !important;
+            height: 9px !important;
+            flex: 0 0 18px !important;
+        }
+        .globo-swatch-dropdown-two-style-square,
+        .globo-swatch-dropdown-two-style-fit-text {
+            border-radius: 0% !important;
+        }
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-two-style-square.globo-swatch-dropdown-two-border-style-double:before,
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-two-style-fit-text.globo-swatch-dropdown-two-border-style-double:before {
+            border-radius: 0% !important;
+        }
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-two-border-style-double:before {
+            border-width: 2px !important;
+        }
+        .swatches-globo .swatch--gl .globo-swatch-dropdown-two-border-style-single {
+            border-width: 1px !important;
+        }
+        .swatches-globo .swatch--gl li .gcw-title--small-swatch-in-dropdown-two,
+        .swatches-globo .swatch--gl .dropdown-button-gsw__swatches .gcw-title--small-swatch-in-dropdown-two {
+            font-size: 13px !important;
+            font-weight: normal !important;
+            color: #000000 !important;
+        }
+        .swatches-globo--list .swatches-globo .swatch--gl .dropdown-selector--swatch-small .globo-arrow-select {
+            border-color: #000000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch-small .dropdown-button-gsw,
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown-two {
+            border-color: #dddddd !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch-small .dropdown-button-gsw,
+        .swatches-globo .swatch--gl li.swatches-options .gcw-content-style-small-swatch-in-dropdown-two {
+            background-color: #fff !important;
+        } 
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown-two li.swatches-options:hover .gcw-content-style-small-swatch-in-dropdown-two {
+            border-color: #ddd !important;
+            background-color: #ddd !important;
+        }
+        .swatches-globo .swatch--gl .gcw-style-small-swatch-in-dropdown-two li.swatches-options:hover .gcw-content-style-small-swatch-in-dropdown-two .gcw-title--small-swatch-in-dropdown-two {
+            color: #000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch-small li.swatches-options input:checked + .gcw-content-style-small-swatch-in-dropdown-two {
+            border-color: #000000 !important;
+            background-color: #000000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector--swatch-small li.swatches-options input:checked + .gcw-content-style-small-swatch-in-dropdown-two .gcw-title--small-swatch-in-dropdown-two,
+        .swatches-globo .swatch--gl .dropdown-selector--swatch-small li.swatches-options input:checked + .gcw-content-style-small-swatch-in-dropdown-two:after {
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch .gcw-dropdown__chevron {
+            color: #000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch .dropdown-button-gsw {
+            border-radius: 0px !important;
+            border-style: solid !important;
+            border-width: 1px !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch .ul-globo-dropdown-option {
+            border-radius: 0px !important;
+            clip-path: inset(0 round 0px);
+            border-style: solid !important;
+            border-width: 1px !important;
+            border-top-width: 0 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch.gcw-dropdown-detail--rounded .ul-globo-dropdown-option {
+            margin-top: 6px;
+            border-top-style: solid;
+            border-top-color: #DDDDDD;
+            border-top-width: 1px !important;
+            max-height: 210px;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch-small .gcw-dropdown__chevron {
+            color: #000000 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch-small .dropdown-button-gsw {
+            border-radius: 0px !important;
+            border-style: solid !important;
+            border-width: 1px !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch-small .ul-globo-dropdown-option {
+            border-radius: 0px !important;
+            clip-path: inset(0 round 0px);
+            border-style: solid !important;
+            border-width: 1px !important;
+            border-top-width: 0 !important;
+        }
+        .swatches-globo .swatch--gl .dropdown-selector.dropdown-selector--swatch-small.gcw-dropdown-detail--rounded .ul-globo-dropdown-option {
+            margin-top: 6px;
+            border-top-style: solid;
+            border-top-color: #dddddd;
+            border-top-width: 1px !important;
+            max-height: 210px;
+        }
+        .globo-out-of-stock.globo-sold-out-cross-out label:after, 
+        .globo-sold-out-cross-out.globo-out-of-stock .gcw-content-style-swatch-in-pill:before, 
+        .globo-sold-out-cross-out.globo-out-of-stock .gcw-detail-content-style-swatch-in-pill:before, 
+        .globo-sold-out-cross-out.globo-out-of-stock .gcw--content-button-with-price:before, 
+        .globo-sold-out-cross-out.globo-out-of-stock .gcw-detail-content-button-with-price:before,
+        ul.gcw-variant-img-swatch-with-price .globo-out-of-stock.globo-sold-out-cross-out .swatch-anchor:after {
+            border-color: #ff0000 !important;
+        }
+        
+  
+
+/* #globo-color-swatch-styles-new-product-groups */
+
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .swatch-anchor {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+            border-color: #DDDDDD;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .swatch-anchor.globo-swatch-pill-style-fit-text {
+            width: 18px;
+            height: 9px;
+            flex: 0 0 18px;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-square,
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-fit-text {
+            border-radius: 50%;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-square.globo-swatch-pill-border-style-double:before,
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-fit-text.globo-swatch-pill-border-style-double:before {
+            border-radius: 50%;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-border-style-double:before {
+            border-width: 2px;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-border-style-single {
+            border-width: 1px;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link {
+            border-color: #DDDDDD; 
+            background-color: #fff;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link .gsw-prg-title--swatch-in-pill {
+            color: #1c1c1c;
+            font-size: 14px;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link:hover {
+            border-color: #000000; 
+            background-color: #ffffff;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link.is-gsw-active {
+            border-color: #1c1c1c;
+            background-color: #ffffff;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link:hover .gsw-prg-title--swatch-in-pill {
+            color: #1c1c1c;
+        }
+        .gsw-list-product-groups .gsw-prg-content-style-swatch-in-pill .gsw-prg-item--link.is-gsw-active .gsw-prg-title--swatch-in-pill {
+            color: #1c1c1c;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .swatch-anchor {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+            border-color: #DDDDDD;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .swatch-anchor.globo-swatch-pill-style-fit-text {
+            width: 18px;
+            height: 9px;
+            flex: 0 0 18px;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-square,
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-fit-text {
+            border-radius: 0%;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-square.globo-swatch-pill-border-style-double:before,
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-style-fit-text.globo-swatch-pill-border-style-double:before {
+            border-radius: 0%;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-border-style-double:before {
+            border-width: 2px;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .globo-swatch-pill-border-style-single {
+            border-width: 1px;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link {
+            border-color: #DDDDDD; 
+            background-color: #fff;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link .gsw-prg-detail-title--swatch-in-pill {
+            color: #1c1c1c;
+            font-size: 14px;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link:hover {
+            border-color: #1c1c1c; 
+            background-color: #fff;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link.is-gsw-active {
+            border-color: #1c1c1c;
+            background-color: #fff;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link:hover .gsw-prg-detail-title--swatch-in-pill {
+            color: #1c1c1c;
+        }
+        .gsw-list-product-groups .gsw-prg-detail-content-style-swatch-in-pill .gsw-prg-item--link.is-gsw-active .gsw-prg-detail-title--swatch-in-pill {
+            color: #1c1c1c;
+        }
+        .gsw-prg-button-with-price .gsw-prg-content-button-with-price .gsw-prg-txt--variant-name,
+        .gsw-prg-button-with-price .gsw-prg-content-button-with-price .gsw-prg-txt--variant-price {
+            max-width: 90px;
+            min-width: 90px;
+        }
+        .gsw-prg-button-with-price .gsw-prg-content-button-with-price {
+            border-radius: 4px;
+            border-width: 1px;
+            border-color: #CFCFCF;
+        }
+        .gsw-prg-button-with-price .gsw-prg-content-button-with-price .gsw-prg-txt--variant-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6A6A6A;
+            background-color: #F5F5F5;
+        }
+        .gsw-prg-button-with-price .gsw-prg-content-button-with-price .gsw-prg-txt--variant-price {
+            font-size: 12px;
+            font-weight: 400;
+            color: #6A6A6A;
+            background-color: #fff;
+        }
+        .gsw-prg-button-with-price .gsw-prg-item--link:hover .gsw-prg-content-button-with-price {
+            border-color: #292929;
+        }
+        .gsw-prg-button-with-price .gsw-prg-item--link:hover .gsw-prg-content-button-with-price .gsw-prg-txt--variant-name {
+            color: #fff;
+            background-color: #505050;
+        }
+        .gsw-prg-button-with-price .gsw-prg-item--link:hover .gsw-prg-content-button-with-price .gsw-prg-txt--variant-price {
+            color: #6A6A6A;
+            background-color: #fff;        
+        }
+        .gsw-prg-button-with-price .gsw-prg-item--link.is-gsw-active .gsw-prg-content-button-with-price {
+            border-color: #292929;
+        }
+       .gsw-prg-button-with-price .gsw-prg-item--link.is-gsw-active .gsw-prg-content-button-with-price .gsw-prg-txt--variant-name {
+            color: #fff;
+            background-color: #505050;
+            text-decoration-color: #fff;
+        }
+        .gsw-prg-button-with-price .gsw-prg-item--link.is-gsw-active .gsw-prg-content-button-with-price .gsw-prg-txt--variant-price {
+            color: #6A6A6A;
+            background-color: #fff;
+            text-decoration-color: #6A6A6A;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-name,
+        .gsw-prg-detail-button-with-price .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-price {
+            max-width: 90px;
+            min-width: 90px;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-detail-content-button-with-price {
+            border-radius: 4px;
+            border-width: 1px;
+            border-color: #CFCFCF;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6A6A6A;
+            background-color: #F5F5F5;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-price {
+            font-size: 12px;
+            font-weight: 400;
+            color: #6A6A6A;
+            background-color: #fff;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-item--link:hover .gsw-prg-detail-content-button-with-price {
+            border-color: #292929;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-item--link:hover .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-name {
+            color: #fff;
+            background-color: #505050;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-item--link:hover .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-price {
+            color: #6A6A6A;
+            background-color: #fff;        
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-item--link.is-gsw-active .gsw-prg-detail-content-button-with-price {
+            border-color: #292929;
+        }
+       .gsw-prg-detail-button-with-price .gsw-prg-item--link.is-gsw-active .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-name {
+            color: #fff;
+            background-color: #505050;
+            text-decoration-color: #fff;
+        }
+        .gsw-prg-detail-button-with-price .gsw-prg-item--link.is-gsw-active .gsw-prg-detail-content-button-with-price .gsw-prg-detail-txt--variant-price {
+            color: #6a6a6a;
+            background-color: #fff;
+            text-decoration-color: #6a6a6a;
+        }
+        .globo-product-groups-collection .gsw-list-products-group.gsw-list-products-group--style-five,
+        .globo-product-groups-detail .gsw-list-products-group.gsw-list-products-group--style-five,
+        .globo-product-groups-collection .gsw-list-products-group.glider-product-group.gsw-list-products-group--style-five.glider .glider-track,
+        .globo-product-groups-detail .gsw-list-products-group.gsw-list-products-group--style-five.glider-product-group-detail.glider .glider-track {
+            gap: 10px !important;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link {
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: #E3E3E3;
+            max-width: 80px;
+            min-width: 80px;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link span.gswpg-image {
+            width: 78px !important;
+            height: 78px !important;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link span.gswpg-title,
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link span.gswpg-price {
+            max-width: 70px;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link span.gswpg-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link span.gswpg-price {
+            font-size: 12px;
+            font-weight: 600;
+            color: #616161;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link:hover {
+            border-color: #1A1A1A;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link:hover span.gswpg-title {
+            color: #1A1A1A;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link:hover span.gswpg-price {
+            color: #616161;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link.is-gsw-active {
+            border-color: #1A1A1A;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link.is-gsw-active span.gswpg-title {
+            color: #1A1A1A;
+        }
+        .gsw-list-products-group--style-five .gsw-prg-item .gsw-prg-item--link.is-gsw-active span.gswpg-price {
+            color: #616161;
+        }
+    
