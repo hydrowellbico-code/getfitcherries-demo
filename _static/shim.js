@@ -709,12 +709,12 @@
       var cc = ((form.querySelector("[name='country_code']") || {}).value || "NL").toUpperCase();
       var close = document.querySelector(".md-modal-closeButton");
       if (close && close.offsetParent) close.click();
-      if (cc !== "NL") window.alert("Démo portfolio : seule la boutique Pays-Bas (EUR) est disponible.");
+      if (cc !== "NL") window.alert("Portfolio demo: only the Netherlands store (EUR) is available.");
       return;
     }
     if (p.indexOf("/account") === 0) {
       e.preventDefault();
-      window.alert("Démo portfolio : les comptes clients sont désactivés.");
+      window.alert("Portfolio demo: customer accounts are disabled.");
       return;
     }
     if (method === "get" && url && url.origin === origin && storePath(url) === url.pathname) {
